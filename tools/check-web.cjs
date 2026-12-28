@@ -1,15 +1,17 @@
-// Regression checks for the project path on Pages and incremental street loading.
+// Cover the custom domain root, the project subdirectory and on-demand map data.
 // Default to local fixtures. An explicit public URL runs against the deployed files.
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const path=require('node:path')
 const launch=require('./atlas-browser.cjs')
 const remote=process.argv[2]
-const address=new URL(remote||'https://atlas.invalid/shiyouji/')
-assert(address.pathname.endsWith('/')&&address.protocol==='https:')
 const docs=path.resolve('docs')
+if(!remote)assert.equal(fs.readFileSync(path.join(docs,'CNAME'),'utf8'),'shiyouji.lindseyhe.top\n')
 
 async function visit(browser,width,height,scenario='normal'){
+ const folder=width===728||width===360?'/shiyouji/':'/'
+ const address=new URL(remote||'https://atlas.invalid'+folder)
+ assert(address.pathname.endsWith('/')&&address.protocol==='https:')
  const touch=width<=690,errors=[],seen=[],survey=[]
  const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',isMobile:touch,hasTouch:touch})
  const limit=remote?90000:12000

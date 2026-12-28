@@ -187,4 +187,6 @@ write('sources.txt',(read('sources.md')+'\n'+credits).replace(/[ \t]+$/gm,'')+'\
 html=replaceOnce(html,'</head>','<link rel="license" type="text/plain" href="sources.txt">\n</head>')
 write('index.html',html)
 write('.nojekyll','')
+// Keep the custom domain when replacing the whole Pages publication directory.
+write('CNAME','shiyouji.lindseyhe.top\n')
 console.log('Bootstrap bytes',Buffer.byteLength(html)+files.reduce((s,file)=>s+fs.statSync(path.join(target,file)).size,0))
