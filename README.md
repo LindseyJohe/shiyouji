@@ -29,7 +29,7 @@ node tools/build-web.cjs output/web
 node tools/build.cjs
 ```
 
-第一条把网页写入新目录或空目录。通过静态站点托管这个目录，保留相对路径，街巷图会在放大时按需读取。第二条生成可离线打开的单文件 `output/食游记·全国版.html`。仓库的 `docs/` 是 GitHub Pages 使用的成品。
+第一条把网页写入新目录或空目录。通过静态站点托管这个目录，保留相对路径，放大后再按视野读取各地的水系和街巷。第二条生成可离线打开的单文件 `output/食游记·全国版.html`。仓库的 `docs/` 是 GitHub Pages 使用的成品。
 
 安装 Playwright 和 Chrome 后，在仓库根目录运行 `node tools/check-web.cjs` 可检查 `docs/`。装好对应的 WebKit 后，可用 `ATLAS_BROWSER=webkit node tools/check-web.cjs` 再检查一次。测试覆盖桌面与手机尺寸、换店、原文和网络中断后的重试。
 

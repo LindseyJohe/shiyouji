@@ -18,7 +18,7 @@ async function visit(browser,width,height,scenario='normal'){
  p.on('response',r=>{if(r.status()>=400&&scenario==='normal')errors.push(r.status()+' '+r.url())})
  await p.addInitScript(()=>{
   window.drawn=0
-  window.addEventListener('atlas:streets',()=>window.drawn++)
+  window.addEventListener('atlas:surveys',()=>window.drawn++)
  })
  let drop=scenario!=='normal'
  await p.route('**/*',async route=>{
@@ -28,10 +28,11 @@ async function visit(browser,width,height,scenario='normal'){
   seen.push(file)
   if(file.startsWith('streets/'))survey.push(file)
   if(remote)return route.continue()
-  if(drop&&(scenario==='street'&&file.startsWith('streets/')||scenario==='core'&&file.startsWith('atlas.')||scenario==='terrain'&&file.startsWith('assets/relief.'))){
+  if(drop&&(scenario==='street'&&file.startsWith('streets/')||scenario==='region'&&file.startsWith('regions/')||scenario==='core'&&file.startsWith('atlas.')||scenario==='terrain'&&file.startsWith('assets/relief.'))){
    drop=false
    return route.fulfill({status:503,body:''})
   }
+  if(scenario==='slow'&&file.startsWith('regions/lingnan.'))await new Promise(r=>setTimeout(r,2600))
   const local=path.resolve(docs,file)
   if(!local.startsWith(docs+path.sep)||!fs.existsSync(local)){
    errors.push(file)
@@ -44,7 +45,13 @@ async function visit(browser,width,height,scenario='normal'){
   await (touch?b.tap():b.click())
   await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
  }
- let response=await p.goto(address.href,{waitUntil:'domcontentloaded'})
+ // Playwright's networkidle can stay set from the initial navigation.
+ // Wait for the atlas to finish decoding and painting all requested sheets.
+ const settled=async()=>{
+  await p.locator('#atlasNetwork[data-state=ready]').waitFor({state:'attached'})
+  assert(await p.locator('#atlasNetwork').isHidden())
+ }
+ const response=await p.goto(address.href,{waitUntil:'domcontentloaded'})
  assert.equal(response.status(),200)
  if(scenario==='core'||scenario==='terrain'){
   await p.locator('#atlasOpening button').waitFor()
@@ -56,18 +63,22 @@ async function visit(browser,width,height,scenario='normal'){
  await p.evaluate(()=>document.fonts.ready)
  assert.deepEqual(await p.evaluate(()=>[document.body.scrollWidth,library.length,all.length,desk.stops.length,atNation()]),[width,54,63,63,true])
  assert.equal(survey.length,0,'no streets on the opening spread')
+ assert(!seen.some(s=>s.startsWith('regions/')),'regional details should not block launch')
  assert(!seen.some(s=>s.includes('city-data.js')||s.endsWith('.md')||s.includes('archive/')))
  const firstPaint=seen.length
  await tap('#extent [data-act=bian]')
- if(scenario==='street'){
+ if(scenario==='street'||scenario==='region'){
   await p.locator('#atlasNetwork button').waitFor()
   assert.equal(await p.evaluate(()=>current.region),'bian')
   await tap('#atlasNetwork button')
-  await p.waitForFunction(()=>window.drawn&&document.querySelector('#atlasNetwork').hidden)
-  assert(survey.length>new Set(survey).size)
+  await settled()
+  const attempts=seen.filter(s=>s.startsWith(scenario==='street'?'streets/':'regions/'))
+  assert(attempts.length>new Set(attempts).size)
  }
  await p.waitForFunction(()=>window.drawn>0)
- await p.waitForLoadState('networkidle')
+ await settled()
+ assert(seen.some(s=>s.startsWith('regions/bian.')))
+ assert(!seen.some(s=>s.startsWith('regions/taihu.')||s.startsWith('regions/lingnan.')))
  const bianCount=survey.length
  assert(bianCount>0&&bianCount<12)
  // On a short screen the main address may give way to a branch label.
@@ -95,9 +106,21 @@ async function visit(browser,width,height,scenario='normal'){
  await tap('#backToMap')
  await tap('#eraRibbon [data-act=clear]')
  await tap('#extent [data-act=bian]')
- await p.waitForLoadState('networkidle')
+ await settled()
  assert.equal(survey.length-new Set(survey).size,scenario==='street'?1:0)
- assert(await p.locator('#atlasNetwork').isHidden())
+ assert(seen.some(s=>s.startsWith('regions/lingnan.')))
+ if(!remote){
+  await tap('#extent [data-act=lake]')
+  await tap('#read [data-act=locate]')
+  await settled()
+  for(const id of ['taihu','delta'])assert(seen.some(s=>s.startsWith('regions/'+id+'.')),id)
+  await tap('#extent [data-act=bashu]')
+  await tap('#read [data-act=locate]')
+  await settled()
+  assert(seen.some(s=>s.startsWith('regions/bashu.')))
+ }
+ const detail=seen.filter(s=>s.startsWith('regions/'))
+ assert.equal(detail.length-new Set(detail).size,scenario==='region'?1:0)
  assert.deepEqual(errors,[])
  console.log(width,scenario,'OK. Initial requests',firstPaint,'Kaifeng street files',bianCount,'unique street files',new Set(survey).size)
  await p.close()
@@ -108,6 +131,8 @@ async function visit(browser,width,height,scenario='normal'){
   for(const [w,h] of [[1366,800],[390,844],[728,565],[360,668]])await visit(b,w,h)
   if(!remote){
    await visit(b,1366,800,'street')
+   await visit(b,390,844,'region')
+   await visit(b,1366,800,'slow')
    await visit(b,390,844,'core')
    await visit(b,360,668,'terrain')
   }

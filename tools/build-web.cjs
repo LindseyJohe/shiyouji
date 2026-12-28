@@ -1,4 +1,4 @@
-// Run in a LayerFS export. The target must be empty and is suitable for Pages /docs.
+// Run in a clean copy. The target must be empty and is suitable for Pages /docs.
 const fs=require('node:fs')
 const path=require('node:path')
 const assert=require('node:assert/strict')
@@ -31,6 +31,61 @@ function copy(file){
 }
 function publicAssetPaths(text){
  return text.replace(/assets\/(?:[\w-]+-line\.svg|xibei\.svg|[\w-]+\.woff2)/g,copy)
+}
+
+// The national view needs elevations and the position of the smaller sheets.
+// Leave out the old coastlines superseded by the national data. Regional
+// hydrography is delivered only when the projected view overlaps each sheet.
+function regions(){
+ const parse=(file,key)=>{
+  const input=read('assets/'+file+'.js').split('window.'+key+'=')
+  assert.equal(input.length,2)
+  return JSON.parse(input[1].trim().replace(/;$/,''))
+ }
+ const save=(id,data)=>asset('regions/'+id+'.json',JSON.stringify(data))
+ const {delta,relief}=parse('book-map','BOOK_MAP')
+ const book={relief,delta:{bounds:delta.bounds,src:save('delta',delta)}}
+ const basins=parse('basin-data','BASIN_DATA').map(({id,bounds,z,names,water,dem})=>({
+  id,bounds,z,names,src:save(id,{water,dem})
+ }))
+ const lake={src:save('taihu',parse('water','JIANGNAN'))}
+ const data={BOOK_MAP:book,BASIN_DATA:basins,JIANGNAN:lake}
+ return asset('assets/regions.js',Object.entries(data).map(([name,value])=>
+  'window.'+name+'='+JSON.stringify(value)+';\n').join(''))
+}
+function byScale(file,script){
+ // Keep the paper edition intact. Each substitution must match exactly once.
+ const edit=(from,to)=>{script=replaceOnce(script,from,to)}
+ if(file==='art.js'){
+  edit('const net=paths(water.rivers,false),pool=paths([...water.lakes.slice(1),...water.sea]),banks=paths(water.islands),tai=paths([water.lakes[0]])',
+   `let net,pool,banks,tai
+function prepareTaihu(data){
+ net=paths(data.rivers,false)
+ pool=paths([...data.lakes.slice(1),...data.sea])
+ banks=paths(data.islands)
+ tai=paths([data.lakes[0]])
+}`)
+ }
+ if(file==='atlas-base.js'){
+  edit('const delta=bookMap.delta,wetlands=paths(delta.lakes),canals=paths(delta.rivers,false)',
+   `const delta=bookMap.delta
+ let wetlands,canals
+ function prepareDelta(data){
+  wetlands=paths(data.lakes)
+  canals=paths(data.rivers,false)
+ }`)
+  // The asynchronous update and the path builder close over the same sheet.
+  edit('return {...d,l,n,r,s,trace,min:d.z===12?1080:d.z===10?130:38}',
+       'return Object.assign(d,{l,n,r,s,trace,min:d.z===12?1080:d.z===10?130:38})')
+  edit('  const fine=!book&&p>236,regional=p>43\n','')
+  const bounds='const [l,t,r,b]=window.HEIGHTS.bounds'
+  edit(bounds,bounds+`
+  const overlaps=([x0,y0,x1,y1])=>view.x+dx>x0&&view.x-dx<x1&&view.y+dy>y1&&view.y-dy<y0
+  const regional=p>43&&overlaps(delta.bounds)&&surveys.ensure(delta,prepareDelta)
+  const fine=!book&&p>236&&overlaps(window.HEIGHTS.bounds)&&surveys.ensure(water,prepareTaihu)`)
+  edit('view.y-dy<d.n)','view.y-dy<d.n&&surveys.basin(d))')
+ }
+ return script
 }
 
 function streets(){
@@ -72,27 +127,28 @@ const geo=['assets/water.js','assets/relief.js','assets/book-map.js','assets/nat
 // execute in order, with the atlas controls initialized after their inputs.
 assert(geo.every(file=>scripts.some(s=>s.file===file)))
 const app=parts=>parts.join('\n;\n')
-const parts=[`if(![window.HEIGHTS,window.JIANGNAN,window.BOOK_MAP,window.NATION_DATA,window.BASIN_DATA].every(Boolean)){
+const parts=[read('tools/web/surveys.js'),`if(![window.HEIGHTS,window.JIANGNAN,window.BOOK_MAP,window.NATION_DATA,window.BASIN_DATA].every(Boolean)){
  throw new Error('Missing atlas data')
 }`]
 for(const {file,text} of scripts){
  if(!file){parts.push(text);continue}
  if(geo.includes(file)||file==='assets/city-data.js')continue
- let script=read(file)
+ let script=byScale(file,read(file))
  if(file==='city.js'){
   // Reuse exactly the same renderer for all tile bounds and for loaded paths.
   assert.equal(script.match(/window\.CITY_DATA/g)?.length,2)
-  const renderer=script.replaceAll('window.CITY_DATA','sheets')
-  script=read('tools/web/streets.js')+'\nconst citySurvey=onlineStreets('+JSON.stringify(pages)+',sheets=>{\n'+renderer+'\nreturn citySurvey\n})'
+  const indexed=replaceOnce(script,'new Set(window.CITY_DATA.map','new Set(extent.map')
+  const renderer=replaceOnce(indexed,'window.CITY_DATA.map','sheets.map')
+  script=read('tools/web/streets.js')+'\nconst citySurvey=onlineStreets('+JSON.stringify(pages)+',(sheets,extent)=>{\n'+renderer+'\nreturn citySurvey\n})'
  }
  if(file==='journey-map.js'){
   const hook='new ResizeObserver(resize).observe(area)'
-  script=replaceOnce(script,hook,hook+"\n window.addEventListener('atlas:streets',draw)")
+  script=replaceOnce(script,hook,hook+"\n window.addEventListener('atlas:surveys',draw)")
  }
  parts.push(publicAssetPaths(script))
 }
 parts.push("document.getElementById('atlasOpening').dataset.ready='yes'")
-const files=[...geo.map(copy),asset('atlas.js',app(parts))]
+const files=[copy('assets/nation-data.js'),copy('assets/relief.js'),regions(),asset('atlas.js',app(parts))]
 const mark=html.match(/<symbol id="logo"[^>]*>(.*?)<\/symbol>/)?.[1]
 assert(mark)
 const favicon=asset('seal.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 44 44" color="#a13b29" fill="none" stroke="currentColor">'+mark+'</svg>')
