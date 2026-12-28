@@ -1,0 +1,115 @@
+// Regression checks for the project path on Pages and incremental street loading.
+// Default to local fixtures. An explicit public URL runs against the deployed files.
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const path=require('node:path')
+const launch=require('./atlas-browser.cjs')
+const remote=process.argv[2]
+const address=new URL(remote||'https://atlas.invalid/shiyouji/')
+assert(address.pathname.endsWith('/')&&address.protocol==='https:')
+const docs=path.resolve('docs')
+
+async function visit(browser,width,height,scenario='normal'){
+ const touch=width<=690,errors=[],seen=[],survey=[]
+ const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',isMobile:touch,hasTouch:touch})
+ const limit=remote?90000:12000
+ p.setDefaultTimeout(limit)
+ p.on('pageerror',e=>errors.push(e.message))
+ p.on('response',r=>{if(r.status()>=400&&scenario==='normal')errors.push(r.status()+' '+r.url())})
+ await p.addInitScript(()=>{
+  window.drawn=0
+  window.addEventListener('atlas:streets',()=>window.drawn++)
+ })
+ let drop=scenario!=='normal'
+ await p.route('**/*',async route=>{
+  const req=route.request(),url=req.url()
+  if(!url.startsWith(address.href)){errors.push(url);return route.abort()}
+  const file=new URL(url).pathname.slice(address.pathname.length)||'index.html'
+  seen.push(file)
+  if(file.startsWith('streets/'))survey.push(file)
+  if(remote)return route.continue()
+  if(drop&&(scenario==='street'&&file.startsWith('streets/')||scenario==='core'&&file.startsWith('atlas.')||scenario==='terrain'&&file.startsWith('assets/relief.'))){
+   drop=false
+   return route.fulfill({status:503,body:''})
+  }
+  const local=path.resolve(docs,file)
+  if(!local.startsWith(docs+path.sep)||!fs.existsSync(local)){
+   errors.push(file)
+   return route.abort()
+  }
+  await route.fulfill({path:local})
+ })
+ const tap=async selector=>{
+  const b=p.locator(selector).first()
+  await (touch?b.tap():b.click())
+  await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
+ }
+ let response=await p.goto(address.href,{waitUntil:'domcontentloaded'})
+ assert.equal(response.status(),200)
+ if(scenario==='core'||scenario==='terrain'){
+  await p.locator('#atlasOpening button').waitFor()
+  await Promise.all([p.waitForEvent('domcontentloaded'),p.locator('#atlasOpening button').click()])
+  // The intentionally incomplete first load can report a missing dependency.
+  errors.length=0
+ }
+ await p.locator('#atlasOpening').waitFor({state:'detached'})
+ await p.evaluate(()=>document.fonts.ready)
+ assert.deepEqual(await p.evaluate(()=>[document.body.scrollWidth,library.length,all.length,desk.stops.length,atNation()]),[width,54,63,63,true])
+ assert.equal(survey.length,0,'no streets on the opening spread')
+ assert(!seen.some(s=>s.includes('city-data.js')||s.endsWith('.md')||s.includes('archive/')))
+ const firstPaint=seen.length
+ await tap('#extent [data-act=bian]')
+ if(scenario==='street'){
+  await p.locator('#atlasNetwork button').waitFor()
+  assert.equal(await p.evaluate(()=>current.region),'bian')
+  await tap('#atlasNetwork button')
+  await p.waitForFunction(()=>window.drawn&&document.querySelector('#atlasNetwork').hidden)
+  assert(survey.length>new Set(survey).size)
+ }
+ await p.waitForFunction(()=>window.drawn>0)
+ await p.waitForLoadState('networkidle')
+ const bianCount=survey.length
+ assert(bianCount>0&&bianCount<12)
+ // On a short screen the main address may give way to a branch label.
+ await tap('#country .vendor[data-open^=visit-bjfirst]:visible')
+ assert.equal(await p.locator('.sibling').count(),3)
+ await tap('.sibling[data-open=visit-bjfirst]')
+ assert((await p.locator('.venueEntry h2').innerText()).includes('寺后街总店'))
+ await tap('#backToMap')
+ const previously=await p.evaluate(()=>window.drawn)
+ await tap('#extent [data-act=lingnan]')
+ await tap('.label[data-id=lnGuangzhou]')
+ await tap('#read [data-act=locate]')
+ await p.waitForFunction(n=>window.drawn>n,previously)
+ await tap('#country .vendor[data-open=visit-lnTao]')
+ await tap('.sibling[data-open=visit-lnTaoBeijing]')
+ assert((await p.locator('.venueEntry h2').innerText()).includes('北京路'))
+ assert.equal(await p.locator('[data-provider=amap]').getAttribute('href'),await p.evaluate(()=>ROUTE_QR.lnTaoBeijing[0]))
+ await tap('#backToMap')
+ await tap('#extent [data-act=nation]')
+ await tap('[data-menu=taste]');await tap('#drawer [data-v=荔枝]')
+ await tap('[data-er-stop=bsFu]')
+ assert.equal(await p.evaluate(()=>current.id),'bsFu')
+ await tap('#read .citation')
+ assert((await p.locator('#rPages').innerText()).includes('荔枝'))
+ await tap('#backToMap')
+ await tap('#eraRibbon [data-act=clear]')
+ await tap('#extent [data-act=bian]')
+ await p.waitForLoadState('networkidle')
+ assert.equal(survey.length-new Set(survey).size,scenario==='street'?1:0)
+ assert(await p.locator('#atlasNetwork').isHidden())
+ assert.deepEqual(errors,[])
+ console.log(width,scenario,'OK. Initial requests',firstPaint,'Kaifeng street files',bianCount,'unique street files',new Set(survey).size)
+ await p.close()
+}
+;(async()=>{
+ const b=await launch()
+ try{
+  for(const [w,h] of [[1366,800],[390,844],[728,565],[360,668]])await visit(b,w,h)
+  if(!remote){
+   await visit(b,1366,800,'street')
+   await visit(b,390,844,'core')
+   await visit(b,360,668,'terrain')
+  }
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>食游记 · 山河卷</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="shops.css"><link rel="stylesheet" href="timeline.css"></head>
+<body>
+<main id="folio">
+<svg class="symbols" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 40 42"><g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path stroke-width="2.3" d="M3 1.7L36 2Q39 3 38 14L37.7 38Q34 41 5 40Q1.5 40 2 23L1.6 6Z"/><g stroke-width="2.1"><path d="M6 13Q15 11 20 5Q24 10 34 13M8 16H32V20H9V29L18 26M13 10H27M20 13V19M14 23Q21 27 33 29M28 22L22 26M6 32Q12 29 20 32T34 32M6 36Q12 33 20 36T34 36"/></g></g></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></symbol>
+<symbol id="saved" viewBox="0 0 24 24"><path d="M5.5 3H18.5V21L12 16.5L5.5 21Z"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="M2 7L12 2 22 7 12 12ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 4H6V7H3ZM10 5.5H21M3 11H6V14H3ZM10 12.5H21M3 18H6V21H3ZM10 19.5H21"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M16 4L8 12 16 20"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M8 4L16 12 8 20"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M5 8L12 15 19 8"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18"/></symbol>
+<symbol id="recenter" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4M1 12h4M12 19v4M19 12h4"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6"/></symbol>
+<symbol id="pair" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20M16 6l6 6-6 6"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M3 12h18"/></symbol>
+<symbol id="dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.1"/></symbol>
+<symbol id="qrcode" viewBox="0 0 24 24"><path d="M2 2h7v7H2zM15 2h7v7h-7zM2 15h7v7H2zM12 2v6M2 12h5m2 0h5v3h-2v5m3-8h7v3m-6 2v5h6m-2-5v2M5 5h1v1H5zM18 5h1v1h-1zM5 18h1v1H5z"/></symbol>
+</defs></svg>
+<header>
+<button class="brand" data-act="home" aria-label="食游记，全图复位"><svg><use href="#logo"/></svg>食游记</button>
+<span class="vol">山河卷</span>
+<nav id="catalogue">
+ <button data-menu="index"><svg><use href="#grid"/></svg>风物索引</button>
+ <button data-menu="taste">循味<svg><use href="#down"/></svg></button>
+ <button data-menu="who">人物<svg><use href="#down"/></svg></button>
+ <button data-menu="source">文献<svg><use href="#down"/></svg></button>
+ <button data-menu="time">时令<svg><use href="#down"/></svg></button>
+ <button id="todayLink" data-open="today">今日寻味</button>
+</nav>
+<div class="topTools">
+ <button data-menu="layers"><svg><use href="#stack"/></svg><span>图层</span></button>
+ <button data-menu="bookmarks" aria-label="藏签"><svg><use href="#saved"/></svg><span>藏签</span></button>
+ <button data-menu="search" aria-label="检索"><svg><use href="#find"/></svg></button>
+</div>
+</header>
+<div id="spread">
+ <section class="plate" aria-label="山河食事地图">
+  <section id="journey" hidden aria-label="书中与今日的地理对照">
+    <div id="gazHead"></div>
+    <div id="gazMap" aria-label="方位图，可拖动和缩放">
+      <canvas id="gazTerrain"></canvas><div id="gazPins"></div>
+      <div id="townHint"></div><div id="gazScale"></div>
+      <div class="gazTools"><button data-gaz="plus" aria-label="放大方位图"><svg><use href="#share"/></svg></button><button data-gaz="minus" aria-label="缩小方位图"><svg><use href="#minus"/></svg></button><button data-gaz="reset" aria-label="重新定位"><svg><use href="#recenter"/></svg></button></div>
+    </div>
+    <div id="gazText" aria-live="polite"></div>
+  </section>
+  <div id="frame">
+   <div id="map" tabindex="0" aria-label="拖动地图，滚轮或双指缩放，选择图中风物">
+     <canvas id="terrain"></canvas>
+     <div id="legendText"></div>
+     <svg id="links" aria-hidden="true"></svg>
+     <div id="country"></div><div id="drawings"></div><div id="notes"></div><div id="names"></div>
+     <svg id="gradules" aria-hidden="true"></svg>
+   </div>
+   <nav id="extent" aria-label="移至常用图幅"><button data-act="nation">全国</button><button data-act="jiangnan">江南</button><button data-act="lake">太湖</button><button data-act="bashu">巴蜀</button><button data-act="lingnan">岭南</button><button data-act="bian">汴梁</button></nav>
+   <button id="visitRegion" data-act="nowHere" hidden></button>
+   <div id="imprint">
+     <div class="imprintSide">江南卷　第一图</div>
+     <h1>太湖食事</h1>
+     <div class="epigraph">湖山之胜，亦在杯箸间<div>吴中</div></div>
+   </div>
+   <div id="north"></div>
+   <div id="rule"></div>
+   <div id="filter"></div>
+   <button id="nearLeaf" data-act="nearest" hidden><small>近处一笺</small><b></b><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   <section id="zoom" aria-label="调整视野">
+    <button data-act="plus" aria-label="放大"><svg><use href="#share"/></svg></button>
+    <button data-act="minus" aria-label="缩小"><svg><use href="#minus"/></svg></button>
+    <button data-act="reset" aria-label="地图复位"><svg><use href="#recenter"/></svg></button>
+    <button data-act="wide" aria-label="展开整幅地图"><svg><use href="#expand"/></svg></button>
+   </section>
+   <div id="hover" hidden></div>
+  </div>
+  <section id="eraRibbon" hidden aria-label="年代、人物与食物"></section>
+  <div id="mapbar">
+   <div id="facets"></div>
+   <div id="where"></div>
+   <button id="eraToggle" data-act="eraRibbon" aria-pressed="false" aria-label="按年代读图"><span>年代</span></button>
+   <button data-act="meta" aria-label="读图说明"><svg><use href="#dots"/></svg><span>图说</span></button>
+  </div>
+ </section>
+ <aside id="leaf" aria-label="风物笺">
+  <button class="handle" data-act="sheet" aria-label="展开或收起风物笺"></button>
+  <div id="foliohead"></div>
+  <div id="read"></div>
+  <div id="foot"></div>
+ </aside>
+ <section id="reader" aria-label="图旁读本" hidden>
+  <div class="rbar">
+    <button data-r="close" id="backToMap" title="收起读本，回到刚才的地图"> <svg><use href="#prev"/></svg>回图</button>
+    <strong id="rTitle"></strong>
+    <button data-r="contents" aria-expanded="false"><svg><use href="#grid"/></svg>目录</button>
+    <button data-r="places" aria-expanded="false">地名</button>
+    <button data-r="find" aria-label="查找原文" title="查找原文"><svg><use href="#find"/></svg></button>
+    <button data-r="font" aria-label="调节字号" title="调节字号">字<span>号</span></button>
+    <button data-r="expand" aria-label="展开阅读" title="展开阅读"><svg><use href="#expand"/></svg></button>
+  </div>
+  <div id="rStage">
+    <div tabindex="0" id="rPages" aria-label="正文"></div>
+    <div id="rPanel" hidden></div>
+  </div>
+  <div id="rFoot"></div>
+ </section>
+</div>
+<button id="veil" hidden aria-label="关闭检索"></button>
+<section id="drawer" hidden aria-label="地图索引"></section>
+<div id="toast" role="status"></div>
+<dialog id="dialog"><button class="close" data-act="close" aria-label="关闭"><svg><use href="#exit"/></svg></button><div id="overlay"></div></dialog>
+</main>
+<script src="assets/water.js"></script>
+<script src="assets/relief.js"></script>
+<script src="assets/west.js"></script>
+<script src="assets/east.js"></script>
+<script src="assets/afar.js"></script>
+<script src="art.js"></script>
+<script src="assets/classics.js"></script>
+<script src="assets/poems.js"></script>
+<script src="assets/guides.js"></script>
+<script src="assets/book-map.js"></script>
+<script src="assets/places.js"></script>
+<script src="assets/today.js"></script>
+<script src="assets/streets.js"></script>
+<script>window.VENDORS={}</script>
+<script src="assets/vendors/yuxing.js"></script>
+<script src="assets/vendors/hangyang.js"></script>
+<script src="assets/vendors/aochang.js"></script>
+<script src="assets/bashu.js"></script>
+<script src="assets/lingnan.js"></script>
+<script src="assets/bian.js"></script>
+<script src="assets/horizons.js"></script>
+<script src="register.js"></script>
+<script src="assets/vendor-streets.js"></script>
+<script src="assets/city-data.js"></script>
+<script src="assets/route-qr.js"></script>
+<script src="shops.js"></script>
+<script src="city.js"></script>
+<script src="journey-map.js"></script>
+<script src="journey.js"></script>
+<script src="reader.js"></script>
+<script src="assets/nation-data.js"></script>
+<script src="assets/basin-data.js"></script>
+<script src="atlas-base.js"></script>
+<script src="selection.js"></script>
+<script src="atlas.js"></script>
+<script src="timeline.js"></script>
+<script src="main.js"></script>
+</body></html>

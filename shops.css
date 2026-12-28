@@ -1,0 +1,97 @@
+/* Each address keeps its own route and place in the reading history. */
+#reader .venueEntry{padding-top:clamp(16px,3.5cqh,32px)}
+#reader .venueEntry .entryMeta{display:flex;justify-content:space-between;font-size:14px;letter-spacing:.1em}
+.venueEntry .entryMeta span{color:var(--soft);font:14px var(--nums);letter-spacing:.08em}
+#reader .venueEntry h2{font-size:clamp(23px,4.6cqw,34px);letter-spacing:.06em;margin:.25em 0 .18em}
+#reader .venueEntry .shopAddress{margin:0 0 .82em;color:#494b40;line-height:1.72}
+.venueEntry .routeRow{display:flex;align-items:center;gap:clamp(13px,3.8cqw,34px);flex-wrap:wrap;line-height:1.4}
+.routeRow a,.routeRow button{font-size:15px;min-height:36px;gap:5px;letter-spacing:.045em;white-space:nowrap}
+.routeRow a{display:inline-flex;align-items:center;color:#345956}.routeRow a svg{transform:rotate(-42deg)}
+.routeRow a:first-child{background:#963625;color:#fffdf5;padding:0 1em}
+.routeRow a:first-child:hover{color:white!important;background:#802a1a}
+.routeRow svg{width:16px;height:16px}
+.routeRow button{font-size:14px}
+.routeNote{font-size:13px;line-height:1.72;color:var(--soft);margin:.62em 0 0;letter-spacing:.03em}
+#reader .storeNote{border-left:1px solid #a58577;padding-left:1em;font-size:max(14px,.81em);margin:0 0 1.15em;line-height:1.85;color:#484a42}
+.visitTabs{display:flex;align-items:center;gap:clamp(16px,4.1cqw,48px);border-block:1px solid var(--rule);margin:1em 0 0}
+.visitTabs button{height:44px;letter-spacing:.13em;font-size:16px;font-weight:600}
+.visitTabs button[aria-pressed=true]{box-shadow:0 2px 0 var(--red);color:var(--red)}
+.visitPanel{padding:1.1em 0 0}
+#reader .visitPanel h3{margin:0 0 .7em;font-size:1em;font-weight:600}
+#reader .visitPanel h4{margin:.65em 0}
+.visitPanel .sourceNote,.visitPanel .almanac{margin:0;padding:0;border:none}
+.visitPanel .sourceNote p{margin:0 0 1em}
+.visitPanel .sourceNote h4{font-size:15px}
+.visitPanel .almanac small,.visitPanel>small{display:block;margin:0 0 1.35em;font:13px/1.75 var(--font);color:#6c695d}
+.visitPanel .almanac b{color:#774435}
+.visitPanel>small{margin-block:1em}
+.shopScope{display:flex;align-items:baseline;justify-content:space-between;font-size:15px;letter-spacing:.09em;line-height:1.7;gap:4px}
+.shopScope b{font-weight:590}
+.shopScope span{color:#42625b;font-size:14px;letter-spacing:.025em}
+#reader .shopList p{font-size:max(14px,.8em);color:#5d6056;line-height:1.8;letter-spacing:.035em;margin:.45em 0 1em}
+.shopList .sibling{border-top:1px solid var(--hair);width:100%;min-height:62px;display:flex;gap:1em;align-items:baseline;letter-spacing:.045em;font-size:17px;padding:.68em 0 .72em;line-height:1.68;text-align:left}
+.sibling i{font:italic 15px var(--nums);color:var(--soft)}
+.sibling span{flex:1;white-space:normal;font-weight:610}
+.sibling small{display:block;font-size:14px;font-weight:470;color:var(--soft)}
+.sibling em{font-size:13px;font-style:normal;color:var(--soft)}
+.sibling[aria-pressed=true] i,.sibling[aria-pressed=true] em,.sibling.lit{color:var(--red)}
+.sibling svg{width:15px;height:15px}
+#townHint{position:absolute;left:9px;top:7px;background:#faf9f2eb;color:#405c55;font-size:12px;letter-spacing:.04em;pointer-events:none;padding:4px 8px;border-left:1px solid #55746e}
+#townHint:empty{display:none}
+.shopMap #gazText{padding-top:14px}
+.shopMap .gazLine strong{font-size:clamp(16px,3.4cqw,21px)}
+.shopMap .gazPin i{border-radius:0}
+.shopMap .gazPin.focus i{border-radius:50%}
+.shopMap .gazPin sup{font-size:12px}
+.shopMap #gazHead{gap:clamp(10px,3cqw,21px)}
+.shopMap .gazPin.miniPin i{width:10px;height:10px;border-color:var(--red)}
+.shopMap .gazPin.miniPin:not(.focus) i{background:#fbeee1}
+#gazHead .groupControl{white-space:nowrap}
+#reader .todayDirectory h2 small{letter-spacing:.05em;font-size:13px}
+.todayDirectory .stopRows button em{color:#41665f}
+.phoneRoute{text-align:center}
+.phoneRoute h2{font-size:clamp(20px,4vw,28px)}
+.phoneRoute img{width:min(100%,300px);margin:1em auto;image-rendering:pixelated}
+.phoneRoute p{text-align:center}
+.phoneRoute small{display:block}
+.phoneRoute button{color:var(--red);padding:12px}
+@container (width < 500px){
+ .routeRow a,.routeRow button{font-size:13px;letter-spacing:0;gap:4px}
+ .routeRow a:first-child{padding:0 .68em}
+ .visitTabs button{font-size:14px;height:38px}
+ .shopScope,.shopScope span{font-size:13px}
+ .shopList .sibling{gap:.65em;font-size:15px}
+ .sibling small{font-size:13px}
+ #reader .venueEntry .entryMeta{font-size:12px}
+ #reader .venueEntry .shopAddress{font-size:14px}
+ .shopMap #gazHead button{font-size:12px}
+ #reader .venueEntry h2{font-size:22px}
+ #reader .venueEntry .shopAddress button{font-size:13px}
+ .routeNote{font-size:12px}
+}
+@media(max-width:690px){
+ #reader .venueEntry{padding-top:11px}
+ #reader .venueEntry h2{font-size:21px;line-height:1.4}
+ #reader .venueEntry .shopAddress{margin-bottom:8px}
+ .visitTabs{margin-top:11px}
+ .visitPanel{padding-top:.8em}
+ .shopMap #gazHead{gap:12px}
+ #townHint{font-size:11px;top:3px;left:5px;padding:1px 4px}
+ .shopMap .gazPin sup{font-size:10px}
+ #reader .storeNote{font-size:13px;line-height:1.6;margin:0 0 10px}
+}
+@container (width < 385px){
+ .venueEntry .routeRow{gap:8px}
+ .routeRow a,.routeRow button{font-size:12px;gap:2px}
+ .routeRow svg{width:13px}
+ .visitTabs button{letter-spacing:.07em}
+ .shopScope,.shopScope span{letter-spacing:0}
+}
+
+
+.cityList{display:flex;flex-wrap:wrap;gap:1.3em;font-size:14px;letter-spacing:.045em;color:#35605b}
+.cityList button{padding:.25em 0;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--hair)}
+#reader .shopList h4{margin-top:1.4em}
+.shopMap .gazPin b{line-height:1.3}
+@container (width < 410px){.shopMap #gazHead{gap:10px}.shopMap #gazHead button{font-size:12px;letter-spacing:0;gap:2px}}
+@media(max-width:390px){#journey.shopMap #gazHead{gap:10px}#journey.shopMap #gazHead button{letter-spacing:0;gap:1px}}

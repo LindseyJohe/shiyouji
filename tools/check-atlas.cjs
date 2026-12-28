@@ -1,0 +1,81 @@
+const launchAtlasBrowser=require('./atlas-browser.cjs')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await launchAtlasBrowser()
+ const errors=[]
+ for(const [width,height] of [[1366,800],[390,844],[728,565],[360,668]]){
+  const touch=width<650
+  const p=await browser.newPage({viewport:{width,height},offline:true,reducedMotion:'reduce',hasTouch:touch,isMobile:touch})
+  p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,200))})
+  p.setDefaultTimeout(6000)
+  await p.goto('file://'+process.cwd()+'/江南食事.html')
+  await p.evaluate(()=>document.fonts.ready)
+  const click=async s=>{
+    const a=p.locator(s).first()
+    if(touch)await a.tap()
+    else await a.click()
+    await p.waitForTimeout(43)
+  },get=expr=>p.evaluate(expr)
+  const act=a=>click('[data-act='+a+']'),menu=m=>click('[data-menu='+m+']')
+  const search=async word=>{
+    await menu('search');await p.fill('#drawer input',word)
+    await p.locator('#drawer input').press('Enter');await p.waitForTimeout(60)
+  }
+  const pair=()=>get('[fixed.d.id,fixed.d.voices[fixed.voice].who,current.id,current.voices[voice].who]')
+  console.log(width,'markup',await get('[library.length,all.length,library.filter(d=>!d.label.hidden).length]'))
+  assert.deepEqual(await get('[library.length,all.length]'),[54,63])
+  assert.equal(await get('document.body.scrollWidth'),width)
+  assert(await get('Array.from(document.images).every(i=>i.naturalWidth>0)'))
+  if(touch){await click('.voices button[data-voice="2"]');assert(await get('expanded'));await act('home');await act('lake')}
+  await search('王恺');assert.equal(await get('current.voices[voice].who'),'王恺')
+  await search('阳澄湖 王恺');assert.equal(await get('current.id'),'lakeCrab')
+  await menu('who');await click('[data-v="苏轼"]');await act('compare')
+  assert.deepEqual(await pair(),['huishan','苏轼','lu','苏轼'])
+  const both=await get('document.querySelector(".parallel").offsetHeight>0')
+  if(both){await act('seeFixed');assert.equal(await get('document.querySelector(".show").classList.contains("active")'),false);await act('seeCurrent')}
+  await act('swap');assert.deepEqual(await pair(),['lu','苏轼','huishan','苏轼'])
+  await act('end');await act('clear')
+  await act('home');await act('lake');await act('compare')
+  assert.deepEqual(await pair(),['crab','袁枚','lakeCrab','黄子云'])
+  await menu('index');await click('#drawer [data-id=yangshan]')
+  assert.deepEqual(await pair(),['crab','袁枚','yangshan','顾岫荫'])
+  await act('end');await act('star')
+  await p.reload();await p.evaluate(()=>document.fonts.ready)
+  await menu('bookmarks');await click('#drawer [data-id=yangshan]');await act('star')
+  await menu('time');await click('#drawer [data-v=唐]');assert.equal(await get('visible().length'),12)
+  await act('clear')
+  await menu('source');await click('#drawer [data-id=lu][data-index="1"]');assert.equal(await get('current.voices[voice].who'),'苏轼')
+  await click('[data-r=close]');await menu('layers')
+  for(let k of ['relief','words','notes','roads','water','sketch','grids']){await click('[data-layer='+k+']');assert.equal(await get('layers.'+k),false);await click('[data-layer='+k+']')}
+  await act('dismiss');await act('home');await act('lake')
+  await act('inspect');await act('close');await act('visit');assert.equal(await p.locator('#rPages img').count(),1);await click('[data-r=close]')
+  await act('meta');await act('close');await act('wide');await click('#names .dot[data-id=xishan]');assert.equal(await get('current.id'),'xishan')
+  await act('home');await act('lake');await click('#facets [data-v="茶"]');assert(await get('visible().every(d=>d.kind==="茶")'))
+  await act('clear');await act('lake')
+  await act('plus');assert(await get('state.z>1'))
+  await act('minus');await act('reset');assert.equal(await get('state.z'),1)
+  await act('home');await act('lake')
+  if(!touch){
+   await click('#names .dot[data-id=crab]');assert(await get('state.z>2'))
+   if(width>900){
+     await click('#notes [data-id=crab][data-index="1"]');assert.equal(await get('voice'),1)
+   }
+   const rect=await p.locator('#map').boundingBox()
+   await p.mouse.move(rect.x+rect.width*.5,rect.y+rect.height*.5)
+   await p.mouse.wheel(0,-235);await p.waitForTimeout(150)
+   assert(await get('state.z>3'))
+   const a=await get('state.x')
+   await p.mouse.down();await p.mouse.move(rect.x+rect.width*.6,rect.y+rect.height*.52,{steps:7});await p.mouse.up()
+   assert(await get('state.x')<a)
+   assert.equal(await get('current.id'),'crab')
+   await act('reset')
+  }
+  await act('home');await act('lake')
+  const notReachable=await get('lakeside.filter(d=>{const r=d.dot.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest("button")!==d.dot}).map(d=>d.id)')
+  assert.deepEqual(notReachable,[])
+  console.log(width,'pass')
+  await p.close()
+ }
+ console.log('errors',errors);assert.equal(errors.length,0)
+ await browser.close()
+})().catch(e=>{console.error(e);process.exit(1)})

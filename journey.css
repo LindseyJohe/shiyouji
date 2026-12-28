@@ -1,0 +1,174 @@
+/* In the reader, teal dots mark geographical terms. Vermilion stays with a selected passage. */
+.placeWord{display:inline;letter-spacing:inherit;line-height:inherit;font:inherit;color:#355e59;text-decoration:underline dotted #648780;text-underline-offset:.21em;text-decoration-thickness:1px;text-decoration-skip-ink:none;white-space:normal}
+.placeWord.isHere,.placeWord:hover{color:var(--red);text-decoration:underline solid currentColor;text-underline-offset:.24em}
+.placeWord:focus-visible{outline-offset:0}
+#todayLink{color:var(--red)}
+#todayLink[aria-pressed=true]{text-decoration:underline;text-underline-offset:7px}
+#reader:not(.readingBook) .rbar [data-r=places]{display:none}
+#reader .rbar{gap:clamp(7px,2.6cqw,19px)}
+#reader .rbar button{letter-spacing:.02em}
+#reader .rbar [data-r=places],#reader .rbar [data-r=contents]{font-size:14px}
+#reader .rbar #rTitle{letter-spacing:.045em}
+#reader .rbar [data-r=close]{padding-right:.65em}
+#reader .nowEntry{color:#355e59}
+.entry .inMap+.inMap{margin-top:.2em}
+.withGaz #frame,.withGaz #mapbar{display:none}
+#journey{height:100%;flex:1;min-height:0;display:flex;flex-direction:column;container-type:size;position:relative;isolation:isolate}
+#gazHead,#gazText{flex:none}
+#gazHead{display:flex;align-items:center;gap:16px;height:42px;padding:0 1px 10px;font-size:14px}
+#gazHead button{height:34px;gap:6px;font-size:14px;letter-spacing:.04em}
+#gazHead button:last-child{margin-left:auto;font-size:13px;color:var(--soft)}
+#gazHead svg{width:16px}
+#gazHead span{color:var(--soft);padding-left:15px;border-left:1px solid var(--rule);line-height:1.25;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#gazMap{flex:1;min-height:0;position:relative;overflow:hidden;cursor:grab;touch-action:none;user-select:none;border:1px solid #888476;outline:1px solid #837f70;outline-offset:3px}
+#gazMap:active{cursor:grabbing}
+#gazTerrain,#gazPins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#gazPins em{position:absolute;translate:-50% -50%;color:#3e605d;letter-spacing:.18em;font:500 13px var(--font);text-shadow:0 0 2px var(--paper)}
+.gazPin{display:block;pointer-events:auto;position:absolute;touch-action:none;color:#292e27;width:16px;height:16px;font-weight:570;letter-spacing:.06em}
+.gazPin i{position:absolute;left:50%;top:50%;translate:-50% -50%;border:1.2px solid;width:8px;height:8px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 2px #faf9f2b5}
+.gazPin i:after{content:"";position:absolute;inset:-8px}
+.gazPin b{font-weight:inherit;position:absolute;display:flex;align-items:center;white-space:nowrap;text-shadow:0 0 3px var(--paper),1px 1px 3px var(--paper),-2px -1px 4px var(--paper);isolation:isolate}
+.gazPin b:before{content:"";position:absolute;inset:-6px;z-index:-1;background:radial-gradient(ellipse,#faf9f2eb 10%,transparent 73%)}
+.gazPin.focus{font-weight:670;color:var(--red);z-index:2}
+.gazPin.focus i{background:currentColor;width:11px;height:11px;box-shadow:0 0 0 3px var(--paper),0 0 0 4px currentColor}
+.gazPin.scenery{color:#686960;font-weight:480;pointer-events:none}
+.gazPin.scenery i{border:none;background:currentColor;width:3px;height:3px}
+#gazPins button:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+#gazScale{display:flex;align-items:center;gap:6px;font:12px var(--nums);position:absolute;left:12px;bottom:10px;padding:4px 6px;background:#faf9f2c7}
+#gazScale i{height:5px;border:1px solid;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.gazTools{position:absolute;right:10px;bottom:10px;display:grid;border:1px solid var(--rule);background:#faf9f2ed}
+.gazTools button{width:33px;height:33px}
+.gazTools button+button{border-top:1px solid var(--hair)}
+.gazTools svg{width:16px}
+#gazText{padding:clamp(11px,3cqh,23px) 1px clamp(10px,2cqh,20px);font-size:clamp(14px,2.8cqw,16px);letter-spacing:.045em}
+.gazLine,.gazActions{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+.gazLine strong{font-size:clamp(18px,4cqw,23px);font-weight:620;letter-spacing:.08em}
+.gazLine small{font:14px var(--nums);color:var(--soft);margin-left:.45em}
+.gazLine svg,.gazActions svg{width:16px}
+#gazText p{margin:.38em 0;line-height:1.84}
+.gazActions{border-top:1px solid var(--hair);margin-top:11px;padding-top:5px;font-size:14px}
+.gazActions button{min-height:32px}
+.gazActions button[data-open]{color:var(--red)}
+.placeList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));column-gap:1.7em}
+.placeList button{border-top:1px solid var(--hair);min-height:50px;justify-content:space-between;text-align:left;letter-spacing:.04em}
+.placeList small,.placeList i,.placeDetail small{font:13px var(--nums);color:var(--soft)}
+.placeList small{margin-left:8px}
+.placeDetail{padding-top:15px}
+.placeDetail h3{font-size:24px;font-weight:560;margin:.7em 0 .3em}
+.placeDetail h4{font-size:15px;font-weight:520;color:var(--red);margin:25px 0 8px}
+.placeDetail p{font-size:17px;line-height:2;letter-spacing:.05em}
+.placeDetail small{line-height:1.6}
+.placeDetail>button:first-child{font-size:14px;color:var(--red)}
+.gazIndexNote{font-size:14px;color:var(--soft);margin:12px 0}
+#reader .street{margin-top:1em}
+#reader .street>button{position:relative;width:100%}
+.street button>svg{position:absolute;bottom:8px;right:8px;background:var(--paper);padding:4px;width:26px;height:26px}
+.venueEntry h2{margin-bottom:.25em}
+.venueEntry h3{margin-top:.55em;font-size:1.04em}
+.venueEntry .further p{margin-bottom:1em}
+.venueEntry .sourceNote .credit{white-space:normal;text-align:left;justify-content:flex-start;line-height:1.8;padding:5px 0}
+#reader .venueEntry .shopAddress{font-size:15px}
+#reader .venueEntry .shopAddress button{font-size:14px}
+.almanac{margin-top:1.6em;padding:1em 0 0;border-top:1px solid var(--rule)}
+.almanac h4{font-size:.91em;margin:0 0 1em}
+.almanac>div{display:grid;grid-template-columns:minmax(90px,24%) 1fr;gap:10px;align-items:baseline;font-size:max(15px,.84em);line-height:1.85;padding-bottom:1.1em}
+.almanac>div b{font:500 1em/1.7 var(--nums);letter-spacing:.025em}
+.almanac>div span{padding-left:1em;border-left:1px solid var(--rule);position:relative}
+.almanac>div span:before{content:'';position:absolute;left:-3.5px;top:.76em;height:6px;width:6px;rotate:45deg;background:var(--red)}
+.nowChoices{display:flex;flex-wrap:wrap;align-items:center;gap:3px 1.1em;margin-bottom:15px;font-size:15px}
+.nowChoices button{min-height:34px;border-bottom:1px solid transparent}
+.nowChoices button[aria-pressed=true]{border-bottom-color:var(--red)}
+.stopRows{border-bottom:1px solid var(--rule);margin-bottom:18px}
+.stopRows button{width:100%;text-align:left;border-top:1px solid var(--hair);display:flex;gap:1em;line-height:1.65;padding:14px 0;letter-spacing:.045em}
+.stopRows button i{font:italic 15px var(--nums);color:var(--red)}
+.stopRows b{font-weight:590;font-size:.98em;white-space:normal}
+.stopRows button span{flex:1}
+.stopRows button em,.stopRows button small{display:block;font:14px/1.65 var(--font);color:var(--soft);white-space:normal}
+.stopRows button em{max-width:26%;text-align:right}
+.stopRows svg{width:17px}
+.emptyWish{font-size:16px;color:var(--soft);padding:14px 0}
+#reader #rFoot [data-pick]{color:var(--red)}
+#reader #rFoot [data-r=mark]{display:flex;flex:none}
+@media(max-width:1120px){
+ #catalogue{gap:16px;margin-left:1vw}
+ header{gap:10px}
+ #catalogue button{letter-spacing:.04em}
+ #catalogue button+button{gap:4px}
+}
+@media(min-width:691px) and (max-width:830px){
+ #catalogue{gap:12px;margin-left:0}
+ .brand{font-size:22px}
+ #catalogue button{font-size:13px;letter-spacing:0}
+ .topTools{gap:10px}
+}
+@container (width<440px){
+ #reader .rbar{gap:8px}
+ #reader .rbar [data-r=places],#reader .rbar [data-r=contents]{font-size:13px}
+ .stopRows button{gap:.5em}
+ .stopRows button em,.stopRows button small{font-size:12px;letter-spacing:0}
+ .nowChoices{font-size:14px;column-gap:.95em}
+ .gazActions{font-size:13px}
+ .gazLine strong{font-size:17px}
+}
+@media(max-width:690px){
+ #catalogue{gap:0;margin:0}
+ #catalogue button{letter-spacing:0}
+ #catalogue button:first-child svg{display:none}
+ #folio.withGaz:not(.immersive) #reader{height:62%}
+ .withGaz #journey{padding:0 4px}
+ #gazHead{height:28px;padding-bottom:7px}
+ #gazHead button,#gazHead span{font-size:12px}
+ #gazHead button:last-child{font-size:12px}
+ #gazText{padding:8px 0 0;display:flex;align-items:center;gap:5px;justify-content:space-between}
+ #gazText p,.gazActions [data-r=local],#journey[data-kind=today] #gazText{display:none}
+ .gazLine strong{font-size:15px;letter-spacing:0}
+ .gazLine small{display:none}
+ .gazActions{border:0;margin:0;padding:0}
+ .gazTools{right:5px;bottom:5px}
+ .gazTools button{width:28px;height:28px}
+ #gazScale{font-size:10px;bottom:3px;left:3px}
+ #gazScale i{height:4px}
+ #folio.immersive #reader{height:100%}
+}
+@media(max-width:370px){
+ header{gap:8px}
+ #catalogue button{font-size:12px}
+ #catalogue button+button{gap:1px}
+ .topTools{gap:10px}
+ .gazActions button{font-size:12px;gap:2px}
+ .gazLine strong{font-size:14px}
+ .gazLine svg{width:13px}
+}
+@container (width<350px){
+ #reader .rbar{gap:6px;padding-inline:12px}
+ #rTitle{font-size:15px;letter-spacing:0}
+ #reader .rbar [data-r=close]{padding-right:.3em}
+}
+
+.gazPin sup{font:italic 11px var(--nums);margin:-6px 0 0 3px;letter-spacing:0}
+#gazHead .groupControl{font-size:13px;color:#355e59}
+#gazHead .groupControl[aria-pressed=true]{color:var(--red)}
+#gazHead .groupControl svg{width:13px}
+#reader .todayDirectory h2 small{color:var(--soft);font-size:14px;vertical-align:middle;font-weight:500}
+#reader .todayDirectory h2{margin-top:0}
+#rFoot [data-open=sy3]{color:var(--red)}
+@media(max-width:690px){
+ #gazHead .groupControl{font-size:12px}
+ #gazHead .groupControl svg{width:12px}
+ .todayDirectory .nowChoices{font-size:13px;gap:2px 10px;letter-spacing:0}
+ #reader .todayDirectory h2{font-size:22px;margin-bottom:.25em}
+ #reader .todayDirectory{padding-top:12px}
+ #reader .todayDirectory .stopRows button{padding:10px 0}
+ #reader .todayDirectory .nowChoices{margin-bottom:6px}
+}
+@media(max-width:365px){
+ .nowChoices button{letter-spacing:0;font-size:12px}
+ .todayDirectory .nowChoices{column-gap:7px}
+}
+
+.stopRows .lit{color:var(--red)}
+#stopCue{position:absolute;pointer-events:none;z-index:3;background:var(--paper);border:1px solid var(--red);font-size:14px;color:var(--red);white-space:nowrap;box-shadow:0 4px 12px #50432b15;padding:3px 10px;translate:var(--side) calc(-100% - 14px)}
+#stopCue.below{translate:var(--side) 14px}
+#stopCue:after{position:absolute;content:'';left:calc(-1 * var(--side) - 6px);bottom:-20px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--red)}
+#stopCue.below:after{bottom:auto;top:-20px}
+#gazPins .gazPin:focus-visible{outline-offset:1px}

@@ -1,0 +1,360 @@
+/* 极简版年代细条与原书风菱形沿革年表 · 零黑底按钮、零重框、沿用 v0.7 纸墨朱青语汇 */
+#eraToggle{color:var(--ink)}
+#eraToggle[aria-pressed=true]{color:var(--red)}
+#eraToggle span{white-space:nowrap}
+
+/* 平时隐藏；仅在选用年代或多位点作者时贴在图框下沿出现单行细条 */
+#eraRibbon{
+ flex:none;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ min-height:31px;
+ padding:3px 2px 0;
+ border-bottom:1px solid var(--hair);
+ background:transparent;
+ color:var(--ink);
+ font-size:13px;
+}
+.withGaz #eraRibbon{display:none!important}
+.erLead{
+ flex:none;
+ font-weight:620;
+ letter-spacing:.08em;
+ color:var(--red);
+ padding-right:10px;
+ border-right:1px solid var(--rule);
+ line-height:1.2;
+ white-space:nowrap;
+}
+.erList{
+ flex:1;
+ min-width:0;
+ display:flex;
+ align-items:center;
+ gap:clamp(9px,1.5vw,16px);
+ overflow-x:auto;
+ scrollbar-width:none;
+ -webkit-overflow-scrolling:touch;
+}
+.erList::-webkit-scrollbar{display:none}
+.erList button{
+ flex:none;
+ height:26px;
+ padding:0 1px;
+ font-size:13px;
+ letter-spacing:.06em;
+ color:var(--soft);
+ border-bottom:1.5px solid transparent;
+}
+.erList button[aria-pressed=true]{
+ color:var(--red);
+ border-bottom-color:var(--red);
+ font-weight:620;
+}
+.erTools{
+ flex:none;
+ display:inline-flex;
+ align-items:center;
+ gap:2px;
+ border-left:1px solid var(--hair);
+ padding-left:6px;
+}
+.erTools button{
+ width:24px;
+ height:24px;
+ color:var(--soft);
+}
+.erTools button svg{width:14px;height:14px}
+
+/* 今日寻味 → 沿革年表：与原书 .almanac 同源的 1px 发丝线 + 旋转菱形 */
+#reader .todayDirectory.inChronicle{
+ padding-top:clamp(10px,2cqh,22px);
+}
+#reader .todayDirectory.inChronicle h2{
+ font-size:clamp(19px,4cqw,26px);
+ margin-bottom:6px;
+}
+.todayDirectory.inChronicle .nowChoices{
+ margin-bottom:8px;
+ gap:0 1em;
+ font-size:14px;
+}
+.todayDirectory.inChronicle .nowChoices button{
+ min-height:28px;
+}
+.chrWrap{margin-top:2px}
+.chrSub{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-bottom:6px;
+}
+.chrFilters{
+ display:inline-flex;
+ align-items:center;
+ gap:14px;
+}
+.chrFilters button{
+ height:24px;
+ font-size:12.5px;
+ letter-spacing:.05em;
+ color:var(--soft);
+ border-bottom:1.5px solid transparent;
+}
+.chrFilters button[aria-pressed=true]{
+ color:var(--red);
+ border-bottom-color:var(--red);
+ font-weight:600;
+}
+.chrLegend{
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ font-size:11px;
+ color:var(--soft);
+ white-space:nowrap;
+}
+.chrLegend span{
+ display:inline-flex;
+ align-items:center;
+ gap:4px;
+}
+.chrLegend i{
+ display:inline-block;
+ width:6px;
+ height:6px;
+ rotate:45deg;
+}
+
+.chrMatrix{
+ border-top:1px solid var(--rule);
+ border-bottom:1px solid var(--hair);
+ padding:5px 0 4px;
+}
+.chrAxis{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ height:15px;
+ margin-bottom:2px;
+}
+.chrAxisSpacer{
+ width:58px;
+ flex:none;
+ font-size:10.5px;
+ color:var(--soft);
+ letter-spacing:.06em;
+}
+.chrAxisTicks{
+ position:relative;
+ flex:1;
+ min-width:0;
+ height:14px;
+ font:10px var(--nums);
+ color:var(--soft);
+}
+.chrAxisTicks span{
+ position:absolute;
+ top:0;
+ transform:translateX(-50%);
+ white-space:nowrap;
+}
+.chrAxisTicks span:first-child{transform:translateX(0)}
+.chrAxisTicks span:last-child{transform:translateX(-100%)}
+
+.chrTracks{display:flex;flex-direction:column}
+.chrRow{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ height:24px;
+ padding:0 3px;
+ margin:0 -3px;
+ transition:background .15s ease;
+}
+.chrRow.active{background:#f2ede0}
+.chrBrand{
+ width:58px;
+ flex:none;
+ justify-content:flex-start;
+ text-align:left;
+ font-size:12.5px;
+ font-weight:560;
+ color:var(--ink);
+ letter-spacing:.03em;
+ line-height:1;
+}
+.chrRow.active .chrBrand{
+ color:var(--red);
+ font-weight:650;
+}
+.chrRailWrap{
+ position:relative;
+ flex:1;
+ min-width:0;
+ height:24px;
+}
+.chrRail{
+ position:absolute;
+ left:0;
+ right:0;
+ top:50%;
+ height:1px;
+ background:var(--rule);
+}
+.chrDot{
+ position:absolute;
+ top:50%;
+ width:22px;
+ height:22px;
+ transform:translate(-50%,-50%);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ z-index:1;
+}
+.chrDot i{
+ display:block;
+ width:6.5px;
+ height:6.5px;
+ rotate:45deg;
+ background:var(--ink);
+ border:1px solid var(--paper);
+}
+.chrDot.kind-move i{background:var(--red)}
+.chrDot.kind-new i{background:#365f5c}
+.chrDot.dim{opacity:.2}
+.chrDot[aria-pressed=true]{z-index:3}
+.chrDot[aria-pressed=true] i{
+ width:8.5px;
+ height:8.5px;
+ box-shadow:0 0 0 2px var(--paper),0 0 0 3.2px var(--ink);
+}
+.chrDot.kind-move[aria-pressed=true] i{
+ box-shadow:0 0 0 2px var(--paper),0 0 0 3.2px var(--red);
+}
+.chrDot.kind-new[aria-pressed=true] i{
+ box-shadow:0 0 0 2px var(--paper),0 0 0 3.2px #365f5c;
+}
+
+.chrDetail{
+ padding-top:9px;
+}
+.chrDetailHead{
+ display:flex;
+ align-items:baseline;
+ justify-content:space-between;
+ gap:8px;
+ flex-wrap:wrap;
+}
+.chrDetailHead h3{
+ margin:0;
+ font-size:15.5px;
+ font-weight:640;
+ letter-spacing:.04em;
+ line-height:1.35;
+}
+.chrDetailHead h3 em{
+ font:500 13px var(--nums);
+ color:var(--red);
+ margin-left:6px;
+ font-style:normal;
+}
+.chrDetailHead h3 small{
+ font-size:12px;
+ font-weight:460;
+ color:var(--soft);
+ margin-left:6px;
+}
+.chrOpenStore{
+ font-size:12.5px;
+ color:var(--red);
+ letter-spacing:.04em;
+ gap:3px;
+ border-bottom:1px solid #a13b2955;
+ padding-bottom:1px;
+}
+.chrOpenStore svg{width:13px;height:13px}
+#reader .chrDetailDesc{
+ margin:5px 0 0;
+ font-size:14px;
+ line-height:1.72;
+ color:var(--ink);
+ text-align:justify;
+}
+.chrCaveat{
+ margin-top:6px;
+ padding-left:9px;
+ border-left:1.5px solid var(--rule);
+ font-size:12px;
+ line-height:1.6;
+ color:var(--soft);
+}
+.chrPager{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-top:9px;
+ padding-top:7px;
+ border-top:1px solid var(--hair);
+ font-size:12px;
+ color:var(--soft);
+}
+.chrPager button{
+ font-size:12px;
+ color:var(--ink);
+ gap:3px;
+ min-height:24px;
+}
+.chrPager button:disabled{color:var(--soft)}
+.chrPager svg{width:13px;height:13px}
+.chrPager span{font:11.5px var(--nums)}
+
+@media(max-width:690px){
+ #eraToggle span{display:inline!important}
+ #eraToggle{font-size:12px}
+ #facets{gap:clamp(6px,3vw,15px)}
+ #eraRibbon{gap:6px;min-height:29px;font-size:12px}
+ .erLead{padding-right:7px;font-size:12px}
+ .erList{gap:10px}
+ .erList button{height:25px;font-size:12px}
+ .erTools{padding-left:4px;gap:0}
+ .erTools button{width:22px;height:22px}
+ #reader .todayDirectory.inChronicle{padding-top:8px}
+ #reader .todayDirectory.inChronicle h2{font-size:18px;margin-bottom:3px;line-height:1.3}
+ .todayDirectory.inChronicle .nowChoices{margin-bottom:5px;gap:0 .82em;font-size:12.5px}
+ .todayDirectory.inChronicle .nowChoices button{min-height:24px}
+ .chrSub{margin-bottom:4px;gap:4px}
+ .chrFilters{gap:11px}
+ .chrFilters button{font-size:11.5px;height:22px}
+ .chrLegend{font-size:10.5px;gap:8px}
+ .chrAxisSpacer,.chrBrand{width:54px}
+ .chrBrand{font-size:11.5px}
+ .chrAxisTicks{font-size:9px}
+ .chrRow,.chrRailWrap{height:22px}
+ .chrMatrix{padding:4px 0 3px}
+ .chrDetail{padding-top:7px}
+ .chrDetailHead h3{font-size:14.5px}
+ #reader .chrDetailDesc{font-size:13px;line-height:1.6}
+ .chrCaveat{font-size:11.5px;margin-top:5px}
+ .chrPager{margin-top:6px;padding-top:5px}
+}
+@media(max-width:420px){
+ .chrLegend{display:none}
+}
+
+/* On a narrow page the selected entry comes before the register. */
+@container (width < 670px) {
+ .todayDirectory.inChronicle .chrWrap{display:flex;flex-direction:column}
+ .todayDirectory.inChronicle .chrDetail{order:-1;padding:6px 0 9px;border-bottom:1px solid var(--rule)}
+ .todayDirectory.inChronicle .chrDetailHead h3{margin-top:0}
+ .todayDirectory.inChronicle .chrSub{margin-top:6px}
+ .todayDirectory.inChronicle .chrRow,.todayDirectory.inChronicle .chrRailWrap{height:27px}
+}
+.chrDot{width:min(19px,4.2%);min-width:7px}
+.chrDot i{flex:none}
+
+.chrMatrix .chrScale{display:block;margin-top:6px;color:var(--soft);font-size:11px;letter-spacing:.05em}

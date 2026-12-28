@@ -1,0 +1,175 @@
+#extent{position:absolute;right:2.7%;top:5.1%;display:flex;align-items:center;border-block:1px solid #898577;background:#faf9f3ec;padding:.5px 1px}
+#extent button{font-size:14px;font-weight:600;letter-spacing:.08em;height:32px;padding:0 .88em}
+#extent button+button:before{content:"";width:1px;height:13px;background:var(--rule);margin:0 .36em 0 -.89em}
+#extent button[aria-pressed=true]{box-shadow:0 1.5px var(--red)}
+#country{position:absolute;inset:0;pointer-events:none}
+#country>*{position:absolute;white-space:nowrap;text-shadow:0 0 3px var(--paper),0 0 5px var(--paper),0 0 8px var(--paper)}
+#country button{pointer-events:auto;touch-action:none}
+#country .flora{translate:-50% -50%;mix-blend-mode:multiply}
+#country .flora img{width:100%;pointer-events:none}
+#country .flora:hover img{opacity:.76}
+#country .ridge{font-size:clamp(11px,1.4cqw,17px);color:#4d6762;letter-spacing:.33em;translate:-50% -50%}
+#country .chapterSeal{translate:-8px -50%;text-align:left;gap:8px;font-weight:680;font-size:clamp(15px,1.92cqw,25px);letter-spacing:.13em;line-height:1.6;z-index:1}
+#country .chapterSeal i{width:15px;height:15px;border:1px solid;border-radius:50%;box-shadow:0 0 0 2px var(--paper),0 0 0 3px currentColor;background:var(--paper)}
+#country .chapterSeal.lit{color:var(--red)}
+#country .chapterSeal.lit i{background:currentColor;border:3px double var(--paper)}
+#country .chapterSeal small{display:block;font-size:clamp(11px,1.26cqw,16px);letter-spacing:.08em}
+#country .chapterSeal.faint{opacity:.46}
+#country .west{flex-direction:row-reverse;text-align:right}
+#country .chapterSeal.west{translate:calc(-100% + 7px) -50%}
+#country .toponym{translate:-4px -50%;font-size:12.5px;gap:5px;letter-spacing:.04em;height:23px;color:#365f5c;font-weight:580}
+#country .toponym i{width:7px;height:7px;border:1.3px solid currentColor;border-radius:50%;background:var(--paper)}
+#country .toponym.vendor{color:#8d3927}
+#country .toponym.vendor i{border-radius:0;background:currentColor;box-shadow:0 0 0 1px var(--paper),0 0 0 1.6px currentColor}
+#country .toponym.west{translate:calc(-100% + 4px) -50%}
+#country .poem-slip{align-items:flex-start;flex-direction:row-reverse;gap:.37em;font-size:15px;letter-spacing:.1em;line-height:1.45;text-align:left}
+#country .poem-slip>*{writing-mode:vertical-rl;font-weight:520}
+#country .poem-slip small{border-right:1px solid #9a7668;padding-right:.35em;margin-top:.45em;font-size:12px;color:var(--red)}
+.rationale{font-size:14px;line-height:1.82;border-block:1px solid var(--hair);margin-top:1em}
+.rationale summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:.64em 0;letter-spacing:.09em}
+.rationale summary::-webkit-details-marker{display:none}
+.rationale summary:before{content:'＋';color:var(--red);margin-right:.55em}
+.rationale[open] summary:before{content:'－'}
+.rationale summary small{margin-left:auto;font-size:12px;color:var(--soft)}
+.rationale div{padding:0 .1em 1em;color:#4c5049;letter-spacing:.05em}
+#drawer .standard{line-height:1.8;font-size:13px;white-space:normal;margin:.7em 0 1em;color:var(--soft)}
+@container (width < 670px) or (height < 420px){
+ #extent{right:3%;top:24px}
+ #extent button{font-size:12px;height:26px;padding:0 .55em}
+ #extent button+button:before{margin:0 .05em 0 -.55em}
+ #country .chapterSeal{gap:5px;font-size:13px}
+ #country .chapterSeal small{font-size:10px;letter-spacing:0}
+ #country .toponym{font-size:11px}
+ #country .ridge{letter-spacing:.16em;font-size:10.5px}
+ #filter{left:14px;top:24px;translate:none}
+ #filter button{font-size:12px;padding:5px 8px}
+}
+@container (height < 295px){#extent{top:8px}}
+@media(max-width:690px){.reading #extent{display:none}}
+
+
+#imprint{isolation:isolate}
+#imprint[data-edition=true]:before{background:radial-gradient(ellipse,#faf9f3ee 12%,#faf9f3b0 36%,transparent 69%)}
+#country .flora{isolation:isolate;mix-blend-mode:normal}
+#country .flora:before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(ellipse,#faf9f3f2 8%,#faf9f3c0 41%,transparent 69%)}
+#country .flora img{mix-blend-mode:multiply}
+#country .poem-slip{background:radial-gradient(ellipse,#faf9f395,transparent 75%)}
+@container (height < 395px) and (width < 490px){
+ #extent{top:4px;right:8px}
+ #extent button{height:22px}
+}
+
+
+#drawer .rows .standard{padding:0}
+#drawer .rows .authorTrail{display:grid;grid-template-columns:4.1em 1fr;gap:0 10px;padding:12px 0;line-height:1.75}
+#drawer .authorTrail b{font-size:16px;font-weight:600;letter-spacing:.1em}
+#drawer .authorTrail small{line-height:1.65;margin-left:0}
+#drawer .authorTrail span{font-size:14px}
+#drawer .authorTrail em{font-size:12px}
+#drawer h4:first-child{margin-top:1em}
+#folio .voices .supportVoice{font-size:.92em;color:#63685e}
+.supportVoice small{font-size:11px;font-weight:500}
+
+.casebook h3{font-weight:650;font-size:16px;letter-spacing:.035em;margin:1.6em 0 .4em}
+.casebook h2{font-size:clamp(24px,6vw,30px)}
+.casebook>small{font-size:12px}
+.casebook .credit{color:#4d6863;white-space:normal}
+.caseNext{display:flex;width:100%;justify-content:space-between;letter-spacing:.06em;border-top:1px solid var(--rule);margin-top:1.6em;padding-top:1.25em;color:var(--red)}
+#drawer button[data-act=editorial]{color:var(--red);font-size:14px}
+#drawer button[data-act=editorial] small{display:flex;gap:.35em;align-items:center;font-size:12px}
+
+/* The plate titles change with the scale. Keep the ink dot over the actual site. */
+#country .chapterSeal{pointer-events:auto}
+#country .chapterSeal i{translate:0 var(--offset,0px);position:relative;flex:none}
+#country .chapterSeal i:before{content:"";position:absolute;inset:-6px}
+#country .ridge.town,#country .ridge.stream{font-size:clamp(10px,1.18cqw,13px);letter-spacing:.1em;color:#716956;opacity:.87}
+#country .ridge.stream{color:#365f5c}
+#country .poem-slip b{font-weight:590}
+#country .poem-slip:before{content:'';position:absolute;inset:-8%;background:radial-gradient(ellipse,#faf9f3de,transparent 70%);z-index:-1}
+#map #names .label.short small,#map #names .label.short sup{display:none}
+#map #names .label.short b{letter-spacing:.04em}
+#map .dot.sel,#map .dot.pair{z-index:4}
+#folio #foliohead button.crumb{width:auto;font-size:inherit;letter-spacing:.1em}
+#foliohead .crumb:before{content:'';display:block;width:5px;height:5px;rotate:45deg;border:1px solid var(--red)}
+#drawer .rows button.indexChapter{margin-top:12px;border-bottom:1px solid var(--rule);letter-spacing:.1em;color:var(--red);font-size:16px}
+#drawer .rows button.indexChapter small{display:flex;align-items:center;gap:6px;color:inherit}
+#drawer .rows .tasteTrail{display:grid;grid-template-columns:1fr auto;padding:14px 1px;gap:5px 8px;text-align:left;white-space:normal;line-height:1.7}
+#drawer .tasteTrail b{font-size:16px;letter-spacing:.04em;font-weight:630}
+#drawer .tasteTrail span,#drawer .tasteTrail small{grid-column:span 2;margin:0}
+#drawer .tasteTrail span{font-size:14px}
+#drawer .tasteTrail small{color:#48635f;line-height:1.85}
+#drawer .tasteTrail em{color:var(--red)}
+#read .readCourse h3{color:#4a655e}
+#frame:has(#filter:not(:empty)) #filter{top:auto;bottom:4.5%;left:50%;translate:-50% 0}
+@media(max-width:1120px){
+ #catalogue{margin-left:1vw;gap:clamp(13px,2.1vw,23px)}
+ .topTools{gap:clamp(13px,1.4vw,20px)}
+}
+@media(min-width:691px) and (max-width:930px){
+ #catalogue button svg,#catalogue button:not(:first-child) svg,.vol{display:none}
+ #catalogue{gap:clamp(14px,2.4vw,21px)}
+}
+@media(max-width:690px){
+ #catalogue{margin:0;gap:0}
+ #catalogue button:not(:first-child) svg{display:none}
+}
+@media(max-width:375px){#catalogue button:first-child svg{display:none}}
+@container (width < 525px){
+ #extent{right:6%;top:19px}
+ #extent button{height:26px;padding-inline:.52em}
+ #extent button+button:before{margin:0 .02em 0 -.56em}
+ #extent button{letter-spacing:.02em}
+ #country .chapterSeal i{width:12px;height:12px}
+ #country .chapterSeal span{line-height:1.4}
+ #country .poem-slip b{font-size:13px}
+ #country .poem-slip small{font-size:10px}
+ #country .chapterSeal{translate:-6px -50%}
+ #country .chapterSeal.west{translate:calc(-100% + 6px) -50%}
+}
+@container (width < 327px){
+ #extent{right:9px}
+ #extent button{font-size:11px;padding-inline:.45em}
+}
+@container (height < 295px){#extent{top:6px}}
+
+
+#imprint[data-edition=nation]{top:5.3%}
+#country .chapterSeal em{font-style:normal}
+@container (width < 670px) or (height < 420px){
+ #country .chapterSeal small{display:inline;letter-spacing:0;padding-left:2px;font:italic 10px var(--nums)}
+ #country .chapterSeal small em{display:none}
+ #country .chapterSeal span{letter-spacing:.02em}
+ #country .chapterSeal{gap:4px}
+ #map.over #names button.label{font-size:12px}
+}
+
+
+#visitRegion{position:absolute;right:2.7%;top:calc(5.1% + 39px);height:27px;padding:2px 8px;color:#883d2c;font-size:13px;letter-spacing:.05em;font-weight:640;background:#faf9f3d9;gap:.48em}
+#visitRegion i{width:7px;height:7px;background:currentColor;box-shadow:0 0 0 1px var(--paper),0 0 0 1.6px currentColor;margin-right:2px}
+#visitRegion svg{width:14px}
+#visitRegion b{font:13px var(--nums);letter-spacing:.03em}
+#country .toponym.vendor{color:#873220;font-weight:665}
+#country .toponym.vendor i{flex:none}
+@container (width < 670px) or (height < 420px) {
+ #visitRegion{right:3%;top:53px;font-size:12px;line-height:1.4}
+}
+@container (width < 525px){
+ #visitRegion{right:6%;top:49px}
+}
+@container (height < 295px){#visitRegion{top:36px}}
+
+#zoom button:disabled{cursor:default;color:var(--soft);opacity:.41}
+#nearLeaf{position:absolute;left:50%;bottom:5%;translate:-50% 0;height:34px;max-width:72%;padding:0 10px;gap:10px;white-space:nowrap;background:var(--paper);border-block:1px solid var(--rule);font-size:14px;letter-spacing:.05em}
+#nearLeaf small{color:var(--soft);font-size:12px}
+#nearLeaf b{font-weight:630;text-overflow:ellipsis;overflow:hidden}
+#nearLeaf span{color:var(--soft);font:italic 12px var(--nums);letter-spacing:0}
+#nearLeaf svg{flex:none;color:var(--red);width:16px}
+#frame:has(#filter:not(:empty)) #nearLeaf{bottom:calc(4.5% + 39px)}
+@container (width < 570px){
+ #nearLeaf{font-size:12px;height:30px;gap:7px;padding:0 7px;max-width:62%}
+ #nearLeaf small{font-size:10px}
+ #nearLeaf span{font-size:11px}
+}
+@container (width < 440px){
+ #nearLeaf small{display:none}
+}

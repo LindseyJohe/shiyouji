@@ -1,0 +1,16 @@
+/* Only the paper and the two network messages are specific to the website. */
+html{background:var(--paper)}
+#atlasOpening,#atlasNetwork{font:15px/1.75 "Songti SC","Song",serif;color:var(--ink)}
+#atlasOpening{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:var(--paper);z-index:50}
+#atlasOpening div{display:flex;align-items:center;gap:.75rem}
+#atlasOpening img{height:36px;width:36px}
+#atlasOpening h1{font:600 27px/1.25 "Songti SC",serif;letter-spacing:.14em}
+#atlasOpening em{font-style:normal;color:var(--soft);border-left:1px solid var(--rule);padding-left:1em;letter-spacing:.21em}
+#atlasOpening p{color:var(--soft);font-size:14px;letter-spacing:.11em}
+#atlasOpening button,#atlasNetwork button{color:var(--red);padding:2px 5px;border-bottom:1px solid currentColor}
+#atlasOpening progress{width:14rem;height:2px;appearance:none;border:0;background:var(--hair);color:var(--red);accent-color:var(--red)}
+#atlasOpening progress::-webkit-progress-bar{background:var(--hair)}
+#atlasOpening progress::-webkit-progress-value{background:var(--red)}
+#atlasNetwork{z-index:31;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));white-space:nowrap;padding:3px 10px;box-shadow:0 2px 10px #39250e16;border-block:1px solid var(--rule);background:var(--paper)}
+#atlasNetwork button{margin-left:1em}
+#atlasNetwork:has(button[hidden]){pointer-events:none}

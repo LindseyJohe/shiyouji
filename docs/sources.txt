@@ -1,0 +1,757 @@
+# 江南食事 · 苏州蟹宴
+
+## 图旁读本
+
+《随园食单》据[中文维基文库简体录文](https://zh.wikisource.org/zh-hans/隨園食單)五节合编。依次采用修订 9733386、1488906、7911742、7911739、7911748。序及十四单的小引、361 个小目均按底本顺序保留。规范部分断行、括号和数字，沿用底本异文，未逐页校对刻本。电子录文署名维基文库贡献者并按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 共享。
+
+[古籍录文](assets/classics.js)、[诗词](assets/poems.js)、[导读](assets/guides.js)均随图册交付。篇名与句读的改动、缺字补注及转引出处随篇标明。维基文库原文的版本信息与分目校验见[整理脚本](tools/collect-texts.py)。下文网址供查核，图册中只提供复制操作。
+
+## 盘边一问
+
+**一席蟹宴，客人该不该自己动手？**
+
+袁枚一个「妙」字，把剥蟹的乐趣留在自己手里。到了王恺谈的苏州蟹宴，主人却可能要替客人省下这番工夫。同一只蟹，坐在席上的人想着怎么吃，摆下这桌席的人还要想，怎么待客。
+
+以上为编辑拟题和解读。古人谈的是各自的吃法，三篇原文均未给出苏州宴席的具体地址。
+
+## 沿着一只蟹读下去
+
+- **晚明旧事 · 张岱**　「河蟹至十月与稻粱俱肥」。他约亲友午后相聚，每人六只，怕冷了腥，分批下锅。读[《陶庵梦忆》卷八〈蟹会〉](https://zh.wikisource.org/zh-hans/陶庵夢憶/卷08#蟹會)，引句转简体。
+- **清初 · 李渔**　「予因呼九月、十月为『蟹秋』。」蟹还没上市，他已经开始攒钱。家里人说他爱蟹如命，他索性管这笔积蓄叫「买命钱」。读[《闲情偶寄·饮馔部·肉食第三》〈蟹〉](https://zh.wikisource.org/zh-hans/閑情偶寄/飲饌部/肉食第三)。两篇旧历月份均照录。
+- **清代 · 袁枚**　「最好以淡盐汤煮熟，自剥自食为妙。」读[《随园食单》第四节](https://zh.wikisource.org/zh-hans/隨園食單/第四節)。
+
+## 王恺谈吃 · 节目目录
+
+时间取自《忽左忽右》节目目录，文字据导语及章节名整理，未核听逐字原声。图册仅收节目索引与编者札记，不收音频或逐字稿。
+
+| 节目 | 时间 | 选题线索 |
+| --- | --- | --- |
+| [第 512 期 · 江南食事](https://www.xiaoyuzhoufm.com/episode/6ae4546797726cd4675a2ef0) | 02:54 | 从黄永松与《汉声》谈到苏州蟹宴的待客讲究 |
+| 同期 | 06:52 | 民国笔记中的食蟹奇人 |
+| 同期 | 08:13 | 王武如何让养蟹人从追求数量转向个头 |
+| 同期 | 18:21 | 1968 年苏州家宴里的十二花神碟和堂会昆曲。另一个故事，不能据此认定是前述蟹宴 |
+| [第 458 期 · 年货与美味](https://www.xiaoyuzhoufm.com/episode/699d628466e2c303773757a6) | 04:35 | 王恺谈陆文夫与秃黄油，旧菜谱怎样催生今天的新吃法 |
+
+## 今天可以尝一尝
+
+[西北街局部图及店址核对说明](assets/xibei.md)记载数据来源与标记精度。
+
+**裕兴记·三虾面（西北街总店）**　苏州市姑苏区平江街道西北街 11 号。[携程门店信息](https://gs.ctrip.com/html5/you/foods/fooddetail/26/5125945.html)列有蟹粉虾仁面、蟹粉小笼。[在高德地图搜索店名](https://uri.amap.com/search?keyword=裕兴记西北街总店&city=苏州)。
+
+这是一条当代吃蟹粉的去处，与上文宴席没有已知关联。门店信息据线上公开页面，未电话核实，出发前请确认当日营业和供应。
+
+
+afar.md
+
+# 全国图的十一处饮食书写
+
+[原文与札记](afar.js)收了九个人的十一篇作品，七首诗、四篇笔记或序文。每次入选都落在某一段文字上。同是杜甫，长安一席重在主人如何铺张，成都一席却要问客人愿意跟谁同桌。单列一个「杜甫爱吃」的标签，两次读诗的乐趣就都没了。
+
+## 一篇文字如何落到图上
+
+1. 先找一处值得再读的细节。拿掉作者姓名，读者还能指出哪两样东西被他放在一起比、哪句话让人改了念头，才写入选缘由。汴京有夜市这件事很容易查到，过了许多年还能记得盛物的匣子是梅红色，才是找孟元老来带路的理由。
+2. 再问它和地方的关系。篇题、正文、时地考证和曲名各能说明到哪一步，写进校记。李清照在南宋回想北宋的青州。王翰那杯酒只能跟着曲名去凉州。地点与时间都该容得下这层距离。
+3. 最后让读者查得到上下文。引句可在站内读本逐字找回，正文、节录与编者札记分开。若要添一家今天的店，还得另核店址、营业证据和资料日期。古人的文字只管当时的见闻。
+
+## 底本与定位
+
+| 图上所见 | 录文范围与底本 | 地名证据与阅读边界 |
+| --- | --- | --- |
+| 乌鲁木齐 · 园蔬 | 纪昀[《乌鲁木齐杂诗》其六十](https://www.sou-yun.cn/Query.aspx?id=2034044&type=poem1)，搜韵所列《纪文达公诗集》卷十四，录全诗及原注 | 取组诗所咏之地。搜韵系创作于巴里坤，诗中「不可解」是作者的困惑。 |
+| 凉州 · 葡萄酒 | 王翰[《凉州词》](https://zh.wikisource.org/zh-hans/涼州詞_(王翰))，卷一五六所收二首中的第一首 | [香港教育局读本](https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/recommended-passages/KS2_06.pdf)释曲名，[凉州文化网](https://www.lzwenhuawang.com/index.php?a=show&c=index&catid=49&id=1240&m=content)注古治今武威。落点取曲名，席址和酒产地均未详。 |
+| 长安 · 驼峰 | 杜甫[《丽人行》](https://zh.wikisource.org/zh-hans/麗人行)，节录「紫驼」至「八珍」三联 | 首联明写三月三日、长安水边。保留底本「水精」「銮刀」。 |
+| 成都 · 旧醅 | 杜甫[《客至》](https://zh.wikisource.org/zh-hans/客至)，全诗 | 地名据[写作背景](https://www.artype.cn/detail?id=4222)，取浣花溪一带。诗中的邻翁只在主人的提议中出现。 |
+| 汴京 · 夜市 | 孟元老[《东京梦华录》卷二](https://zh.wikisource.org/zh-hans/東京夢華錄/卷二#州橋夜市)，〈州桥夜市〉「夏月」至篇末 | 南渡后追记北宋，笔下从州桥一路南行。今地参[开封市鼓楼区州桥考古介绍](https://www.gulou.gov.cn/kfsglqwz/c00173/pc/content/content_1889528367726137344.html)。 |
+| 青州 · 饭后茶 | 李清照[《金石录后序》](https://zh.wikisource.org/zh-hans/金石錄後序_(李清照))，节录「余性偶强记」至「而志不屈」 | 据[山东宣传网对青州屏居的记述](https://www.sdxc.gov.cn/whql/whqlsy/202511/t20251105_16683055.htm)，定位到城。 |
+| 北京 · 西瓜 | 敦崇[《燕京岁时记》](https://zh.wikisource.org/zh-hans/燕京歲時記#西瓜)，六月〈西瓜〉全条 | 书题、月份和沿街切卖的场景。旧历六月，街名未载。 |
+| 宁古塔 · 江鱼 | 杨宾[《柳边纪略》](https://zh.wikisource.org/zh-hans/柳邊紀略)卷三末，节录牛鱼、鲫鱼及开河捕鱼三段 | 依「宁古塔城临虎儿哈河」和[宁安市历史沿革](https://ningan.gov.cn/nasrmzf/c104745/202505/c03_565575.shtml)取新城所在。鱼类描述跨越多条河流。正文自加标点，省略处有标记，夹注未录。 |
+| 黄州 · 鱼笋 | 苏轼[《初到黄州》](https://zh.wikisource.org/zh-hans/初到黃州)，全诗，略末句原注 | 题中黄州，时令据[鄂州市政府所载抵黄州日期](https://www.ezhou.gov.cn/zjez/ezrw/ezss/202004/t20200430_335847.html)。鱼和笋来自诗人眼前风景的联想。 |
+| 惠州 · 荔枝 | 苏轼[《东坡全集》四库全书本卷二十九](https://zh.wikisource.org/zh-hans/東坡全集_(四庫全書本)/卷029)〈惠州一绝〉，全诗 | 取题中惠州，诗中还写到罗浮山。此本作「不妨」，[另见「不辞」](https://www.forestry.gov.cn/c/www/dfdt/524829.jhtml)。与黄州一诗的对读依此本。 |
+| 柳州 · 荷叶饭 | 柳宗元[《柳州峒氓》](https://zh.wikisource.org/zh-hans/柳州峒氓)，全诗 | 诗题及首句定位柳州城南。「荷叶饭」取绿荷包饭的字面，诗里没有食谱，末联也写出语言隔阂。 |
+
+## 录文说明
+
+古籍原作为公版。表中除纪昀一首据搜韵外，其余各篇的电子录文据维基文库及各页贡献者，依 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans) 共享。各篇可经上表的底本页查看修订记录。本站转为简体，随阅读需要加句读、分行、节录和标示原注。现代背景资料仅供查核，札记与入选缘由由图册另写。
+
+坐标表示城市或相关地域的大致位置。季节依诗文、旧历月份或物候提示，「四时」兼收跨季与时令未详者。夏季的荔枝按岭南物候归类，诗中的「四时春」形容气候。地图上的物类与时令供选读，不能据此推算今日供应期。
+
+bashu.md
+
+# 巴蜀 · 果子摘下来以后
+
+把三个人写荔枝的手势依次摆开。杜甫正把一颗荔枝掰成两半。白居易请画工来，数起离枝后的日子。苏轼从递到宫里的荔枝一路看回去，看见了跌下山谷的送果人。这三篇文字都在写鲜，鲜在谁嘴里，代价又落在谁身上？
+
+[本卷读本](bashu.js)增收七篇，与[成都旧醅](afar.js)合读。由成都出发，可以跟杜甫先做东，再赴宴，最后惦记自己那几株柑树。另一路读苏轼托人从蜀中捎菜种，和他反对替宫廷运鲜果的那首诗。两件事都要劳人走一趟。
+
+## 读本和落点
+
+核于 2026 年 12 月 28 日。古代作品已入公版，依维基文库所列版本简体转录，按需分行、加标点，篇内跳节标「……」。下列链接可查各页及贡献者历史，沿用[署名—相同方式共享 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)说明。现代报道只取可查事实，无全文转载。
+
+| 图上读物 | 录文与底本 | 落在哪里，依据是什么 |
+| --- | --- | --- |
+| 蒙山 · 故旧茶 | 白居易[《琴茶》](https://zh.wikisource.org/zh-hans/琴茶)全诗，修订号 1987710。留「渌水」二字。 | [农业农村部介绍蒙顶山茶](https://gjcr.moa.gov.cn/cxf/202005/t20200516_6344245.htm)指出蒙山跨雅安名山、雨城两地。标茶山，未推定弹琴处、写作地或今日茶种。 |
+| 犀浦 · 芋头 | 陆游[《饭罢戏作》](https://zh.wikisource.org/zh-hans/劎南詩槀_(四庫全書本)/卷09#飯罷戲作)，四库全书本《剑南诗稿》卷九，修订号 686654。节录「蒸鸡」至「屡嘬」四联。 | [四川统一战线刊文](https://www.sctyzx.gov.cn/tzzx/202403/54304200.html)举陆游笔下的成都饮食，[检察日报图文](https://www.spp.gov.cn/spp/tpxw/202008/t20200809_476318.shtml)可查今郫都区犀浦街道。落点随芋名。该席的地点与采买摊位未定。 |
+| 眉州 · 元修菜 | 苏轼[《元修菜》并叙](https://zh.wikisource.org/zh-hans/元修菜（並敘）)，修订号 471197。节录「烝之」至「放箸空」、「我老」至「勿函封」。篇前叙所记故人来访、菜的得名及种子去处，转述入札。 | [眉山市政府介绍](https://www.ms.gov.cn/msgk/msjj.htm)载眉山古称眉州，是三苏故乡。点位跟着「吾乡」走，苏轼与朋友相见、作诗、拟种此菜都在黄州。春签据诗中「春尽苗叶老」。 |
+| 戎州 · 春酒 | 杜甫[《宴戎州杨使君东楼》](https://zh.wikisource.org/zh-hans/宴戎州楊使君東樓)全诗，修订号 483534。「春」一作「筒」，取正文并存校记。 | 诗题记戎州宴席，[老字号数字博物馆](https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/39cae008d2014594aefaa7d5fba1a5a3)记其地在今宜宾。图取城域。夏签依鲜荔熟期，未据「春酒」排季节。未将唐酒与当代白酒认作同一种。 |
+| 涪州 · 贡荔 | 苏轼[《荔支叹》](https://zh.wikisource.org/zh-hans/荔支嘆)，修订号 2084913，取开头五联。保留「荔支」写法。 | [七一网涪陵报道](https://www.12371.gov.cn/h5/article/h5/content_1451616547461799936.html)可对看今地。图取诗中所述唐代来源地涪州，今重庆涪陵。作者在自注中说「盖取」，贡果来源、驿道走向均有讨论余地。前四联也写汉时交州贡事。 |
+| 忠州 · 鲜荔 | 白居易[《荔枝图序》](https://zh.wikisource.org/zh-hans/荔枝圖序)，修订号 2273816，录「若离本枝」至篇末。 | 末署元和十五年夏，南宾守乐天。[重庆市规划和自然资源局](https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/201912/t20191226_3129120.html)将作序系在忠州刺史任上，[重庆市民政局](https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202412/t20241224_14014412.html)记其在忠县的行迹。标忠州一带，未把白公祠认成画室。鲜荔变化按一篇唐人观察读。 |
+| 夔州 · 园柑 | 杜甫[《阻雨不得归瀼西甘林》](https://zh.wikisource.org/zh-hans/全唐詩/卷221#阻雨不得歸瀼西甘林)，《全唐诗》卷二二一，修订号 2282113。录开头二联与「园甘」至「碧浔」。[仇兆鳌《杜诗详注》卷十九](https://zh.wikisource.org/zh-hans/杜詩詳註_(四庫全書本)/卷19)注首联为秋日阻雨，引夔州贡柑橘事。 | [《重庆日报》2026 年 7 月报道](https://www.cqnews.net/web/content_1526470599633825792.html)介绍重庆市文物考古研究院对瀼水及夔州城址的考察。取今奉节白帝城至草堂河一带，标诗人想归的地方。诗里正在隔水遥想，未据今果园反推当年住处。 |
+
+## 今天可以往哪里去
+
+核到 2026 年 12 月 28 日。逐处查公开地址、菜品及地方报道，未到店、未电话核实当日营业，也未确认预约、供应和入口有无变化。年表记品牌或档案史时，不推定该地址自那一年起持续经营。现存同名写法合并前先核地址。两家眉州东坡各有各的坐标和来源。
+
+| 去处 | 核到哪一步 | 可回查的出处 |
+| --- | --- | --- |
+| 成都 · 盘飧市 | 高德记锦江区华兴正街 62 号，携程记华兴街 62 至 63 号，题作春熙路店。按一处收。1925 年店名取自《客至》，1992、2006、2010 年的沿革及外卖窗口、锅盔夹卤肉均据老字号条目。菜单用常见「锅盔」写法，原资料作「锅魁」。 | [高德门牌](https://www.amap.com/place/B0FFFALD4F) · [携程主店](https://gs.ctrip.com/html5/you/foods/fooddetail/104/5233266.html) · [商务部老字号数字博物馆](https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/ae72d763817d44b091eccd096067d386) |
+| 成都 · 鹤鸣茶社 | 携程人民公园店标少城路 12 号，题名含「老虎灶」。高德按祠堂街 9 号记园内茶社。取携程标店点，未分接待区与茶座。1941 年留有商业登记呈请书，未以此推断开业时间。2025 年文旅报道记竹椅、盖碗茶。未认定杯中茶来自蒙山。 | [携程人民公园店](https://gs.ctrip.com/html5/you/foods/fooddetail/104/5233721.html) · [高德鹤鸣茶社](https://www.amap.com/place/B0FFH4YYGC) · [国家档案局](https://www.saac.gov.cn/daj/c100254/202507/0ee9aaebb1bd43b689356beb31f1a56a.shtml) · [文化和旅游部](https://www.mct.gov.cn/whzx/qgwhxxlb/sc/202508/t20250811_961664.htm) |
+| 雅安 · 蒙顶山景区 | 位置到名山区三蒙路的山地景区。2026 年 7 月 29 日在天盖寺看杀青、动手揉茶是一次交流活动。游客能否体验须另问，景区点不代表山上茶席。 | [携程景区](https://gs.ctrip.com/html5/you/sight/yaan917/63879.html) · [农业农村部](https://gjcr.moa.gov.cn/cxf/202005/t20200516_6344245.htm) · [国台办记当次茶事](https://www.gwytb.gov.cn/local/202608/t20260810_12781441.htm) |
+| 眉山 · 眉州东坡三苏祠店 | 下西街三苏祠西门旁，携程列东坡肉、东坡肘子。市商务局 2026 年 6 月答复点名该店，月份指答复日。品牌创立于 1996 年，2024 年在巴黎做川菜。姓名入菜供与《元修菜》对读。 | [携程三苏祠店](https://gs.ctrip.com/html5/you/foods/fooddetail/914/135160.html) · [眉山市商务局答复](https://www.ms.gov.cn/info/5926/1200402.htm) · [《朝阳报》品牌访谈](https://video.bjchy.gov.cn/vodfiles/992/2015/09/23/cyb/html/2025-05/26/nw.D110000cyb_20250526_6-01.htm?div=1) |
+| 眉山 · 眉州东坡印象水街店 | 印象水街 2 栋一至三楼，携程列有东坡肉。两个地点独立核查。未确认各自开业年、直营关系或眉山当前总店数。 | [携程东坡印象水街店](https://gs.ctrip.com/html5/you/foods/fooddetail/914/127650631.html) |
+| 宜宾 · 五粮液酒厂 | 翠屏区岷江西路 150 号。标酒厂园区，非参观入口。五种酿酒粮食与纯小麦包包曲按当代工艺查核。 | [携程厂区](https://gs.ctrip.com/html5/you/sight/yibin278/49794.html) · [商务部老字号数字博物馆](https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/39cae008d2014594aefaa7d5fba1a5a3) |
+| 重庆涪陵 · 南沱镇塘坝山水果集市 | 2026 年 9 月报道记龙眼、别名「枝圆」与批发客，10 月 5 日再访见晚熟龙眼和新柚。两次见闻按当年读。点位取南沱镇，未查实集市门牌。只按名字搜索。 | [巴渝都市报九月报道](https://www.cqnews.net/web/content_1545838191625240576.html) · [涪陵网十月现场](https://www.fulingwx.cn/web/aritcle/1556708807631527936/web/content_1556708807631527936.html) · [高德南沱镇](https://www.amap.com/place/B0017987XW) · [Mapcarta 镇级参考点](https://mapcarta.com/29178150) |
+
+## 经纬度与复核
+
+- 古文点按上表取山、城或叙及地域的代表位置。WGS84 经度在前。所有古文点均无导航含义。
+- 两家成都店和两家眉山店的 `gcj` 取各自携程详情页 `GDCoord.Lng` 与 `GDCoord.Lat`。山和酒厂取相应景区详情页 `ggCoordinate`，其 `coordinateType` 明示 `GCJ02`。这六处的 `anchors` 用仓库 [streets.py](../tools/streets.py) 中的 `wgs` 反算。保留小数方便再次投影，坐标的实际精度止于来源标记，门牌另列。
+- 塘坝山仅取南沱镇参考点 107.52766、29.85592，约至 107.53、29.86，省略 `gcj`。镇级参考点只供看图，不能当作市场入口。
+- 查阅时眉山市政府部分页面可从网页检索读到，直接脚本访问偶有拦截。Mapcarta 也可能连接超时。门店各有单独详情页，镇名另附高德条目。
+- 核文时移除底本的换行、排版标点和异文标记，逐行对照七处原典。另按原样检查站内每条摘句都能在其读本中逐字检得。
+
+basin-data.md
+
+# 山河卷 · 分幅水系与地貌
+
+[分幅数据](basin-data.js)与[生成程序](../tools/basin-data.py)。在同一张当代水系底图上读不同时期的文字。汴梁使用今天开封的水岸，桥市各点所据及误差另见[汴梁选篇](bian.md)。三峡水库、珠江口与沿海岸线均采用今貌。水网有取舍，局部空白不表示无水。
+
+[OpenFreeMap](https://openfreemap.org/) · [© OpenMapTiles](https://openmaptiles.org/) · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。水系及地名数据以 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。版本 20261214_190122_pt。取 water、waterway、place、water_name，裁至各自图边，转经纬度后合并、简化。各幅原点均在西北，向东、南为正，单位为 360 / 2^z / 4096 度。路径依次为内陆水面、水道与海面。
+
+地形据 [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) Terrarium，数据包括 GMTED2010、SRTM courtesy of USGS，ETOPO1 © NOAA NCEI。高程取正值开方，4 × 4 合并，山纹表现起伏和朝向。等高及河岸装饰线不作实测。
+
+| 幅面 | 水系缩放级 | 幅数 | 另取高程 |
+| --- | --- | --- | --- |
+| 巴蜀 | 8 | 35 | 同幅 |
+| 岭南 | 8 | 56 | 同幅 |
+| 汴梁近郊 | 10 | 12 | 同幅 |
+| 开封城内 | 12 | 12 | 沿用近郊 |
+
+运行 `uv run --python 3.12 tools/basin-data.py` 可按同一矩形重建，原始版本是否继续提供取决于上游。可离线保留 [城市线划](city-data.md)、[全国地形](nation-data.md)和本表各图，分发请保留署名。
+
+bian.md
+
+# 汴梁 · 从报晓到上灯
+
+2026 年 12 月 28 日核读。旧笺「汴京 · 夜市」仍在 [afar.js](afar.js)，本卷另收七笺、四处今日去处和第一楼的两家分店。读图可从州桥南下，也可以把梁门里一裹十文的鸡头，和宫中来取的金盒放在一起看。
+
+孟元老在南宋追记北宋旧京。他常把同一件东西写出两种价钱，或者在长串铺名里多留下一个人的名字。读到他只记夜游、未记茶名的地方，便也知道这双眼睛略过了什么。刘子翚则只留一首完整的七绝。读者可以把「解断愁」紧挨着「忆得」念一遍，再去看末句的楼名。
+
+## 读本
+
+《东京梦华录》依维基文库简体显示页，沿用该页标点、字形及分卷。「砟脍」「金合」「北山子茶坊」等照录。〈天晓诸人入市〉与〈相国寺内万姓交易〉各取前后两处，分段并在篇注中提示省略。其他四篇为连续短节。诗取古文岛所载其十七全文，分成两联。只录公版原文，札记另写。
+
+| 笺 | 原文与选段 | 只读到哪一步 |
+| --- | --- | --- |
+| bjzhu | [卷三〈天晓诸人入市〉](https://zh.wikisource.org/zh-hans/東京夢華錄/卷三#天曉諸人入市) | 五更报晓写全城。果木另见朱雀门外、州桥西，图取前者。 |
+| bjmei | [卷二〈宣德楼前省府宫宇〉](https://zh.wikisource.org/zh-hans/東京夢華錄/卷二#宣德樓前省府宮宇) | 王楼包子见于过桥南行的店铺次序。没有配方或「在京第一」四字。 |
+| bjxiang | [卷三〈相国寺内万姓交易〉](https://zh.wikisource.org/zh-hans/東京夢華錄/卷三#相國寺內萬姓交易) | 蜜煎与笔墨同列。没有指明用哪种果子。 |
+| bjjin | [卷七〈三月一日开金明池琼林苑〉](https://zh.wikisource.org/zh-hans/東京夢華錄/卷七#三月一日開金明池瓊林苑) | 只写游人花钱得鱼、临水佐酒的旧事。三月按旧历。 |
+| bjliang | [卷八〈立秋〉](https://zh.wikisource.org/zh-hans/東京夢華錄/卷八#立秋) | 「鸡头」依今通称题作鸡头米。原文只说李和家在梁门里。 |
+| bjcao | [卷二〈潘楼东街巷〉](https://zh.wikisource.org/zh-hans/東京夢華錄/卷二#潘樓東街巷) | 仙洞、仙桥与仕女夜游。未另断定店号。 |
+| bjfan | [刘子翚〈汴京纪事二十首·其十七〉](https://www.guwendao.net/shiwenv_85b474928784.aspx) | 「少年」按诗中第一人称读，不据此编排作者行程。 |
+| bianjing | [卷二〈州桥夜市〉](https://zh.wikisource.org/zh-hans/東京夢華錄/卷二#州橋夜市) | 一路延伸至龙津桥，只以州桥示意起点。 |
+
+## 古地与图上的参照
+
+经度在前，纬度在后，采用 WGS 84。末位为显示用，各点均不作古店址或行程终点。城门方位参看 [卷一〈旧京城〉](https://zh.wikisource.org/zh-hans/東京夢華錄/卷一#舊京城)，今街与叠压关系参看[河南博物院所记刘春迎讲座](https://www.chnmus.net/hdzt/2014-12/29/content_209794.htm)。地图资料 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，经 [OpenFreeMap](https://openfreemap.org/) 和 Mapcarta 核对。
+
+| 笺 | 图上参考点 | 依据与限度 |
+| --- | --- | --- |
+| bianjing | 114.3451, 34.7912 | [开封市政府公报，第 38 页](https://www.kaifeng.gov.cn/kfsrmzfwz/zfgb/1737361893030666240/U1Uljkh3.pdf#page=38)记中山路与自由路交叉口南约五十米。[州桥及汴河遗址博物馆](https://mapcarta.com/W1373450672)在中山路上。 |
+| bjzhu | 114.3442, 34.7856 | [吴朋飞、蔺楠〈元末开封五门格局形成考论〉](https://www.kfhgis.com/index.php/xinwenzhongxin/361.html)所述门址在[今日大南门](https://mapcarta.com/zh/N12150590834)北约三百五十米的中山路下。图沿路北移约此距离，取街段。另参[开封党史方志网关于南城墙的辨析](https://www.kfdsw.com/index/detail/id/2636.html)。前一研究网页在本机复核时证书过期，检索收录页仍可读。 |
+| bjmei | 114.3447, 34.7884 | 按原书过州桥、到朱雀门之间的行文顺序，取今中山路两参照点之间一段。与今城北旅游街「宋都御街」分开。 |
+| bjxiang | 114.3488, 34.7927 | [今大相国寺](https://www.openstreetmap.org/?mlat=34.79266&mlon=114.34878#map=17/34.79266/114.34878)院落。寺市另参[开封市政协所载地方文史](https://kf.hnzx.gov.cn/2023/07-12/4325019.html)。 |
+| bjjin | 114.29285, 34.80052 | [金明池遗址](https://mapcarta.com/N12581590260)今地图标记，仅供读者辨认开封城西的大致位置。原书写西岸，未把今天的池岸线用于复原宋代岸线。 |
+| bjliang | 114.3281, 34.8015 | 〈旧京城〉将梁门列在西壁。借[今天的大梁门](https://www.openstreetmap.org/?mlat=34.80152&mlon=114.32808#map=17/34.80152/114.32808)指方向。[今城楼重建于 1998 年](https://www.zyjjw.cn/xqarticle/2025-06-17/175014964711009.html)。 |
+| bjcao | 114.3612, 34.8006 | 〈旧京城〉将旧曹门列在东壁。今取[曹门街道](https://www.hnzwfw.gov.cn/410203003000/detail.html?region=410203003000)内曹门大街的街段中点。只作方位参照。 |
+| bjfan | 114.3453, 34.8029 | [《开封市历史文化名城保护名录》](https://www.kaifeng.gov.cn/kfsrmzfwz/tzgg/1768115858696634368/EWVE1D0L.pdf#page=131)载今樊楼在宋都御街 26 号。[图中今楼](https://www.openstreetmap.org/?mlat=34.80294&mlon=114.34534#map=17/34.80294/114.34534)仅作读诗处。 |
+
+OpenFreeMap 取 20261214_190122_pt 的 14 级切片。中山路、自由路和大相国寺见 [13395/6501](https://tiles.openfreemap.org/planet/20261214_190122_pt/14/13395/6501.pbf)，大梁门、樊楼见 [13395/6500](https://tiles.openfreemap.org/planet/20261214_190122_pt/14/13395/6500.pbf)，曹门大街见 [13396/6500](https://tiles.openfreemap.org/planet/20261214_190122_pt/14/13396/6500.pbf)。切片用来辨识今地，古代方向另从原文和考古资料取得。
+
+## 今日去处
+
+原始坐标为携程美食各自详情页的 GDCoord，鼓楼夜市来自携程景点的 ggCoordinate，标明 GCJ02。导航使用各自的原值。地图的 anchors 由项目 [streets.py](../tools/streets.py) 的 wgs 函数反算，四舍五入保留六位小数。可核到餐馆或市场的公开位置，未实测店门或摊位，未电话查验当日营业。
+
+| 名称 | 地址和位置出处 | GCJ-02 经度、纬度 | WGS 84 经度、纬度 |
+| --- | --- | --- | --- |
+| 第一楼 · 寺后街总店 | [鼓楼区寺后街 8 号](https://gs.ctrip.com/html5/you/foods/fooddetail/165/4926446.html) | 114.3520618, 34.7940826 | 114.346154, 34.794906 |
+| 第一楼 · 森林半岛店 | [晋安西路森林半岛北区底商](https://gs.ctrip.com/html5/you/foods/fooddetail/165/7581555.html) | 114.2670223, 34.7974454 | 114.261214, 34.798392 |
+| 第一楼 · 西湖店 | [一大街与安顺路交叉口西 60 米路南](https://gs.ctrip.com/html5/you/foods/fooddetail/165/22737073.html) | 114.273651, 34.8117812 | 114.267841, 34.812709 |
+| 西门郑羊双肠 · 大梁路店 | [大梁路 1 号](https://gs.ctrip.com/html5/you/foods/fooddetail/165/16450075.html) | 114.332623, 34.8006555 | 114.326747, 34.801508 |
+| 鼓楼夜市 | [鼓楼街鼓楼南广场](https://gs.ctrip.com/html5/you/sight/kaifeng165/4926441.html) | 114.355979, 34.794034 | 114.350065, 34.794850 |
+| 西司广场夜市 | [向阳路开封市第三十三中学对面](https://gs.ctrip.com/html5/you/foods/fooddetail/165/4926443.html) | 114.3368947, 34.7948321 | 114.331012, 34.795683 |
+
+- 第一楼的年表据[开封市地方史志研究室编《豫菜志》下册，第 476 至 478 页](https://www.kfdsw.com/uploads/20260128/bd51330f953270cdb539c809da55afd0.pdf#page=142)。[开封党史方志网转载《开封市志》](https://www.kfdsw.com/index/detail/id/316.html)记迁楼在 1933 年，前书作 1932 年，早期店名也有出入，年表并存两说。地方志用宋代掌故说明取名，门店沿革从 1922 年开始。金明广场西区店只找到旧记录，留在年表。西湖店亦见 [2025 年食品安全宣传周报道](https://www.zyjjw.cn/article/20250920/175850653714747.html)。
+- [鼓楼区政府春日漫游手帖](https://www.gulou.gov.cn/kfsglqwz/c00173/pc/content/content_2052670647879380992.html)记西门郑在城门西侧、汤分几次调味，也写西司夜市的摊食。[鼓楼区五一食游记](https://www.gulou.gov.cn/kfsglqwz/c00202/pc/content/content_1935255435885350912.html)说明当地炒凉粉所用原料与外壳。
+- [顺河回族区政府发布的文化节导览](https://www.shunhequ.gov.cn/kfsshhzqwz/c00314/pc/content/content_1909548820819951616.html)分别介绍两市。文中西司夜市指丁角街，携程从向阳路指路，界面并列提示。古今借时辰、食物或逛法相连，未把今市定作宋代州桥夜市原址。
+
+book-map.md
+
+# 读本方位图资料
+
+[方位图数据](book-map.js)由[整理脚本](../tools/book-atlas.py)生成。原始资料取自当代地形与水系，未复原清代河岸。图上地名以今地方位为参照，在区域图上用经纬度作平面投影，标准纬线约北纬 31 度。比例尺按纬度方向估算，不宜作导航。远景仅供比较方位，街巷请读[局部图说明](streets.md)。
+
+- 江南河湖取自 [OpenFreeMap](https://openfreemap.org/) 的 20261214_190122_pt 矢量瓦片，第 8 级 x 211 至 215、y 102 至 106。裁去缓冲区，合并并简化水面和河线。© [OpenMapTiles](https://openmaptiles.org/) · © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。这部分整理后的数据库按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 共享。
+- 远景海岸、湖泊与河流取自 [Natural Earth 1:10m Physical Vectors](https://www.naturalearthdata.com/downloads/10m-physical-vectors/)，属公有领域。取陆地、湖泊、河道与湖心线，裁切至东经 90 至 139 度、北纬 12 至 48 度，两种比例尺在图幅衔接处可能略有差异。
+- 山纹按 [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) 的 Mapzen Terrarium 高程取样绘制。区域和远景分别取第 8 级和第 6 级，平方根压缩并降采样。Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data, NOAA National Centers for Environmental Information. [资料署名](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。
+- 点位说明见[书中地名表](places.md)和[现代去处核对资料](today.md)，部分参考 [GeoNames](https://www.geonames.org/) 的今地数据，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 共享。
+
+brush-license.txt
+
+Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+chapter-plates.md
+
+# 山河卷的六幅线刻
+
+竹笼包子、盖碗、执壶与盏、牡蛎、柑橘与剖面、鲥鱼为本卷新绘。底形、皴线、明暗和留白由 `tools/chapter-plates.py` 生成，按原尺寸排入各地的笺页和地图。器物与肴馔是今天的旁注，不据此推定古时的器型、烹法或某家店的出品。
+
+顺德题笺与《随园食单》用鲥鱼，另画深叉尾、侧扁的身形和腹缘棱鳞。松江鲈鱼沿用太湖图旧刻。鲥鱼的形态参照[台湾鱼类资料库](https://fishdb.sinica.edu.tw/taxon/380973-fishdb)与[农业农村部长江流域渔政监督管理办公室资料](https://cjyzbgs.moa.gov.cn/ztzl/202004/t20200426_6342400.htm)。图为识物示意，不据此判定鱼种、野生资源现状或市场供应。
+
+city-data.md
+
+# 附图 · 城市街路
+
+据 [OpenFreeMap](https://tiles.openfreemap.org/planet/20261214_190122_pt/12/3420/1672.pbf)、[© OpenMapTiles](https://openmaptiles.org/) 与 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 编绘。城市线划数据按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。按风物笺涉及的城镇和今日去处取材，不代表全国街路覆盖。跨城的山水方位沿用[江南水系](book-map.md)及[分幅水系](basin-data.md)。资料按瓦片版本收录。道路、地名和车站有取舍，线位做过合并与简化，仅供辨认方位。步行、乘车与开车路线请用地图应用另行规划。
+
+运行 `uv run tools/city-surveys.py` 可根据已有点位重建。来源版本为 https://tiles.openfreemap.org/planet/20261214_190122_pt/，共 578 幅（z10 近郊 218 幅，z12 城区 360 幅），按 z/x/y 升序拼接解压瓦片的 SHA-256 为 3c2bd1a8d72e706c2268ac90ca2b71dd089b46307c4a775dca9ec109778d897c。数据为瓦片局部坐标，边长 4096，路径依次表示次干道、主干道、铁路、水道线、水面。
+
+10/727/388、10/727/389、10/727/390、10/728/388、10/728/389、10/728/390、10/760/372、10/760/373、10/761/372、10/761/373、10/787/417、10/787/418、10/787/419、10/788/417、10/788/418、10/788/419、10/789/417、10/789/418、10/789/419、10/803/394、10/803/395、10/804/394、10/804/395、10/804/421、10/804/422、10/805/421、10/805/422、10/806/419、10/806/420、10/806/421、10/806/422、10/806/423、10/807/419、10/807/420、10/807/421、10/807/422、10/807/423、10/808/419、10/808/420、10/808/421、10/808/422、10/808/423、10/808/425、10/808/426、10/808/427、10/809/425、10/809/426、10/809/427、10/810/425、10/810/426、10/810/427、10/816/422、10/816/423、10/816/424、10/817/422、10/817/423、10/817/424、10/818/420、10/818/421、10/818/422、10/818/423、10/818/424、10/819/420、10/819/421、10/819/422、10/820/420、10/820/421、10/820/422、10/821/407、10/821/408、10/821/454、10/821/455、10/822/407、10/822/408、10/822/418、10/822/419、10/822/439、10/822/440、10/822/441、10/822/453、10/822/454、10/822/455、10/823/418、10/823/419、10/823/439、10/823/440、10/823/441、10/823/453、10/823/454、10/823/455、10/824/418、10/824/419、10/824/436、10/824/437、10/824/438、10/825/436、10/825/437、10/825/438、10/826/436、10/826/437、10/826/438、10/832/444、10/832/445、10/832/446、10/833/443、10/833/444、10/833/445、10/833/446、10/834/443、10/834/444、10/834/445、10/834/446、10/835/443、10/835/444、10/835/445、10/836/405、10/836/406、10/836/407、10/836/443、10/836/444、10/836/445、10/837/405、10/837/406、10/837/407、10/837/443、10/837/444、10/837/445、10/838/405、10/838/406、10/838/407、10/838/420、10/838/421、10/838/443、10/838/444、10/838/445、10/839/420、10/839/421、10/842/387、10/842/388、10/843/387、10/843/388、10/843/441、10/843/442、10/843/443、10/844/441、10/844/442、10/844/443、10/847/431、10/847/432、10/848/398、10/848/399、10/848/400、10/848/431、10/848/432、10/849/398、10/849/399、10/849/400、10/849/415、10/849/416、10/849/431、10/849/432、10/850/413、10/850/414、10/850/415、10/850/416、10/851/413、10/851/414、10/851/415、10/851/416、10/851/417、10/851/418、10/851/419、10/852/413、10/852/414、10/852/415、10/852/416、10/852/417、10/852/418、10/852/419、10/852/420、10/852/421、10/852/422、10/853/416、10/853/417、10/853/418、10/853/419、10/853/420、10/853/421、10/853/422、10/853/445、10/853/446、10/854/416、10/854/417、10/854/418、10/854/419、10/854/420、10/854/421、10/854/422、10/854/445、10/854/446、10/855/416、10/855/417、10/855/418、10/855/419、10/855/420、10/855/445、10/855/446、10/856/416、10/856/417、10/856/418、10/856/419、10/856/420、10/879/370、10/879/371、10/880/370、10/880/371、10/881/370、10/881/371、12/2911/1557、12/2911/1558、12/2911/1559、12/2912/1557、12/2912/1558、12/2912/1559、12/2913/1557、12/2913/1558、12/2913/1559、12/3044/1491、12/3044/1492、12/3044/1493、12/3045/1491、12/3045/1492、12/3045/1493、12/3152/1674、12/3152/1675、12/3153/1674、12/3153/1675、12/3154/1674、12/3154/1675、12/3214/1580、12/3214/1581、12/3215/1580、12/3215/1581、12/3216/1580、12/3216/1581、12/3219/1687、12/3219/1688、12/3219/1689、12/3220/1687、12/3220/1688、12/3220/1689、12/3221/1687、12/3221/1688、12/3221/1689、12/3228/1688、12/3228/1689、12/3228/1690、12/3229/1688、12/3229/1689、12/3229/1690、12/3230/1679、12/3230/1680、12/3230/1681、12/3230/1682、12/3230/1688、12/3230/1689、12/3230/1690、12/3231/1679、12/3231/1680、12/3231/1681、12/3231/1682、12/3232/1680、12/3232/1681、12/3232/1682、12/3233/1680、12/3233/1681、12/3233/1682、12/3237/1704、12/3237/1705、12/3237/1706、12/3238/1704、12/3238/1705、12/3238/1706、12/3239/1705、12/3239/1706、12/3269/1693、12/3269/1694、12/3270/1693、12/3270/1694、12/3276/1685、12/3276/1686、12/3277/1685、12/3277/1686、12/3286/1631、12/3286/1632、12/3286/1633、12/3287/1631、12/3287/1632、12/3287/1633、12/3288/1631、12/3288/1632、12/3288/1633、12/3289/1818、12/3289/1819、12/3289/1820、12/3290/1818、12/3290/1819、12/3290/1820、12/3291/1818、12/3291/1819、12/3291/1820、12/3292/1761、12/3292/1762、12/3292/1763、12/3292/1818、12/3292/1819、12/3293/1675、12/3293/1676、12/3293/1761、12/3293/1762、12/3293/1763、12/3294/1675、12/3294/1676、12/3295/1675、12/3295/1676、12/3302/1749、12/3302/1750、12/3302/1751、12/3303/1749、12/3303/1750、12/3303/1751、12/3333/1780、12/3333/1781、12/3333/1782、12/3333/1784、12/3333/1785、12/3334/1780、12/3334/1781、12/3334/1782、12/3334/1784、12/3334/1785、12/3335/1776、12/3335/1777、12/3335/1778、12/3335/1780、12/3335/1781、12/3335/1782、12/3336/1776、12/3336/1777、12/3336/1778、12/3337/1776、12/3337/1777、12/3337/1778、12/3338/1776、12/3338/1777、12/3338/1778、12/3342/1774、12/3342/1775、12/3342/1776、12/3343/1774、12/3343/1775、12/3343/1776、12/3347/1624、12/3347/1625、12/3347/1626、12/3348/1624、12/3348/1625、12/3348/1626、12/3348/1776、12/3348/1777、12/3348/1778、12/3349/1624、12/3349/1625、12/3349/1626、12/3349/1776、12/3349/1777、12/3349/1778、12/3350/1624、12/3350/1625、12/3350/1626、12/3350/1776、12/3350/1777、12/3350/1778、12/3354/1683、12/3354/1684、12/3355/1683、12/3355/1684、12/3371/1551、12/3371/1552、12/3372/1551、12/3372/1552、12/3373/1551、12/3373/1552、12/3374/1769、12/3374/1770、12/3374/1771、12/3375/1769、12/3375/1770、12/3375/1771、12/3376/1769、12/3376/1770、12/3376/1771、12/3393/1727、12/3393/1728、12/3393/1729、12/3394/1727、12/3394/1728、12/3394/1729、12/3395/1597、12/3395/1598、12/3395/1599、12/3395/1727、12/3395/1728、12/3395/1729、12/3396/1597、12/3396/1598、12/3396/1599、12/3398/1662、12/3398/1663、12/3399/1662、12/3399/1663、12/3400/1662、12/3400/1663、12/3405/1657、12/3405/1658、12/3405/1659、12/3406/1657、12/3406/1658、12/3406/1659、12/3406/1661、12/3406/1662、12/3407/1657、12/3407/1658、12/3407/1659、12/3407/1661、12/3407/1662、12/3407/1673、12/3407/1674、12/3407/1675、12/3408/1661、12/3408/1662、12/3408/1673、12/3408/1674、12/3408/1675、12/3409/1673、12/3409/1674、12/3409/1675、12/3410/1671、12/3410/1672、12/3410/1674、12/3410/1675、12/3411/1671、12/3411/1672、12/3411/1674、12/3411/1675、12/3412/1671、12/3412/1672、12/3412/1677、12/3412/1678、12/3412/1679、12/3413/1668、12/3413/1669、12/3413/1671、12/3413/1672、12/3413/1677、12/3413/1678、12/3413/1679、12/3413/1685、12/3413/1686、12/3413/1687、12/3414/1667、12/3414/1668、12/3414/1669、12/3414/1671、12/3414/1672、12/3414/1677、12/3414/1678、12/3414/1679、12/3414/1685、12/3414/1686、12/3414/1687、12/3415/1667、12/3415/1668、12/3415/1669、12/3415/1671、12/3415/1672、12/3415/1674、12/3415/1675、12/3415/1676、12/3415/1685、12/3415/1686、12/3415/1687、12/3416/1668、12/3416/1669、12/3416/1674、12/3416/1675、12/3416/1676、12/3416/1782、12/3416/1783、12/3416/1784、12/3417/1668、12/3417/1669、12/3417/1674、12/3417/1675、12/3417/1676、12/3417/1782、12/3417/1783、12/3417/1784、12/3418/1674、12/3418/1675、12/3418/1676、12/3418/1679、12/3418/1680、12/3418/1782、12/3418/1783、12/3418/1784、12/3419/1671、12/3419/1672、12/3419/1673、12/3419/1674、12/3419/1675、12/3419/1679、12/3419/1680、12/3420/1666、12/3420/1667、12/3420/1668、12/3420/1671、12/3420/1672、12/3420/1673、12/3420/1674、12/3420/1675、12/3421/1666、12/3421/1667、12/3421/1668、12/3421/1669、12/3421/1670、12/3421/1671、12/3421/1672、12/3421/1673、12/3421/1674、12/3421/1675、12/3421/1679、12/3421/1680、12/3422/1666、12/3422/1667、12/3422/1668、12/3422/1669、12/3422/1670、12/3422/1671、12/3422/1672、12/3422/1673、12/3422/1676、12/3422/1677、12/3422/1678、12/3422/1679、12/3422/1680、12/3423/1669、12/3423/1670、12/3423/1671、12/3423/1672、12/3423/1676、12/3423/1677、12/3423/1678、12/3424/1670、12/3424/1671、12/3424/1672、12/3424/1676、12/3424/1677、12/3424/1678、12/3425/1670、12/3425/1671、12/3425/1672、12/3520/1483、12/3520/1484、12/3521/1483、12/3521/1484、12/3522/1483、12/3522/1484
+
+geo-sources.md
+
+# 江南食事 · 水系底图
+
+[OpenFreeMap](https://openfreemap.org/) · [© OpenMapTiles](https://openmaptiles.org/docs/schema/) · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+
+整理后的水系数据 [water.js](water.js) 以 [Open Database License 1.0（ODbL）](https://opendatacommons.org/licenses/odbl/1-0/) 提供。请在地图中保留上述来源和链接。这里的许可仅针对水系数据库。
+
+## 数据范围
+
+2026 年 12 月 17 日提取自 [OpenFreeMap 矢量瓦片](https://tiles.openfreemap.org/planet)，版本 20261214_190122_pt。底图覆盖约东经 119.18° 至 121.99°、北纬 30.15° 至 32.25°。使用第 10 级 x 851 至 858、y 415 至 421 的 water 与 waterway 图层，另取第 12 级 x 3419 至 3421、y 1671 至 1673 作为苏州城区运河细节。
+
+## 处理与使用
+
+裁去切片缓冲区，按类别合并相邻水面，拼接河道中心线。对区域图形按约 82 米的容差简化，苏州运河线约 37 米。经逆 Web Mercator 投影转成 WGS 84 经纬度，修复舍入后自交的闭合环。已略去部分小水面和短河段。此图只适合区域尺度文学漫游，水体对应当代地理，不能据此推断历史水岸或精确店址。
+
+载入脚本后，window.JIANGNAN 的四个集合均由多条路径组成。每条路径的各点依次为经度、纬度。
+
+- sea 收录海面和部分入海口。
+- lakes 收录湖泊、池塘和宽河道的水面外环，按外环面积降序排列。
+- islands 收录岛屿和水面内的陆地孔洞。
+- rivers 收录河道及苏州局部运河的中心线，可作线描。
+
+面数据由外环和内环分别保存。可将海面、水面与岛屿组成复合路径并按奇偶规则填色，最后描出河线。专题插画的大小不对应实际地理尺度。
+
+## 太湖图册 · 山形
+
+山形据 [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) 的 Mapzen Terrarium 全球高程资料绘制。[来源说明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data, NOAA National Centers for Environmental Information. 原高程经平滑、降采样、量化，用以生成示意性的地貌线，不能代替实测等高线。湖岸内的平行纹为水纹装饰，不表示深度。
+
+horizons.md
+
+# 山河卷 · 远方六笺
+
+2026 年 12 月 28 日核对。保留六段古籍或近代著述中的小处。均为节选，简体转录，分句和标点从今，篇次及地名范围随笺可查。各篇仅取一则观察。资料页见 [horizons.js](horizons.js)，并入独立版时留在「读原文」中。下列坐标为读图用的当代概位，经度在前，不能作导航终点。
+
+| 笺 | 原文与落点依据 | 范围 |
+| --- | --- | --- |
+| 喀什 | 阮葵生[《茶馀客话》卷十三](https://zh.wikisource.org/zh-hans/茶餘客話/卷13)。「喀什噶尔」参见[新疆政府网](https://www.xinjiang.gov.cn/xinjiang/lytj/201309/aca33f0e71d94c7abbc803927f1615fc.shtml) | 75.99,39.47 城域 |
+| 柴达木 | 徐珂编[《清稗类钞》饮食类](https://zh.wikisource.org/zh-hans/清稗類鈔/105#青海柴达木人之饮食)。未详述者，按编者索引 | 95.10,37.10 盆地 |
+| 察木多 | 周蔼联[《西藏纪游》卷二](https://zh.wikisource.org/zh-hans/西藏紀遊/卷二)。参看[版本与作者研究](https://xzmz.cbpt.cnki.net/portal/journal/portal/client/paper/e2f4d4f327a2ff5e375fce0c204ffcbd)及[旧名](https://culture.zangdiyg.cn/detail/752) | 97.17,31.14 今昌都 |
+| 银生 | 樊绰[《蛮书》卷七](https://zh.wikisource.org/wiki/蠻書/卷07)，「銀」作「银」，「姜」字依底本。城与山区的范围问题见[云南网](https://txpe.yunnan.cn/system/2019/08/05/030346083.shtml) | 100.84,24.45 以景东示意 |
+| 建溪 | 范仲淹[《和章岷从事斗茶歌》](https://zh.wikisource.org/zh-hans/和章岷從事鬭茶歌)。参见[建瓯北苑](https://www.greatwuyi.com/info/content/202509/01/c1555962.html) | 118.32,27.04 建瓯河段 |
+| 凤山 | 连横[《台湾通史》卷二十七](https://zh.wikisource.org/zh-hans/臺灣通史/卷27)。参看[《台湾通志》果之属](https://zh.wikisource.org/zh-hans/臺灣通志/物產/草木類/果之屬) | 120.36,22.63 今高雄凤山 |
+
+以书中所记贡物、地理、味觉或交易落点。行文里的联想属于本卷编辑，连线表示可对读的材料，顺序不表示行程或贸易路线。
+
+lingnan.md
+
+# 岭南卷 · 一只茶杯，怎么落在地图上
+
+2026 年 12 月 28 日核对。[选篇与今日去处](lingnan.js)新收六人七则。合读[前卷](afar.js)的惠州荔枝、柳州荷叶饭，岭南图上有九处文字。此次添八处今日入口，陶陶居另选两家分店，合十处。下文的当代见闻据公开资料整理，未到店、未电话核实。札记里的点菜、认树和看水都是给读者的提议。
+
+俞蛟画了一席茶，惟独杯数留空，得等客人。鲁迅恰好记下同桌的两个人名。把两段放在一起，才有了一桌三杯。这个数属于编者的想象。鲁迅的日记连茶名也没留下。另一种接法在桂林。范成大和袁枚，一位自称不能喝，一位说自己不亲近酒，两人偏都拿这一点来证明自己懂酒。
+
+## 选文与落点
+
+**桂林 · 瑞露酒**　范成大[《桂海虞衡志》志酒](https://zh.wikisource.org/zh-hans/桂海虞衡志#志酒)，录小引及瑞露条。金兰得名于山，瑞露以井水出名，后者换了井也「仍佳」。照「及来桂林」取[今老城王城一带](https://mapcarta.com/W258909996)的约略方位。今地标仅供辨认城区，未指定南宋帅司、两口井的遗址。
+
+**儋州 · 炙蚝**　[故宫博物院明拓《晚香堂苏帖》展品说明](https://ggzl.dpm.org.cn/pages/exhibit_works/details?id=8701)把苏轼〈献蚝帖〉系在元符二年（1099）儋州。录文经[《海南日报》2024 年 1 月 31 日](https://res.hndaily.cn/file/news/20240131/cid_92_455450.html)所引释文转录，仅取古帖，四处缺字依该文留 □，不拿另本补齐。按[儋州市政府所记古州城](https://www.danzhou.gov.cn/danzhou/ywdt/jrdz/202304/t20230427_3407063.html)落在中和镇一带。所食之蚝来自哪片海、在哪里剖开均不能由此确定。与〈惠州一绝〉对读，先动念长住岭南的人，后来担心有人来抢他的蚝。
+
+**广州 · 陶陶居**　[《鲁迅日记》日记十六，三月十八日](https://zh.wikisource.org/zh-hans/魯迅日記/日記十六)全条，日记文字据一九二七年卷。后出的[茶楼史](https://www.gdwsw.gov.cn/wsgdsdjy/content/post_25908.html)节引作「品茗」，此处从日记作「饮茗」。八角钱是书价，当日晚餐记在晋华斋。依[第十甫路总店沿革](https://sw.gz.gov.cn/ztzl/gnmy/zxlzh/content/post_5604028.html)用今楼所在街段作参照，不标旧桌。
+
+**潮州 · 工夫茶**　俞蛟[《潮嘉风月》](https://zh.wikisource.org/zh-hans/潮嘉風月)，自「工夫茶」截至「得领其风味」。全篇卷首从潮州、韩江叙到梅州，记两地舟中风俗。以潮州府城为阅读入口。下文明确写到的是程江「月儿舟」，[梅州市河道资料](https://www.meizhou.gov.cn/attachment/0/110/110025/2227800.pdf#page=45)说明程江与梅江的关系。未将该船移到韩江，也未把英聚巷茶馆写成书中的场所。
+
+**顺德 · 鲥鱼**　屈大均[《广东新语》卷二十二〈鲥鱼〉](https://zh.wikisource.org/zh-hans/廣東新語/卷22#鰣魚)，录首段开头与两首自引诗。网页点作「亦美而甘，竹滩尤胜」，依开首「甘竹滩」地名改断为「亦美，而甘竹滩尤胜」，字序不动。夏据同条「鲥于夏」。以[今甘竹滩电站所在河段](https://mapcarta.com/W42319809)标位置。图点不表示当时滩面的范围，也不据古人记载推荐今天去买鲥鱼。
+
+**增城 · 人面子**　屈大均[《广东新语》卷二十五〈人面〉](https://zh.wikisource.org/zh-hans/廣東新語/卷25#人面)，录至「不预出其仁也」。与[《南越笔记》卷十三](https://zh.wikisource.org/zh-hans/南越筆記/13#人面子)参看，前者多出依买者所需现摇果核的动作。地点从「水东在城南雁塔下」，参照[增城区地名保护名录](https://www.zc.gov.cn/gzzcmz/attachment/7/7832/7832855/10316586.pdf#page=16)及[今雁塔公园](https://gs.ctrip.com/html5/you/sight/guangzhou152/72969.html)，不认定旧日树址。今广州人民公园的[自然教育径](https://lyylj.gz.gov.cn/stly/gyjq/rmgy/gyhd/content/post_11107005.html)记八月果期，[古树专页](https://lyylj.gz.gov.cn/stly/gyjq/rmgy/jdjs/content/post_9816635.html)记秋季落果。卷中「秋」取后者，只方便读者循时寻树。
+
+**新会 · 甜橙**　吴其濬[《植物名实图考》道光刻本卷三十一〈新会橙〉](https://zh.wikisource.org/zh-hans/植物名實圖考_%28道光刻本%29/第三十一卷/新會橙)文字全条，原页无标点，断句为编者所加。原文只说新会县，图上在[会城旧城一带](https://www.xinhui.gov.cn/zwgk/xhdt/bddt/content/post_3088687.html)示意。时令借今[横水村甜橙采摘期](https://www.xinhui.gov.cn/zwgk/xhdt/zjdt/content/post_3597045.html)，不将清代新会橙认成今天的某一栽培品种，更不与[陈皮所用茶枝柑](https://www.jiangmen.gov.cn/home/bmdt/content/post_3207792.html)混称。
+
+## 今天走得到哪一步
+
+陶陶居选三处。总店可循日记读，分店可换一张桌子看同一招牌。店史的 1880 年取[文史广东的葡萄居记载](https://www.gdwsw.gov.cn/wsgdsdjy/content/post_25908.html)，不把这一年写成现楼落成或已定今名。改名者的说法有异，不列人名。正佳开出分店的 2015 年据[市商务局](https://sw.gz.gov.cn/ztzl/gnmy/zxlzh/content/post_9185625.html)。2019 年是公司收购和修复的节点，2021 年 2 月 4 日才[重开总店](https://gzw.gz.gov.cn/qy/qydt/content/post_7077051.html)。三家是选录，未统计品牌全部在营店数。
+
+下列经纬度均先经后纬。前八处的 GCJ-02 逐一取自所列携程详情的 GDCoord（餐馆）或明标 GCJ02 的 ggCoordinate（景点），已从页面重读并与数据逐对比对。图上 anchors 由项目 [streets.py](../tools/streets.py) 的 wgs 函数反算为 WGS 84。保留原坐标位数便于复核，不能据此保证门口、楼层、园内路线或营业状况。最后两处只给图上参照，用名称查找。
+
+| 今日入口 | GCJ-02 或参照范围 | 可以核到的事 |
+| --- | --- | --- |
+| [陶陶居第十甫路总店](https://gs.ctrip.com/html5/you/foods/fooddetail/152/444058.html) | 113.2424628, 23.1132779 | 广州第十甫路 20 号，公开菜单有大虾饺。与袁枚的广东肉饺只是对读。 |
+| [陶陶居北京路店](https://gs.ctrip.com/html5/you/foods/fooddetail/152/90680815.html) | 113.2697597, 23.1201451 | 北京路天河城 A 区七层。[市民政局名录](https://mzj.gz.gov.cn/gzfcw/tzgg/content/post_10973852.html)只用来核商场门牌 168 号。 |
+| [陶陶居正佳广场店](https://gs.ctrip.com/html5/you/foods/fooddetail/2015075/12325331.html) | 113.3272019, 23.1315814 | 天河路 228 号六层 6C059 铺，另核[高德门店页](https://www.amap.com/place/B0FFG2O3RL)。 |
+| [潮州载阳茶馆](https://gs.ctrip.com/html5/you/foods/fooddetail/2100479/77723694.html) | 116.650164, 23.6660932 | [高德](https://www.amap.com/place/B0FFHQL787)亦记义安路英聚巷 6 号。潮剧场次另询，茶品不预定为武夷。 |
+| [儋州成伟海鲜馆](https://gs.ctrip.com/html5/you/foods/fooddetail/841/16321198.html) | 109.2230592, 19.702399 | 中九路，以白马井中学为参照，公开菜名有生蚝煎蛋。未查得固定货源或与苏轼的渊源。 |
+| [顺德甘竹滩历史展示馆](https://gs.ctrip.com/html5/you/sight/foshan207/111989171.html) | 113.076802, 22.800942 | [广东工信厅资料](https://gdii.gd.gov.cn/attachment/0/517/517708/4149740.pdf#page=2)记电站在甘电大道 6 号，携程记展馆 5 至 10 号。按[佛山新闻传媒中心](https://online.foshanplus.com/FS_PLUS/1078755.html)列海鲜街与甘电大道交叉口西约 100 米。看水口变迁，非售鱼点。 |
+| [广州人民公园](https://gs.ctrip.com/html5/you/sight/guangzhou152/110546.html) | 113.264382, 23.127178 | 取连新路 2 号，另有[越秀区府前路的写法](https://www.yuexiu.gov.cn/zjyx/yxjd/csgy/content/post_8664948.html)。位置到公园为止。今天可在越秀认树，清人写的果仁产地在增城。 |
+| [桂林象山三花酒景点](https://gs.ctrip.com/html5/you/sight/guilin28/1830835.html) | 110.294442, 25.2666 | 民主路 1 号为[象鼻山景区门牌](https://gs.ctrip.com/html5/you/sight/guilin28/107505.html)。[广西新闻网](https://travel.gxnews.com.cn/staticpages/20260522/newgx6a1035e0-21947609.shtml)记窖外景物，[《桂林日报》](https://epaper.guilinlife.com/glrbh5/glrb/20241226/Articel08001NR.htm)记入洞陈酿。景区开放时间不能当作入窖时间。 |
+| [惠州镇隆荔枝交易中心](https://static.nfnews.com/content/202506/14/c11400034.html) | 市民乐园区域 | [OSM 经 Mapcarta](https://mapcarta.com/W1578180371)标园区中心 114.31171, 22.95225。[2023 年启用](https://hz.wenming.cn/ecjj/202306/t20230620_8143337.htm)和 2025 年现场开售分别记。[2026 年报道](https://huacheng.gz-cmc.com/pages/2026/06/16/3677afb3f0da4b1290152ac9693844c8.html)只作镇隆品种及时令旁证，不据活动地点改市场地址。 |
+| [江门崖门镇横水村](https://www.xinhui.gov.cn/zwgk/xhdt/zjdt/content/post_3597045.html) | 村域 | [村情页](https://www.zanguojiaxiang.cn/guangdong/jiangmen/xinhui/yamen/hengshui/)未明示坐标系，取约 113.04, 22.32 作公里级参照，不能导航到果园。看[果底的圆纹](https://xhqb.yunpaper.cn/Article/index/aid/8636609.html)，采摘时间与接待情况另询。 |
+
+## 与《随园食单》对读
+
+索引从 0 起算，含序及分单小引。广州总店接 311〈颠不棱〉与 360〈茶〉。英聚巷接 361〈武夷茶〉。白马井接 46〈蛎黄〉，原书举乐清、奉化。甘竹滩接 29〈戒暴殄〉、49〈鲥鱼〉、163〈水族有鳞单〉。象山接 365〈酒〉。镇隆与横水村均接 14〈时节须知〉，未将 76〈荔枝肉〉当成荔枝果实。人面子无直接相应条目，留空。
+
+七则选文以简体录入，按句另分段。已逐篇去掉标点及空白，将录文与所列原页连续比对，保留汉字及缺字符号。引句另在站内逐字核对。选篇所在、今日同类风味和《随园食单》关联分开建立，三者相连不证明传承或古今同址。
+
+nation-data.md
+
+# 全国远景 · 自然地理底图
+
+[全国水系与山纹数据](nation-data.js)供《食游记》缩放时辨认山川、海岸和物产所处的位置。经纬范围是东经 56° 至 156°、南纬 10° 至北纬 65°，四边预留裁切余量。中国以外保留相邻的陆地和水系，图中不绘国界或行政分区。河湖与海岸为当代概化图，不能据此复原某一年河道、旧城或古人行迹。原始图幅的取舍也会影响小岛、湖泊与支流的可见程度。
+
+## 海岸与河湖
+
+[陆地 5.1.1](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/)、[湖泊和水库 5.0.0](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/)及[河道与湖心线 5.0.0](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/)取自 Natural Earth 的 1∶10,000,000 自然地理矢量资料，按其[使用说明](https://www.naturalearthdata.com/about/terms-of-use/)属公有领域。资料署名 Natural Earth，Tom Patterson、Nathaniel Vaughn Kelso 及其他贡献者。
+
+- 先按图幅裁切并拼合相邻陆块，再化简、吸附至 0.001° 的网格。相对于地图取舍，网格仅描述存储精度。陆地与湖面分别保留 1,274 个和 274 个闭环。对东经 107° 至 126°、北纬 3° 至 42° 一带的近海小岛保留底图所收的微小面。
+- 主要水道按 Natural Earth 的制图层级 1 至 4 选取，另纳入松花江、第二松花江与塔里木河。主河道 113 段，其他水道 397 段，二者分层绘制。对同名水道间距离小于 0.011° 的相邻端点作了衔接。水面过宽处改看两岸线，河口与湖心线只帮助辨认水系，不能用于航行。
+- 局部放大时可使用[区域水系](book-map.md)及[太湖详图](geo-sources.md)。不同比例尺的河岸细节会有差异。
+
+## 山纹
+
+采用 [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) 的 Terrarium 瓦片，取第 5 级 x 21 至 29、y 8 至 16，合计 81 片。先解算高程，低于海平面处按零处理。再取平方根以加强丘陵的可见度，每 3 × 3 个像素取均值，保存为 768 × 768 的单通道方格。制图时按相邻格的差异表现山势。格值经过压缩，只适合画山纹。
+
+[Terrain Tiles 数据归属](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data, NOAA National Centers for Environmental Information.
+
+## 重建
+
+在项目目录执行 `uv run tools/nation-data.py`。脚本复用系统临时目录的 `atlas-geography` 缓存。首次运行需要网络，构建完成后图册可以离线使用。
+
+places.md
+
+# 读《随园食单》时看地名
+
+[书中地名表](places.js)对应本项目[古籍录文](classics.js)。地名字样直接从题目或正文取，解说另写。每处落点表示大致方位。产地、交易地、家法的来源和袁枚亲历的席面分别对待，地图上同一个城市里的几条记录可以共用一枚坐标。
+
+## 收录与判断
+
+- 底本五节，序及十四单，连同单前小引共 376 个标题。按原始标题与段落分别匹配，长词优先，79 组地点、94 个词形，在 113 节命中 222 次。计数含序题书名中的「随园」。多次写绍兴会多次命中。只有原文写出的地名和部分含地名的物名列入此表。
+- 古名与今名可以合并，如金陵与南京、吴门与苏州、阳羡与宜兴。〈洞庭君山茶〉的君山属于湖南岳阳。〈溧阳鸟饭酒〉题写溧阳，正文两次说溧水，两地各按原文保留。
+- 原文只载城市时，定位到城。扬州定慧庵、苏州温将军庙、杭州忠清里及西湖五柳居保留旧名，位置只到城市或湖泊。〈冬瓜〉所记「走慧庵」疑有讹字，保留扬州，未擅并定慧庵。旧寺或桥的约址不代表附近商铺营业至今。
+- 未替通州、长安、兰陵、庆元、沧酒等有歧义的称谓选择唯一坐标。〈常州兰陵酒〉仍能点常州。诗句典故、虚构之地、南人北人等泛称，以及李赞皇、张江陵、高南昌太守、高要令等用来指人的字样不作到访记录。
+- 经度在前、纬度在后，数值取当代城镇、山水或区域的代表点，供区域图使用。城镇方位参考 [GeoNames 中国地名资料](https://download.geonames.org/export/dump/CN.zip)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），按省区、中文名称和地物类型辨别同名地点，取近似值。旧地按志书所指的大致范围示意。沿用太湖样章的惠山泉点。经纬度精度不足以作街巷导航。
+
+## 古今地名与物产核对
+
+- [南京地方志记随园、牛首、朝天宫与两家点心](https://dfz.nanjing.gov.cn/gzdt/202603/t20260323_5810197.html)
+- [《南京史志》节选，参看承恩寺与水西门](https://www.sina.cn/news/detail/5339390746561901.html)
+- [进香河上的莲花桥](https://dfz.nanjing.gov.cn/gzdt/202509/t20250923_5654732.html)
+- [三山街一带的承恩寺](https://news.youth.cn/jsxw/201705/t20170505_9669205.htm)
+- [苏州旧称](https://dfzb.suzhou.gov.cn/dfzb/szdq/202012/69ab70b5cd3b49adb61973b4329d63ed.shtml)
+- [都林桥即都亭桥](https://dfzb.suzhou.gov.cn/dfzb/szdq/201811/c7b66536f54b48b283dd7e23bb157c4f.shtml)
+- [《苏州府志》卷二十一所载温将军庙](https://www.shidianguji.com/book/HY0272/chapter/1kasp04uchvzn)
+- [太仓州的沿革](https://www.taicang.gov.cn/taicang/sqsl/201910/4b7c3f9a82984e8787f3dc42b3fef3e4.shtml)
+- [宜兴旧称阳羡](https://jiangsu.chinatax.gov.cn/art/2026/7/10/art_22703_1760411.html)
+- [宜兴丁蜀的蜀山](https://daj.wuxi.gov.cn/doc/2017/11/14/2426070.shtml)
+- [镇江中泠泉与无锡惠山泉](https://wm.shqp.gov.cn/wm/xsdwmjs/20250625/1285462.html)
+- [板浦、浦口两地醋的注解](https://yinshiguji.com/guji/suiyuan/4.html)
+- [六合龙池湖与鲫鱼](https://nyncj.nanjing.gov.cn/nygzdt/202508/t20250813_5627081.html)
+- [仪真与仪征](https://yzyz.jsjc.gov.cn/jianwu/intro/201702/t20170206_974847.shtml)
+- [杭州北关门](https://www.hzzx.gov.cn/cshz/content/2022-12/09/content_8421112.htm)
+- [忠清里位置诸说](https://fashion.hangzhou.com.cn/content/2019-12/27/content_7650104.htm)
+- [天台山](https://tzsz.zjtz.gov.cn/art/2021/10/22/art_1229142722_58903458.html)
+- [松门白鲞](https://www.zjskw.gov.cn/art/2024/10/21/art_1229556977_61206.html)
+- [古处州、今丽水](https://www.lsfy.gov.cn/lishui/fygk/fyjj/)
+- [新安、徽州与歙县](https://m.ahjjjc.gov.cn/p/46146.html)
+- [歙县徽城问政山](https://www.sdcourt.gov.cn/zbbsqfy/378370/6398088/9300121/index.html)
+- [端州与肇庆](https://gdzqfy.gov.cn/fyjj/)
+- [武夷山天游峰](https://wysgjgy.fujian.gov.cn/gygk/gydh/201803/t20180322_5511947.htm)
+- [洞庭湖君山岛](https://yueyang.gov.cn/md/content_63372.html)
+- [山西汾阳杏花村](https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/26183e9b010049c0a79cad133aa01dfa)
+- [仪真县旧称见《万历扬州府志》](https://dfz.nanjing.gov.cn/ztzl/2025njdsqcsdfzgzlxhyjywpxhcgzs/202505/P020250523666464181897.pdf#page=60)
+- [粤东旧称](https://www.gddaguanmuseum.com/en/nd.jsp?fromColId=2&id=206)
+- [扬州运司衙署一带](https://www.sohu.com/a/940963383_122391042)
+- [武夷山幔亭峰](https://www.wuyishantea.com/detail.asp?id=1815)
+- [成都郫筒酒](https://www.thepaper.cn/newsDetail_forward_13680940)
+- [临安天目笋](https://www.linan.gov.cn/attach/0/110228489add4e6c9c08ca2ff6ef1045.pdf#page=12)
+- [扬州素面与定慧庵](https://www.chinawriter.com.cn/n1/2019/1021/c419827-31411083.html)
+
+song-license.txt
+
+Copyright 2012 Google Inc. All Rights Reserved.
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+streets.md
+
+# 今日寻味 · 街巷与山乡
+
+[街巷图集](streets.js)收录十三幅局部图，另有一幅[苏州西北街](xibei.md)。所有图件北向在上，使用同一套标记。路名随道路方向排列，黑方点标附近地标。红线连接图注与所指地点，不能用作步行路线。请按实地路牌辨认入口。
+
+## 图面资料
+
+[OpenFreeMap](https://openfreemap.org/) · [© OpenMapTiles](https://openmaptiles.org/) · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。原始地理数据库使用 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。展示时保留可见的数据署名和来源信息。
+
+数据取自 [OpenFreeMap 矢量瓦片](https://tiles.openfreemap.org/planet)，版本 20261214_190122_pt。道路、水系、建筑、土地利用、植被、地标及其名称经裁切、拼合和简化。地标以底图参考点定位，小巷、摊铺和建筑可能不全。按图心纬度计算墨卡托投影的比例尺，路宽与红色标记尺寸只示意层级。
+
+## 各图取点
+
+原始坐标与图心坐标均先列东经，后列北纬。高德系坐标以迭代法近似转换至 WGS 84。公开坐标可能存在偏差，尤其是地标内的店面、山村与街市。旧址、用餐建议和营业方面的资料另见[当代去处说明](today.md)。
+
+| 地名与取点来源 | 公开坐标 | 图心近似坐标 | 图幅宽度 | 定位范围 |
+| --- | --- | --- | --- | --- |
+| [奥灶馆](https://ditu.amap.com/place/B020001ORI) | 120.955401, 31.385617（GCJ-02） | 120.951166, 31.387716 | 860 米 | 红点按公开坐标标示附近位置，未实测入口。 |
+| [富春茶社](https://ditu.amap.com/place/B0FFFEIFQ7) | 119.442174, 32.390616（GCJ-02） | 119.436730, 32.392520 | 860 米 | 红点按公开坐标标示附近位置，未实测入口。 |
+| [楼外楼](https://ditu.amap.com/place/B023B09325) | 120.140723, 30.250209（GCJ-02） | 120.135979, 30.252509 | 860 米 | 红点按公开坐标标示附近位置，未实测入口。 |
+| [天下第二泉](https://zh.wikipedia.org/wiki/天下第二泉) | 120.26518, 31.58119（公开地标） | 120.265180, 31.581190 | 960 米 | 红点标惠山泉庭院一带。万卷楼在泉旁，未实测楼门。 |
+| [兴福禅寺](https://ditu.amap.com/place/B020007KUZ) | 120.719788, 31.666049（GCJ-02） | 120.715415, 31.668008 | 1100 米 | 以兴福禅寺为参照，面馆在寺旁。红点为寺院，未定位面馆门口。 |
+| [莲湖糕团店](https://ditu.amap.com/place/B0019072AN) | 118.789581, 32.021032（GCJ-02） | 118.784382, 32.023082 | 860 米 | 红点按公开坐标标示附近位置，未实测入口。 |
+| [醋文化博物馆](https://ditu.amap.com/place/B01FF023AH) | 119.479624, 32.102326（GCJ-02） | 119.474319, 32.104286 | 1800 米 | 红点按公开坐标标示附近位置，未实测入口。 |
+| [大唐贡茶院](https://ditu.amap.com/place/B023C0P2L4) | 119.806622, 31.128766（GCJ-02） | 119.801749, 31.130906 | 2100 米 | 红点按公开坐标标示附近位置，未实测入口。 |
+| [葑门横街](https://ditu.amap.com/place/BZAGQU00D0) | 120.64764, 31.298894（GCJ-02） | 120.643433, 31.301041 | 1120 米 | 红点取葑门横街的道路参考位置。各摊铺沿街分布。 |
+| [江南茶文化博物馆](https://www.yyxbj.com/jingdian/city/jiangsu-suzhou/B0200166PP.html) | 120.387464, 31.059769（GCJ-02） | 120.382804, 31.061716 | 2000 米 | 红点示意茶博馆一带。另有资料记作环山路1号，请按景区和馆名寻访。 |
+| [乾元村](https://geographic.org/streetview/china/zh/jiangsu/wuxi/yixing/taihua.html) | 119.5555, 31.17346（村庄参考） | 119.555500, 31.173460 | 7600 米 | 虚圈大致标示乾元村一带。村庄参考坐标存在偏差，茶场入口未核。 |
+| [水蜜桃市场](https://m.thepaper.cn/newsDetail_forward_33274743) | 120.155214794, 31.610796352（道路交点） | 120.155215, 31.610796 | 1880 米 | 红点标桃溪路与锡西大道的交叉口。市场在路口西南侧，未实测入口。 |
+| [三水湾菜场](https://ditu.amap.com/place/B023D01EHH) | 120.775832, 30.758062（GCJ-02） | 120.771521, 30.760362 | 1150 米 | 红点按公开坐标标示附近位置，未实测入口。 |
+
+- 阳山新市场据[无锡发布](https://m.thepaper.cn/newsDetail_forward_33274743)所述位置。红点取桃溪路中心线与锡西大道两条车道中心线在底图上的两个交点的均值。可用 “uv run tools/streets.py tao” 复核。
+- 东山茶博馆按碧螺景区内同名地标制图，另见[携程所列环山路地址](https://gs.ctrip.com/html5/you/foods/Taihu2603/5131765.html)。该点只用于辨认紫金庵附近的方位。
+- [太华镇政务服务网](https://yxth.jszwfw.gov.cn/art/2018/7/25/art_158173_15778.html)载乾元村概况。村庄参考坐标的坐标系未注明，按经纬度近似落图。虚圈只作区域示意，不代表村界或茶场范围。
+
+## 重建方式
+
+在项目根目录执行 “uv run tools/streets.py”。瓦片模板为 https://tiles.openfreemap.org/planet/20261214_190122_pt/14/x/y.pbf。使用 z14 级数据，x、y 顺序见下表。按 x、y 升序拼接去重后的 40 个解压瓦片，其 SHA-256 为 02090bdd3c653904f70be4572f8ff79bba8922e877d762e08be24008530ca5b5。
+
+| 画面 | 瓦片 x/y |
+| --- | --- |
+| 奥灶馆 | 13696/6686 |
+| 富春茶社 | 13627/6632 |
+| 楼外楼 | 13659/6746 |
+| 天下第二泉 | 13665/6675、13665/6676 |
+| 兴福禅寺 | 13685/6671、13686/6671 |
+| 莲湖糕团店 | 13597/6652、13598/6652 |
+| 醋文化博物馆 | 13628/6647、13628/6648、13629/6647、13629/6648 |
+| 大唐贡茶院 | 13643/6699、13643/6700、13644/6699、13644/6700 |
+| 葑门横街 | 13682/6690 |
+| 江南茶文化博物馆 | 13670/6703、13671/6703 |
+| 乾元村 | 13631/6696、13631/6697、13631/6698、13632/6696、13632/6697、13632/6698、13633/6696、13633/6697、13633/6698、13634/6696、13634/6697、13634/6698、13635/6696、13635/6697、13635/6698 |
+| 水蜜桃市场 | 13659/6673、13659/6674、13660/6673、13660/6674 |
+| 三水湾菜场 | 13688/6719 |
+
+today.md
+
+# 今日寻味 · 编者说明
+
+资料整理于 2026 年 12 月 18 日。本组的 14 个原始入口详见下文。门店版的分店、导航和新核地址参见[门店与沿革](vendors.md)。原有 14 处，当中有餐馆、街市、茶场和展馆。12 则太湖风物与 17 个《随园食单》条目可以循题读到这些去处。[资料记录](today.js)在每一处都列了可供查核的资料，共 38 个页面。参观、品尝、采茶和零售受时令、预约或当天安排影响。未做电话确认或现场踏勘。
+
+## 一段文字能把人带到哪里
+
+「二泉」可以实指惠山泉，但今日[万卷楼与河边茶席](https://finance.sina.com.cn/roll/2026-05-21/doc-inhyrrts5877733.shtml)的用水要另外问。〈醋搂鱼〉写的五柳居与后来的楼外楼是两家店。〈银鱼〉能把人带到[苏州葑门横街春天的水产摊](https://www.yzwb.net/news/yysp/202604/t20260412_341447.html)，银鱼旁边的莼菜是今天摊主的搭配。〈裙带面〉讲扬州，一碗昆山奥灶面拿来比汤量。不同的联系都写在各条的 tie 字段里。
+
+points 对应图册已有地点，以风物和食材关联。places 取书中实有的地名字面或别名，表示同城、同地区或前述特定地点。两者都不表示从书中查出了门牌。entries 是底本分单展开后从零起算的条目序号，计入序和各单小引。更换录文或调整分目时须复核。
+
+## 迁址与记载出入
+
+- **昆山奥灶馆**　[商务部老字号数字博物馆](https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/a398f04e4bdf47daa647525231a6596a)的「品牌介绍」与「历史渊源」对迁过半山桥的年份分别作 1956 和 1959。本卷将定名记于 1956 年，搬迁只记到十年。原址翻建另据后者。
+- **杭州楼外楼**　[旧址迁移](https://m.thepaper.cn/newsDetail_forward_2916818)与[街道改名、门牌变更](https://www.caa.edu.cn/info/3811/12145.htm)分开记录。另一份[杭州网孤山旧事](https://hznews.hangzhou.com.cn/wghz/content/2018-06/26/content_7026015.htm)和[地方文献](https://meta.librarydata.cn/metainfo?metaID=110620020220000874)也提到太和园旧址。图上只指今天的孤山路店。
+- **扬州富春茶社**　1885 年是[富春花局](https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/4cbac9b1689b44498c33653f95dcbb35)创办之年，花局里辟茶座、供应点心和创制魁龙珠各有先后。
+- **东山茶博馆**　采用[太湖风景名胜区 2026 年 11 月线路](https://taihufengjing.com/News/Scenic?Id=d2bf7d12-523f-4519-a009-a8ac2d60322a)的西坞路 158 号。部分地图与[馆内餐厅资料](https://gs.ctrip.com/html5/you/foods/Taihu2603/5131765.html)写环山路 1 号，建议按馆名复核。洞庭君山茶所记地点在湖南，避免关联到东山。
+- **阳山水蜜桃**　依[2026 年 6 月开市报道](https://www.xyshjj.cn/content/202606/18/c27333877.html)记新交易市场的路口。图中以两条道路交会处为参照，市场在路口西南侧。宜兴乾元茶场仅取村级参照，常熟兴福望岳楼老面馆在原稿中以邻寺作参照，门店版改用餐馆本身的公开坐标。
+
+vendor-streets.md
+
+# 门店街巷图
+
+使用 [OpenFreeMap](https://openfreemap.org/) · [© OpenMapTiles](https://openmaptiles.org/) · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，原始数据库按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。瓦片取自 https://tiles.openfreemap.org/planet/20261214_190122_pt/14/ 。门店坐标均为公开资料位置，转换至近似 WGS 84 后仅作示意。兴福望岳楼本次按面馆坐标重新绘制。其他说明见[街巷图集](streets.md)。
+
+运行 uv run tools/streets.py --vendors 重建。
+
+| 店名 | GCJ-02 | WGS 84 | 瓦片 |
+| --- | --- | --- | --- |
+| 裕兴记 · 演艺中心店 [1](https://gs.ctrip.com/html5/you/foods/Suzhou11/7145059.html) · [2](https://map.360.cn/shenghuo/detail?pguid=68af567dc6135a5d&src=pc_shenbian) | 120.6060745, 31.3091684 | 120.601904, 31.311351 | 13680/6690 |
+| 裕兴记 · 十梓街中心店 [1](https://gs.ctrip.com/html5/you/foods/Suzhou11/78860860.html) · [2](https://www.trip.com/restaurant/china/suzhou/detail/restaurant-78860860/) | 120.6318735, 31.302281 | 120.627688, 31.304448 | 13681/6690、13682/6690 |
+| 裕兴记 · 友联店 [1](https://gs.ctrip.com/html5/you/foods/Suzhou11/21565457.html) · [2](https://suzhou.city8.com/cater/8cdc6j796pvib1e975_relevant) · [3](https://jt.dushiquan.net/suzhou/station_3579/zb/) | 120.6092747, 31.2713771 | 120.605107, 31.273574 | 13680/6692、13681/6692 |
+| 裕兴记臻选 · 苏州万豪酒店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/101/130860360.html) · [2](https://www.sohu.com/a/499720794_121123804) | 120.583039, 31.3027498 | 120.578854, 31.304928 | 13679/6690 |
+| 裕兴记 · 苏州凯悦酒店 [1](https://gs.ctrip.com/html5/you/foods/Suzhou11/7148956.html) · [2](https://hotels.ctrip.com/hotels/1066742.html) | 120.7134283, 31.3236686 | 120.709093, 31.325690 | 13685/6689 |
+| 奥灶馆 · 虹祺路店 [1](https://www.amap.com/place/B0FFIC1PYK) · [2](https://www.ks.gov.cn/kss/ttxw/202606/a4ff149468ed4de2b88a6f8639199e32.shtml) · [3](https://attimg.kshot.com/ueditor_kszhuangxiu/catchimage/20250720/1753001896308048.png) | 120.920214, 31.385909 | 120.916041, 31.388057 | 13694/6686、13695/6686 |
+| 奥灶馆 · 慧聚广场店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/77/136183510.html) · [2](https://www.chinahotel.org.cn/articles/17937) · [3](https://attimg.kshot.com/ueditor_kszhuangxiu/catchimage/20250720/1753001896308048.png) | 121.027869, 31.396149 | 121.023387, 31.398043 | 13699/6685、13700/6685 |
+| 奥灶馆 · 李公堤店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/11/122850824.html) · [2](https://attimg.kshot.com/ueditor_kszhuangxiu/catchimage/20250720/1753001896308048.png) | 120.6834428, 31.3021479 | 120.679165, 31.304228 | 13683/6690、13684/6690 |
+| 奥灶馆 · 熙南里店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/9/15489983.html) · [2](https://www.ksrmtzx.com/news/detail/21764) · [3](https://attimg.kshot.com/ueditor_kszhuangxiu/catchimage/20250720/1753001896308048.png) | 118.7812389, 32.024588 | 118.776029, 32.026630 | 13597/6651、13597/6652 |
+| 兴福望岳楼老面馆 [1](https://visitsz.wglj.suzhou.com.cn/news-detail.aspx?id=954) · [2](https://m.thepaper.cn/newsDetail_forward_32548651) | 120.7208116, 31.6659814 | 120.716437, 31.667939 | 13685/6671、13686/6671 |
+| 楼外楼 · 玉泉店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/14/243057.html) · [2](https://www.amap.com/place/B023B09LTB) | 120.1205485, 30.2554212 | 120.115762, 30.257699 | 13658/6745、13658/6746 |
+| 富春花园茶社 · 个园店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/12/5135891.html) · [2](https://www.yzwb.net/news/yw/202610/t20261003_399415.html) | 119.443908, 32.4005058 | 119.438467, 32.402411 | 13627/6631、13628/6631 |
+| 富春 · 瘦西湖店 [1](https://www.amap.com/place/B02020I6WQ) · [2](https://www.dianping.com/shop/542929/photos/album/p3) · [3](https://szb.xdplus.cn/xdkb/pc/content/202504/06/content_62730.html) | 119.41564, 32.399319 | 119.410157, 32.401197 | 13626/6631、13626/6632 |
+| 富春 · 扬子店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/12/5139314.html) · [2](https://yzjkwh.jszwfw.gov.cn/) · [3](https://bkso.baidu.com/item/%E5%AF%8C%E6%98%A5/63737081) | 119.4173717, 32.3776592 | 119.411892, 32.379539 | 13626/6632、13626/6633 |
+| 盘飧市 · 华兴正街店 [1](https://www.amap.com/place/B0FFFALD4F) · [2](https://gs.ctrip.com/html5/you/foods/fooddetail/104/5233266.html) · [3](https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/ae72d763817d44b091eccd096067d386) | 104.0795732, 30.6597806 | 104.077048, 30.662187 | 12928/6724 |
+| 鹤鸣茶社 · 人民公园店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/104/5233721.html) · [2](https://www.amap.com/place/B0FFH4YYGC) · [3](https://www.saac.gov.cn/daj/c100254/202507/0ee9aaebb1bd43b689356beb31f1a56a.shtml) · [4](https://www.mct.gov.cn/whzx/qgwhxxlb/sc/202508/t20250811_961664.htm) | 104.0585999, 30.65688 | 104.056113, 30.659317 | 12927/6724、12927/6725 |
+| 蒙顶山景区 [1](https://gs.ctrip.com/html5/you/sight/yaan917/63879.html) · [2](https://gjcr.moa.gov.cn/cxf/202005/t20200516_6344245.htm) · [3](https://www.gwytb.gov.cn/local/202608/t20260810_12781441.htm) | 103.053852, 30.081595 | 103.051839, 30.084157 | 12881/6755、12882/6755 |
+| 眉州东坡 · 三苏祠店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/914/135160.html) · [2](https://www.ms.gov.cn/info/5926/1200402.htm) · [3](https://video.bjchy.gov.cn/vodfiles/992/2015/09/23/cyb/html/2025-05/26/nw.D110000cyb_20250526_6-01.htm?div=1) | 103.8291874, 30.0419764 | 103.827046, 30.044758 | 12917/6757 |
+| 眉州东坡 · 东坡印象水街店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/914/127650631.html) | 103.8633278, 30.0618429 | 103.861248, 30.064685 | 12918/6756、12919/6756 |
+| 五粮液酒厂 [1](https://gs.ctrip.com/html5/you/sight/yibin278/49794.html) · [2](https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/39cae008d2014594aefaa7d5fba1a5a3) | 104.595525, 28.793485 | 104.593229, 28.796922 | 12951/6822、12952/6822 |
+| 陶陶居 · 第十甫路总店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/152/444058.html) · [2](https://sw.gz.gov.cn/ztzl/gnmy/zxlzh/content/post_5604028.html) · [3](https://zh.wikisource.org/zh-hans/魯迅日記/日記十六) · [4](https://www.gdwsw.gov.cn/wsgdsdjy/content/post_25908.html) | 113.2424628, 23.1132779 | 113.237138, 23.115961 | 13345/7110 |
+| 陶陶居 · 北京路店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/152/90680815.html) · [2](https://mzj.gz.gov.cn/gzfcw/tzgg/content/post_10973852.html) · [3](https://sw.gz.gov.cn/ztzl/gnmy/zxlzh/content/post_9185625.html) | 113.2697597, 23.1201451 | 113.264431, 23.122824 | 13346/7109、13346/7110、13347/7109、13347/7110 |
+| 陶陶居 · 正佳广场店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/2015075/12325331.html) · [2](https://www.amap.com/place/B0FFG2O3RL) · [3](https://sw.gz.gov.cn/ztzl/gnmy/zxlzh/content/post_9185625.html) | 113.3272019, 23.1315814 | 113.321784, 23.134177 | 13349/7109 |
+| 载阳茶馆 · 牌坊街店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/2100479/77723694.html) · [2](https://www.amap.com/place/B0FFHQL787) | 116.650164, 23.6660932 | 116.645758, 23.668810 | 13500/7082 |
+| 成伟海鲜馆 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/841/16321198.html) · [2](https://ggzl.dpm.org.cn/pages/exhibit_works/details?id=8701) · [3](https://res.hndaily.cn/file/news/20240131/cid_92_455450.html) | 109.2230592, 19.702399 | 109.218968, 19.704279 | 13162/7276、13162/7277 |
+| 龙江甘竹滩历史展示馆 [1](https://online.foshanplus.com/FS_PLUS/1078755.html) · [2](https://gs.ctrip.com/html5/you/sight/foshan207/111989171.html) · [3](https://gdii.gd.gov.cn/attachment/0/517/517708/4149740.pdf#page=2) | 113.076802, 22.800942 | 113.071351, 22.803588 | 13337/7125、13338/7125 |
+| 广州市人民公园 [1](https://lyylj.gz.gov.cn/stly/gyjq/rmgy/gyhd/content/post_11107005.html) · [2](https://lyylj.gz.gov.cn/stly/gyjq/rmgy/jdjs/content/post_9816635.html) · [3](https://gs.ctrip.com/html5/you/sight/guangzhou152/110546.html) | 113.264382, 23.127178 | 113.259055, 23.129857 | 13346/7109 |
+| 象鼻山景区 · 三花酒窖 [1](https://travel.gxnews.com.cn/staticpages/20260522/newgx6a1035e0-21947609.shtml) · [2](https://epaper.guilinlife.com/glrbh5/glrb/20241226/Articel08001NR.htm) · [3](https://gs.ctrip.com/html5/you/sight/guilin28/1830835.html) · [4](https://gs.ctrip.com/html5/you/sight/guilin28/107505.html) | 110.294442, 25.2666 | 110.289858, 25.269436 | 13211/7002 |
+| 第一楼 · 寺后街总店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/165/4926446.html) · [2](https://www.kfdsw.com/uploads/20260128/bd51330f953270cdb539c809da55afd0.pdf#page=142) · [3](https://www.kfdsw.com/index/detail/id/316.html) | 114.3520618, 34.7940826 | 114.346154, 34.794906 | 13395/6500、13395/6501、13396/6500、13396/6501 |
+| 第一楼 · 森林半岛店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/165/7581555.html) · [2](https://www.kfdsw.com/uploads/20260128/bd51330f953270cdb539c809da55afd0.pdf#page=142) | 114.2670223, 34.7974454 | 114.261214, 34.798392 | 13391/6500、13391/6501、13392/6500、13392/6501 |
+| 第一楼 · 西湖店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/165/22737073.html) · [2](https://www.kfdsw.com/uploads/20260128/bd51330f953270cdb539c809da55afd0.pdf#page=142) · [3](https://www.zyjjw.cn/article/20250920/175850653714747.html) | 114.273651, 34.8117812 | 114.267841, 34.812709 | 13392/6499、13392/6500 |
+| 西门郑羊双肠 · 大梁路店 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/165/16450075.html) · [2](https://www.gulou.gov.cn/kfsglqwz/c00173/pc/content/content_2052670647879380992.html) | 114.332623, 34.8006555 | 114.326747, 34.801508 | 13394/6500、13395/6500 |
+| 鼓楼夜市 [1](https://gs.ctrip.com/html5/you/sight/kaifeng165/4926441.html) · [2](https://www.shunhequ.gov.cn/kfsshhzqwz/c00314/pc/content/content_1909548820819951616.html) · [3](https://www.gulou.gov.cn/kfsglqwz/c00202/pc/content/content_1935255435885350912.html) | 114.355979, 34.794034 | 114.350065, 34.794850 | 13395/6500、13395/6501、13396/6500、13396/6501 |
+| 西司广场夜市 [1](https://gs.ctrip.com/html5/you/foods/fooddetail/165/4926443.html) · [2](https://www.shunhequ.gov.cn/kfsshhzqwz/c00314/pc/content/content_1909548820819951616.html) · [3](https://www.gulou.gov.cn/kfsglqwz/c00173/pc/content/content_2052670647879380992.html) | 114.3368947, 34.7948321 | 114.331012, 34.795683 | 13395/6500、13395/6501 |
+
+vendors.md
+
+# 今日寻味 · 门店与沿革
+
+2026 年 12 月整理。读者从风物、原书地名或「今日寻味」进到具体地址。切换门店会同步更换地图、地址、导航目的地和「想去」书签。品牌沿革为同号各店共读，菜品札记注明依据哪一家店。合作店与同名店不据此推定为直营网点。
+
+| 招牌 | 本册历年门址 | 有门店坐标 | 仅按名称或门牌找 | 旧名录待核 |
+| --- | ---: | ---: | ---: | ---: |
+| 裕兴记 | 8 | 6 | 2 | 0 |
+| 奥灶馆 | 16 | 5 | 4 | 7 |
+| 兴福望岳楼老面馆 | 1 | 1 | 0 | 0 |
+| 楼外楼 | 2 | 2 | 0 | 0 |
+| 富春茶社 | 4 | 4 | 0 | 0 |
+| 莲湖糕团店 | 1 | 1 | 0 | 0 |
+
+另有八处街市、茶场和展馆等去处。表内数字为本册可查到的地址数，不能代替当前营业统计。门店名称、地址、查证日期和原始链接随条目保存。未作电话或实地核查。
+
+## 为什么有几种数字
+
+- [苏州门店与店史](vendors/yuxing.js)记入同号餐饮与酒店合作店。2017 年报道的配送数只说明当年情况。山塘街店有暂停营业提示，未列作目的地。
+- [昆山、常熟与南京](vendors/aochang.js)保留口述中的时间、迁址异说与两种门牌。关于奥灶馆，[2026 年 9 月的集团答复](https://www.ksrmtzx.com/news/detail/296506)给出 15 家，当中 6 家直营、9 家加盟。[10 月的新店报道](https://www.ksrmtzx.com/news/detail/298551)较晚。未查到同期关店和完整名录，不能据此推算净增。较早的名录在昆山列出 10 个地址，集团答复为 9 家。现状不明的旧记录标有「待核」，只提供查找入口。
+- [杭州与扬州](vendors/hangyang.js)区分餐馆与食品零售。楼外楼食品公司的[四十余家直营店](https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/ad535822bfbf41cfaa6c35d4a7b66bf3)不计入酒楼。[扬州主城区 2024 年报道](https://news.cjn.cn/zjjjdpd/yz/202407/t4957498.htm)与[富春 2025 年跨省报道](https://k.sina.com.cn/article_5675440730_152485a5a02001xfus.html)按各自范围列明。
+
+## 地图和出发
+
+门店坐标采用高德地图公开地点或携程的 GDCoord。图内按 WGS 84 近似换算，导航使用原始 GCJ-02。仅有门牌的记录不借用主店或邻近建筑的坐标。主图在留白充足时显示店号，各家完整地址以店页为准。新绘制的[门店街巷图](vendor-streets.md)与[城区街路](city-data.md)可离线查看。常熟兴福望岳楼已改用[面馆位置](https://gs.ctrip.com/html5/you/foods/fooddetail/101/132889540.html)，旧版的寺院参照点不再用于这家店。
+
+- [高德路线](https://developer.amap.com/api/uri-api/guide/travel/route)默认选步行，起点和交通工具由读者在外部地图确认，电脑端可能需要填起点。未取得坐标时转为[高德查找](https://developer.amap.com/api/uri-api/guide/search/search)。手机扫码与高德按钮使用同一网址。
+- [苹果地图](https://developer.apple.com/documentation/mapkit/unified-map-urls)按门牌规划路线。对旧名录、服务区以及只能找到参照物的去处，按名称搜索。进入外部地图后请再次确认分店、方向和入口。
+- 离线文件不采集读者定位。除了读者主动打开导航或扫码，店页、原文、街图、沿革、检索与收藏均留在图册内。扫码图片本地生成，未向二维码网站提交信息。
+
+## 更新
+
+复核地址与来源后再更改数据。运行 uv run tools/streets.py --vendors、uv run tools/city-surveys.py 和 uv run tools/routes.py 更新图件与扫码图片。重新生成字体子集后以 node tools/build.cjs 打包。以 node tools/check-stores.cjs 检查目的地和各店切换，二维码还可用 uv run tools/check-qr.py 解码比对。
+
+xibei.md
+
+# 西北街十一号 · 苏州街巷局部图
+
+[街巷图](xibei.svg)根据 2026 年 12 月 18 日读取的一张 [OpenFreeMap 矢量瓦片](https://tiles.openfreemap.org/planet/20261214_190122_pt/14/13681/6689.pbf)重绘，版本 20261214_190122_pt，z14，x13681，y6689。原始道路、水面、建筑、地物、园地和地名来自 OpenStreetMap。提取所需几何后，裁切、简化并手工排注。不同图层有取舍，小巷、支流、建筑和店铺可能不全。请仅用作街区方位参考。
+
+地图数据　[OpenFreeMap](https://openfreemap.org/) · [© OpenMapTiles](https://openmaptiles.org/) · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，原数据库使用 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。展示时请保留可见的地图署名和链接。
+
+## 位置及核对
+
+- [高德地图](https://www.amap.com/place/B0200177KR)和[携程](https://gs.ctrip.com/html5/you/foods/fooddetail/26/5125945.html)都将裕兴记这家店列在苏州市姑苏区西北街 11 号，店名写法略有差异。红点取项目的 GCJ-02 门店坐标，东经 120.62640°、北纬 31.32216°。用常用近似转换公式迭代反算，得 WGS 84 东经约 120.622219°、北纬约 31.324326°。原始精度和坐标转换均有误差，红点示意店铺所在一带，未实测店门位置。餐馆营业与供应另查当日信息。
+- 苏州博物馆、拙政园、狮子林按 OSM 的博物馆、园林和景点参考点排注，黑方点表示地标大致位置，不指定入口。参照[苏州博物馆馆方介绍](https://dx.szmuseum.com/views/NewsDetails.aspx?guid=b217b8f4-9ae5-492d-b21e-334d72367947)核对了馆址所在路口与周边两园的邻近关系。
+- 图面北向在上，采用 Web Mercator 近似平面比例。矢量瓦片每边 4096 单位，每单位在图心纬度约 0.5101 米，绘图宽 430、高 260，百米标尺宽约 50.97 图面单位。红色细线是图注引线。道路宽度按等级示意。
+- 在项目根目录运行 `uv run tools/xibei.py` 即可用原版瓦片生成局部图。脚本校验解压后的瓦片摘要，以便发现底图版本变化。

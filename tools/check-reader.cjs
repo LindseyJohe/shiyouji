@@ -1,0 +1,110 @@
+// Run after node tools/build.cjs. Needs Playwright and Chrome.
+const launchAtlasBrowser=require('./atlas-browser.cjs')
+const assert=require('node:assert/strict')
+const {pathToFileURL}=require('node:url')
+const url=pathToFileURL(process.argv[2]||'江南食事.html').href
+async function check(browser,width,height){
+ const phone=width<=690
+ const p=await browser.newPage({viewport:{width,height},isMobile:phone,hasTouch:phone,offline:true,reducedMotion:'reduce'})
+ p.setDefaultTimeout(6000)
+ const errors=[]
+ p.on('pageerror',e=>errors.push(String(e)))
+ p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push('external '+r.url())})
+ const ready=()=>p.evaluate(()=>document.fonts.ready)
+ const frame=()=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))))
+ const click=async selector=>{
+  const el=p.locator(selector).first()
+  await (phone?el.tap():el.click())
+  await frame()
+ }
+ const r=k=>click('[data-r='+k+']'),menu=k=>click('[data-menu='+k+']')
+ const label=()=>p.locator('#rPages').getAttribute('aria-label')
+ const inside=sel=>p.evaluate(s=>{
+  const el=$(s),rect=el.getBoundingClientRect(),box=el.closest('.panelBody,#rPages').getBoundingClientRect()
+  return rect.top>=box.top-1&&rect.bottom<=box.bottom+1
+ },sel)
+ const snapshot=()=>p.evaluate(()=>[current.id,voice,fixed?.d.id,fixed?.voice,filter,expanded,state.x,state.y,state.z,read.scrollTop])
+ await p.goto(url)
+ await ready()
+ await click('.citation')
+ assert.equal(await label(),'随园食单 · 蟹')
+ assert.deepEqual(await p.evaluate(()=>{
+   const all=window.SUIYUAN.parts.flatMap(p=>p.items)
+   const entries=[...document.querySelectorAll('#rPages article')]
+   const mismatch=entries.filter((n,i)=>[...n.querySelectorAll('p')].map(p=>p.textContent).join('\n')!==all[i].paras.join('\n'))
+   return [entries.length,mismatch.length,all.filter(a=>a.title==='蘑菇煨鸡').length,all.filter(a=>a.title==='虾饼').length]
+ }),[376,0,2,2])
+ await r('next')
+ assert.equal(await label(),'随园食单 · 蟹羹')
+ await r('contents')
+ assert(await inside('.tocItems .on'))
+ await r('find')
+ await p.fill('#rPanel input','吾无取焉')
+ await click('.hit')
+ assert(await inside('#rPages [data-n="0"] mark'))
+ await r('contents')
+ await click('#rPanel details:last-child summary')
+ await click('#rPanel [data-open=sy375]')
+ assert.equal(await label(),'随园食单 · 山西汾酒')
+ await r('font')
+ await r('expand')
+ assert.equal(await label(),'随园食单 · 山西汾酒')
+ await r('mark')
+ await r('close')
+ await p.reload();await ready()
+ await menu('source');await r('resume')
+ assert.equal(await label(),'随园食单 · 山西汾酒')
+ await r('close')
+ await menu('bookmarks');await click('#drawer [data-open=sy375]')
+ assert.equal(await label(),'随园食单 · 山西汾酒')
+ await r('mark')
+ await r('close')
+ await click('[data-voice="3"]')
+ await click('#read [data-passage]')
+ assert(await inside('#rPages .solo mark'))
+ const before=await label()
+ await click('#rPages [data-open=sy198]')
+ await r('next')
+ await p.goBack();await frame()
+ assert.equal(await label(),before)
+ await p.goForward();await frame()
+ assert.equal(await label(),'随园食单 · 蟹羹')
+ await r('prior')
+ assert.equal(await label(),before)
+ await p.goBack();await frame()
+ assert(await p.locator('#reader').isHidden())
+ assert.equal(await p.evaluate('voice'),3)
+ await menu('who')
+ await click('#drawer [data-v="苏轼"]')
+ await click('[data-act=compare]')
+ const old=await snapshot()
+ await menu('source');await click('#drawer [data-id="crab"][data-index="0"]')
+ assert.equal(await p.evaluate('current.id'),'crab')
+ await r('close')
+ assert.deepEqual(await snapshot(),old)
+ await menu('source')
+ const items=await p.locator('#drawer [data-id]').evaluateAll(nodes=>nodes.map(n=>n.dataset))
+ assert.equal(items.length,63)
+ const totals={}
+ for(const item of items){
+  await p.evaluate(k=>desk.open(k),item.open)
+  assert.equal(await p.evaluate('current.id'),item.id)
+  const name=(await label()).split(' · ')[0]
+  totals[name]=(totals[name]||0)+1
+  assert.equal(await p.locator('a[href],audio,video,iframe').count(),0)
+  assert(!(await p.locator('#rPages').innerText()).includes('undefined'))
+ }
+ assert.deepEqual(totals,{'诗文原典':50,'编者导读':9,'随园食单':2,'节目索引':2})
+ await r('close')
+ await frame()
+ assert.deepEqual(await snapshot(),old)
+ assert.deepEqual(errors,[])
+ await p.close()
+ console.log(width,height,'pass',totals)
+}
+;(async()=>{
+ const browser=await launchAtlasBrowser()
+ try{
+  for(const [w,h] of [[360,668],[1366,800],[728,565],[390,844]])await check(browser,w,h)
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,0 +1,17 @@
+# 本地环境
+.DS_Store
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+
+# 临时预览与测试截图。独立成册的 HTML 保留在版本里。
+/output/preview.html
+/output/atlas/
+/output/books/
+/output/now/
+/output/playwright/
+/output/second/
