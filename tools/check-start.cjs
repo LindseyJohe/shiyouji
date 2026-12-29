@@ -32,6 +32,11 @@ const fixture=http.createServer((req,res)=>{
  }
  requests.push(file)
  if(phase==='unreachable'&&file!=='sw.js'){res.destroy();return}
+ if(phase==='leaving'&&file.endsWith('.json')){
+  // The client must cancel these requests on navigation. No response yet.
+  res.on('error',()=>{})
+  return
+ }
  if(phase==='images'&&file!=='index.html'&&file!=='sw.js'){
   res.writeHead(503);res.end();return
  }
@@ -39,6 +44,10 @@ const fixture=http.createServer((req,res)=>{
  const content=index?edition:file==='sw.js'?worker(root,edition):fs.readFileSync(local)
  const type=types[path.extname(file).slice(1)]||'text/plain'
  res.writeHead(200,{'Content-Type':type,'Cache-Control':phase==='stream'||file==='sw.js'?'no-store':'max-age=600'})
+ if(index&&phase==='reload'){
+  setTimeout(()=>res.end(content),450)
+  return
+ }
  if(index&&phase==='cut'){res.end(chunks[0]);return}
  if(index&&phase==='stream'){
   let i=0
@@ -219,11 +228,30 @@ async function run(){
    await steady.close()
    console.log(stall?'One stalled request recovered automatically':'Streaming beyond idle deadline completed without restart')
   }
+  // WebKit cancels pending fetches before firing pagehide. Unconditional
+  // retries from the outgoing page will raise a page error during the delay.
+  phase='leaving'
+  const turning=observe(await b.newPage({serviceWorkers:'block',viewport:{width:1366,height:800}}))
+  await turning.goto(url)
+  await turning.locator('#folio[data-ready=yes]').waitFor()
+  const sent=turning.waitForRequest(r=>r.url().endsWith('.json'))
+  await turning.evaluate(()=>{camera(120.62,31.298,1.1);drawBase()})
+  await sent
+  await turning.waitForTimeout(80)
+  const active=turning.resources.filter(file=>file.endsWith('.json'))
+  assert(active.length>1)
+  phase='reload'
+  await turning.reload({waitUntil:'domcontentloaded'})
+  await turning.locator('#folio[data-ready=yes]').waitFor()
+  assert.deepEqual(turning.resources.filter(file=>file.endsWith('.json')),active)
+  assert.deepEqual(errors,[])
+  await turning.close()
+  console.log('Navigation during',active.length,'pending map requests. No obsolete retries')
   phase='normal'
   const context=await b.newContext({reducedMotion:'reduce'})
   const a=observe(await context.newPage())
   requests.length=0
-  await a.goto(url+'?v=0.11.0#shelf')
+  await a.goto(url+'?v=0.11.1#shelf')
   const supported=await a.evaluate(()=>isSecureContext&&'serviceWorker' in navigator)
   if(supported){
    await a.waitForFunction(()=>navigator.serviceWorker.controller)
@@ -232,7 +260,7 @@ async function run(){
    console.log('Document transfers including installation',requests.filter(name=>name==='index.html').length)
    phase='unreachable'
    const revisit=observe(await context.newPage())
-   for(const suffix of ['#shelf','?v=0.10.1#sauce','?v=0.10.2#sauce','?v=0.11.0#sauce']){
+   for(const suffix of ['#shelf','?v=0.10.1#sauce','?v=0.10.2#sauce','?v=0.11.0#sauce','?v=0.11.1#sauce']){
     const r=await revisit.goto(url+suffix,{waitUntil:'domcontentloaded'})
     assert.equal(r.status(),200)
     await revisit.locator('#folio[data-ready=yes]').waitFor()

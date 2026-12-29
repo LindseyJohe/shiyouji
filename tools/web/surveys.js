@@ -7,6 +7,22 @@ const surveys=(()=>{
  // A file copy can be used without a route to the host. Its owner opts
  // into regional downloads from the layers menu.
  let enabled=location.protocol!=='file:'
+ // WebKit cancels in-flight fetches as soon as navigation starts, before
+ // pagehide. They look like an ordinary network failure to the old document.
+ // Listen only during a transfer. Never prompt, or delay the new page.
+ let leaving=false
+ const active=new Set()
+ function leave(){
+  leaving=true
+  clearTimeout(showTimer);showTimer=null
+  status.hidden=true
+  for(const controller of active)controller.abort()
+ }
+ function restore(){
+  if(!leaving)return
+  leaving=false
+  resume()
+ }
  let preview=false,detailed=false
  function locator(small,render){
   const prior=preview
@@ -15,6 +31,7 @@ const surveys=(()=>{
  }
  let frame=0,coalesce=0,showTimer
  function announce(){
+  if(leaving)return
   const busy=pending.size||frame||coalesce
   status.dataset.state=failed.size?'failed':busy?'loading':'ready'
   if(failed.size){
@@ -50,6 +67,7 @@ const surveys=(()=>{
  // retried by the reader without leaving the current page.
  async function receive(sheet,again=true){
   const controller=new AbortController()
+  active.add(controller)
   let timer
   function progress(){
    clearTimeout(timer)
@@ -73,9 +91,9 @@ const surveys=(()=>{
     text=chunks.join('')
    }
   }catch(err){
-   if(again&&navigator.onLine&&(controller.signal.aborted||err instanceof TypeError))return receive(sheet,false)
+   if(!leaving&&again&&navigator.onLine&&(controller.signal.aborted||err instanceof TypeError))return receive(sheet,false)
    throw err
-  }finally{clearTimeout(timer)}
+  }finally{active.delete(controller);clearTimeout(timer)}
   return JSON.parse(text)
  }
  async function read(sheet,accept){
@@ -88,14 +106,18 @@ const surveys=(()=>{
    failed.set(sheet,accept)
   }finally{
    pending.delete(sheet)
-   if(!pending.size&&coalesce)commit()
+   if(!pending.size){
+    window.removeEventListener('beforeunload',leave)
+    if(coalesce)commit()
+   }
    announce()
   }
  }
  function request(sheet,accept){
   if(sheet.complete)return true
-  if(!enabled||preview)return false
+  if(!enabled||preview||leaving)return false
   if(!pending.has(sheet)&&!failed.has(sheet)){
+   if(!pending.size)window.addEventListener('beforeunload',leave)
    pending.add(sheet);announce()
    read(sheet,accept)
   }
@@ -120,6 +142,7 @@ const surveys=(()=>{
   })
  }
  function resume(){
+  if(leaving)return
   for(const [sheet,accept] of [...failed]){
    failed.delete(sheet)
    request(sheet,accept)
@@ -128,6 +151,11 @@ const surveys=(()=>{
  }
  retry.addEventListener('click',resume)
  window.addEventListener('online',resume)
+ window.addEventListener('pagehide',leave)
+ // Back-forward cache, or a cancelled navigation followed by new input.
+ window.addEventListener('pageshow',restore)
+ window.addEventListener('pointerdown',restore,{capture:true,passive:true})
+ window.addEventListener('keydown',restore,true)
  announce()
  return {ensure,basin,heights,locator,enable(){enabled=detailed=true}}
 })()

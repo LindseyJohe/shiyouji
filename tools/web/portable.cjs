@@ -5,7 +5,7 @@ const path=require('node:path')
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const docs=path.resolve(process.argv[2]||'docs')
-const output=path.resolve(process.argv[3]||'output/食游记·整屏版.html')
+const output=path.resolve(process.argv[3]||'output/食游记·整屏修订版.html')
 assert(output!==path.join(docs,'index.html'))
 const home='https://shiyouji.lindseyhe.top/'
 const codes=new Set()
