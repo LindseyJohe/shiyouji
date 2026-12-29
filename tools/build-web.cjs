@@ -5,7 +5,7 @@ const assert=require('node:assert/strict')
 const {createHash}=require('node:crypto')
 const worker=require('./web/cache.cjs')
 const {encodeSurvey,restoreSurvey}=require('./web/survey-format.cjs')
-const {opening,full,decodeNation,outline,unpackLines}=require('./web/overview.cjs')
+const {opening,full,decodeNation,unpackLines}=require('./web/overview.cjs')
 const root=path.resolve(__dirname,'..')
 const read=file=>fs.readFileSync(path.join(root,file),'utf8')
 const bytes=file=>fs.readFileSync(path.join(root,file))
@@ -84,54 +84,48 @@ function codes(){
  }
  return 'window.ROUTE_QR='+JSON.stringify(codes)
 }
-// Send the opening leaf, then the reading desk, then the survey. These are
-// ordinary synchronous scripts in one streamed document, with no fetch chain.
+// Keep one application, one set of controls and one layout from the first paint.
+// Decode the small local drawings while the browser receives the rest of the book.
 const prints=JSON.parse(read('assets/opening-plates.json'))
-const first=['const firstCrab={}']
-const shelves=[],parts=[]
+assert.equal(Object.keys(prints).length,13)
+assert(Object.values(prints).every(d=>d.url.startsWith('data:image/webp;base64,')))
+const parts=[]
 function byScale(file,script){
  // Keep the paper edition intact. Each substitution must match exactly once.
  const edit=(from,to)=>{script=replaceOnce(script,from,to)}
  if(file==='assets/streets.js'||file==='assets/vendor-streets.js')return smallMaps(file,script)
  if(file==='assets/route-qr.js')return codes()
  if(file==='journey.js')edit("'data:image/png;base64,'+item[1]",'item[1]')
- if(file==='reader.js')edit('src="${pictures[ink]}"','src="${printQuality.zoom(ink)}"')
- if(file==='register.js'){
-  const leaf=script.slice(0,script.indexOf('const lakeCrab='))
-  assert(leaf.includes('const crab='))
-  first.push(leaf);edit(leaf,'')
- }
- if(file==='bookshelf.js'){
-  // The early book has all 40 readings. Its cross-references into the
-  // recipe and shop indexes become live when those indexes arrive.
-  edit('Object.entries(window.FOOD_RECIPES)','Object.entries(findTitle?window.FOOD_RECIPES:{})')
-  edit('returnTo(n.pair,dict[n.pair].voices[0].who)',"returnTo?returnTo(n.pair,dict[n.pair].voices[0].who):''")
- }
+ if(file==='reader.js')edit('src="${pictures[ink]}"','${printQuality.image(ink)}')
  if(file==='main.js'){
-  const icon=script.match(/^const icon=.*$/m)[0]
-  first.push(icon);edit(icon,'')
-  edit('let current=crab,voice=0,','const firstSelection=firstPages.handover()\nlet current=crab,voice=firstSelection.voice,')
-  edit('desk.openHash()',`if(firstSelection.expanded&&mobile())sheet(true)
-firstSelection.restore(desk)`)
-  edit('paper();rose();hachures();install()','rose();install()')
+  edit('paper();rose();hachures();install()','paper();rose();install()')
+  // Size the assembled spread only after it reaches the live document.
+  edit('folio();size();mark()\ndesk.openHash()','folio();mark()')
   edit("if(key==='layers')return Object.entries(layerMap)", "if(key==='layers')return printQuality.option()+Object.entries(layerMap)")
+  edit('${current.title}</small>`,true)','${current.title}</small>`,true)\n   printQuality.inspect()')
   edit('if(act)return actions[act](b)',"if(act==='quality')return printQuality.enhance()\n if(act)return actions[act](b)")
   // The first ResizeObserver callback repeats the synchronous layout.
   edit('new ResizeObserver(size).observe(map)',`new ResizeObserver(()=>{
    if(W!==map.clientWidth||H!==map.clientHeight)size()
   }).observe(map)`)
   edit('document.fonts.ready.then(size)',"document.fonts.addEventListener('loadingdone',size)")
-  edit('<img src="${pictures[art]}" alt="${artNames[art]}线描"', '<img loading="lazy" ${printQuality.image(art)} alt="${artNames[art]}线描"')
-  edit('<img draggable="false" src="${pictures[a]}"', '<img loading="lazy" draggable="false" ${printQuality.image(a)}')
-  edit('src="${pictures[art]}"><small>','src="${printQuality.zoom(art)}"><small>')
+  edit('<img src="${pictures[art]}" alt="${artNames[art]}线描"', '<img ${printQuality.image(art)} alt="${artNames[art]}线描"')
+  edit('<img draggable="false" src="${pictures[a]}"', '<img draggable="false" ${printQuality.image(a)}')
+  edit('src="${pictures[art]}"><small>','${printQuality.image(art)}><small>')
  }
  if(file==='atlas.js'){
-  const origin=script.match(/^const national=.*$/m)[0]
-  first.push(origin);edit(origin,'')
   edit('src="${pictures[a]}"','${printQuality.image(a)}')
-  edit('<img draggable="false" alt=', '<img loading="lazy" draggable="false" alt=')
  }
  if(file==='art.js'){
+  edit('const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]',
+   'const $=s=>atlasRoot.querySelector(s),$$=s=>[...atlasRoot.querySelectorAll(s)]')
+  // The web plate repeats a smaller patch of the same deterministic grain.
+  // The dots and fibres have the same density as in the full paper edition.
+  edit('if(atlasBase(ctx,stroke,view,P,w/scale,h/scale)){',
+   'if(surveys.locator(atNation(),()=>atlasBase(ctx,stroke,view,P,w/scale,h/scale))){')
+  const grain=script.slice(script.indexOf('function paper()'),script.indexOf('function rose()'))
+  assert.equal((grain.match(/480/g)||[]).length,5)
+  edit(grain,grain.replaceAll('480','160').replace('i<1800','i<200'))
   edit('const net=paths(water.rivers,false),pool=paths([...water.lakes.slice(1),...water.sea]),banks=paths(water.islands),tai=paths([water.lakes[0]])',
    `let net,pool,banks,tai
 function prepareTaihu(data){
@@ -218,14 +212,15 @@ function streets(){
 }
 const pages=streets()
 let html=read('index.html')
-const scripts=[],style=[],stylesheets=[]
+const scripts=[],style=[]
 html=html.replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,file)=>{
  const css=read(file)
- stylesheets.push(file)
  style.push(file==='style.css'?replaceOnce(css,'@font-face{font-family:Song;src:url(assets/atlas-song.woff2);font-weight:200 900;font-display:swap}',read('assets/web-fonts.css')):css)
  return ''
 })
-style.push(read('tools/web/loading.css'))
+const notices=read('tools/web/loading.css').split('\n')
+const rescue=notices.filter(rule=>rule.startsWith('#atlasResume')).join('\n')
+style.push(notices.filter(rule=>!rule.startsWith('#atlasResume')).join('\n'))
 html=html.replace(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>\s*/g,(_,file,text)=>{
  scripts.push({file,text});return ''
 })
@@ -235,9 +230,9 @@ const geo=['assets/water.js','assets/relief.js','assets/book-map.js','assets/nat
 assert(geo.every(file=>scripts.some(s=>s.file===file)))
 const nation=parse('nation-data','NATION_DATA')
 const detail=asset('detail/nation.json',encodeSurvey(full(nation)))
-const charts=[read('tools/web/surveys.js'),unpackLines.toString(),restoreSurvey.toString(),decodeNation.toString(),
+parts.push(read('tools/web/surveys.js'),unpackLines.toString(),restoreSurvey.toString(),decodeNation.toString(),
  'window.NATION_DATA=Object.assign(decodeNation('+JSON.stringify(opening(nation))+'),'+JSON.stringify({src:detail,background:true})+')',
- lakeRelief(),regions()]
+ lakeRelief(),regions())
 for(const {file,text} of scripts){
  if(!file){parts.push(text);continue}
  if(geo.includes(file)||file==='assets/city-data.js')continue
@@ -250,76 +245,24 @@ for(const {file,text} of scripts){
   script=read('tools/web/streets.js')+'\nconst citySurvey=onlineStreets('+JSON.stringify(pages)+',(sheets,extent)=>{\n'+renderer+'\nreturn citySurvey\n})'
  }
  if(file==='journey-map.js'){
+  // A note's locator uses the same embedded linework as the first map.
+  // Take out regional sheets only when the reader zooms or chooses detail.
+  const ink='atlasBase(ctx,stroke,view,s,w,h,true)'
+  script=replaceOnce(script,ink,"surveys.locator(model.kind==='reading'&&s<=260,()=>"+ink+")")
   const hook='new ResizeObserver(resize).observe(area)'
   script=replaceOnce(script,hook,hook+"\n window.addEventListener('atlas:surveys',draw)")
  }
- const bundle=['art.js','atlas-base.js'].includes(file)?charts:
-  ['assets/prose.js','assets/tastes.js','assets/films.js','assets/hearth.js','assets/pairings.js','bookshelf.js'].includes(file)?shelves:parts
- bundle.push(publicAssetPaths(script))
+ parts.push(publicAssetPaths(script))
 }
-// Pre-render the actual first passage, even if the connection breaks before
-// the first interactive block. The buttons use this same template thereafter.
-function firstReading(crab,index,firstCrab,icon){
-  const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-  const v=crab.voices[index]
-  const src=firstCrab.url?'src="'+firstCrab.url+'"':''
-  const pending=src?'':' style="visibility:hidden"'
-  return '<button class="figure crab" data-act="inspect" title="放大图绘"'+pending+'><img alt="河蟹线描" '+src+'><span class="cap">Fig. 01</span>'+icon('expand')+'</button>'+
-   '<div class="meta">'+icon('recenter')+crab.place+'<i></i>'+crab.season+'<i></i>'+crab.kind+'</div><h2>'+crab.title+'</h2>'+
-   '<div class="voices">'+crab.voices.map((a,i)=>'<button data-voice="'+i+'" aria-pressed="'+(index===i)+'">'+a.who+'</button>').join('')+'</div>'+
-   '<div class="refer">'+(v.quote?'<blockquote>「'+escape(v.quote)+'」</blockquote>':'')+
-   '<div class="citation">'+escape(v.era+' · '+v.source)+'</div></div><p>'+escape(v.body)+'</p>'
- }
-
-const cover=require('node:vm').runInNewContext(first.join('\n;\n')+'\n;({crab,icon})')
-html=replaceOnce(html,'<main id="folio">','<main id="folio" data-first="cover">')
-html=replaceOnce(html,'江南卷　第一图','中国　风物总图')
-html=replaceOnce(html,'<h1>太湖食事</h1>','<h1>山河食事</h1>')
-html=replaceOnce(html,'湖山之胜，亦在杯箸间<div>吴中</div>','人间有味是清欢<div>东坡</div>')
-html=replaceOnce(html,'<div id="foliohead"></div>','<div id="foliohead"><span>太湖图　<strong>01</strong></span></div>')
-html=replaceOnce(html,'<div id="read"></div>','<div id="read">'+firstReading(cover.crab,0,{},cover.icon)+'</div>')
-html=replaceOnce(html,'<div id="foot"></div>','<div id="foot"><button data-open="shelf">'+cover.icon('pair')+'书与影</button></div>')
-first.push(firstReading.toString())
-first.push(read('tools/web/first.js'))
-// Reuse the exact chapter centres and inscriptions while the larger terrain
-// and the point index are still arriving. This layer needs no image download.
-const places=[...read('register.js').matchAll(/^ (\w+):\{name:'([^']+)',title:'([^']+)',subtitle:'([^']+)',verse:'([^']+)',seal:'([^']+)',\s+x:([\d.]+),y:([\d.]+),order/gm)]
- .map(([,id,name,title,subtitle,verse,seal,x,y])=>({id,name,title,subtitle,verse,seal,x:+x,y:+y}))
-assert.deepEqual(places.map(p=>p.id),['lake','bashu','lingnan','bian'])
-const coast=['firstPages.trace('+JSON.stringify(outline(nation))+','+JSON.stringify(places)+')']
-const engraving=['firstPages.ink('+JSON.stringify(prints.crab)+')']
-shelves.push('firstPages.books()')
-charts.push('firstPages.atlas()')
-const {crab,...stamps}=prints
-parts.unshift('const openingPlates={crab:firstCrab,...'+JSON.stringify(stamps)+'}')
-parts.unshift(read('tools/web/quality.js'))
-parts.push(read('tools/web/enhance.js'))
-// Keep fonts out of the parser's critical path. The browser may paint
-// with the user's installed serif while font data is still in flight.
-const faces=publicAssetPaths(style.join('\n').match(/@font-face\{[^}]+\}/g).join('\n')).replace('font-family:Brush;', 'font-family:Brush;font-display:swap;')
-parts.unshift('const fontFaces='+JSON.stringify(faces))
+const rules=publicAssetPaths(style.join('\n'))
+const faces=rules.match(/@font-face\{[^}]+\}/g).join('\n').replace('font-family:Brush;', 'font-family:Brush;font-display:swap;')
+const paper='<style>'+rules.replace(/@font-face\{[^}]+\}/g,'')+'</style>'
 const tag=pieces=>'<script>\n'+pieces.join('\n;\n').replace(/<\/script/gi,'<\\/script')+'\n</script>\n'
-// Reserve a style node at each original position so the cascade remains
-// identical. Reader, shop and timeline rules can follow the opening map.
-const later=[]
-const paper=style.map((css,i)=>{
- const file=stylesheets[i]
- const rules=publicAssetPaths(css.replace(/@font-face\{[^}]+\}/g,''))
- const gap={
-  'reader.css':['#drawer .fullbook'],
-  'journey.css':['#reader:not(.readingBook)','@media(max-width:1120px)'],
-  'bookshelf.css':['#drawer .shelfTeaser','@media(min-width:691px)'],
-  'shops.css':[''],
-  'timeline.css':['']
- }[file]
- if(!gap)return '<style>'+rules+'</style>'
- const start=rules.indexOf(gap[0]),end=gap[1]?rules.indexOf(gap[1]):rules.length
- assert(start>=0&&end>start,file)
- const id='atlasStyle'+i
- later.push("document.getElementById('"+id+"').append("+JSON.stringify(rules.slice(start,end))+")")
- return '<style id="'+id+'">'+rules.slice(0,start)+'</style><style>'+rules.slice(end)+'</style>'
-}).join('\n')
-const app=[first,coast,later,shelves,engraving,charts,parts].map(tag).join('')
+const plates=tag(['const openingPlates='+JSON.stringify(prints),read('tools/web/first.js')])
+parts.unshift("const spread=document.getElementById('atlasSpread')\nlet atlasRoot=document.importNode(spread.content,true)",
+ 'const fontFaces='+JSON.stringify(faces),read('tools/web/quality.js'))
+parts.push(read('tools/web/enhance.js'))
+const app=tag(parts)
 const mark=html.match(/<symbol id="logo"[^>]*>(.*?)<\/symbol>/)?.[1]
 assert(mark)
 const favicon='data:image/svg+xml;base64,'+Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 44 44" color="#a13b29" fill="none" stroke="currentColor">'+mark+'</svg>').toString('base64')
@@ -331,18 +274,28 @@ const meta=[
  '<meta property="og:description" content="'+desc+'">',
  '<meta property="og:type" content="website">',
  '<meta name="referrer" content="no-referrer">',
- '<link rel="icon" type="image/svg+xml" href="'+favicon+'">',
- paper
+ '<link rel="icon" type="image/svg+xml" href="'+favicon+'">'
 ]
 html=replaceOnce(html,'</head>',meta.join('\n')+'\n</head>')
-const intro=`<div id="atlasResume" role="status" hidden>部分内容还没收到，可继续阅读。<button type="button">重新载入</button></div>
-<noscript>可先读此页。浏览地图请开启 JavaScript。</noscript>
-<script>${read('tools/web/loading.js')}</script>`
-html=replaceOnce(html,'<body>','<body>\n'+intro)
+// Only use this short, non-interactive excerpt if the main response is cut
+// short or scripting is off. It must never turn into another loading screen.
+const leaf=read('register.js').split('const lakeCrab=')[0]
+const crab=require('node:vm').runInNewContext(leaf+'\n;crab')
+const first=crab.voices[0]
+const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;')
+const excerpt='<h2>'+escape(crab.title)+'</h2><blockquote>「'+escape(first.quote)+'」</blockquote><p>'+escape(first.who+' · '+first.source)+'</p><p>'+escape(first.body)+'</p>'
+const intro='<aside id="atlasResume" hidden><article>'+excerpt+
+ '<p role="status">页面接收不完整。<button type="button">重新载入</button></p></article></aside>'+
+ '<noscript><article>'+excerpt+'<p>浏览地图请开启 JavaScript。</p></article></noscript>'+
+ tag([read('tools/web/loading.js')])
+// Even the first small chunk has a usable offline error path. Keep the
+// main stylesheet next to its fragment until both can be applied together.
+html=replaceOnce(html,'<title>','<style>html{background:#faf8f1}'+rescue+'</style><title>')
+html=replaceOnce(html,'<body>','<body>\n'+intro+plates+'<template id="atlasSpread">'+paper)
 // Keep retries on the map. A failed survey must never cover the reader's
 // bookmark, back button or page controls, especially on a narrow viewport.
 html=replaceOnce(html,'<section id="journey"','<div id="atlasNetwork" role="status" hidden><span></span><button type="button" hidden>重试</button></div>\n<section id="journey"')
-html=replaceOnce(html,'</body>',app+'</body>')
+html=replaceOnce(html,'</body>','</template>\n'+app+'</body>')
 // Ship the original map data credits, editorial sources and font licenses
 // with the website as well as with the offline edition.
 const credits=fs.readdirSync(path.join(root,'assets')).sort()

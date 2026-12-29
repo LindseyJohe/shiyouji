@@ -13,7 +13,7 @@ const dir=path.resolve(__dirname,'../../assets')
   const local=['lotus','junk','shad','steamer','cup','wine','oyster','citrus']
   for(const name of [...first,...local]){
    const vector=fs.readFileSync(path.join(dir,name+'-line.svg'))
-   const data=await p.evaluate(async({src,width})=>{
+   const {main,small}=await p.evaluate(async({src,width,local})=>{
     const img=new Image()
     img.src='data:image/svg+xml;base64,'+src
     await img.decode()
@@ -24,16 +24,19 @@ const dir=path.resolve(__dirname,'../../assets')
     const ctx=sheet.getContext('2d')
     ctx.drawImage(img,0,0)
     const thumb=document.createElement('canvas')
-    thumb.width=width;thumb.height=Math.round(width*h/w)
-    const g=thumb.getContext('2d')
-    g.imageSmoothingQuality='high'
-    g.drawImage(sheet,0,0,thumb.width,thumb.height)
-    return {w,h,url:thumb.toDataURL('image/webp',.85)}
-   },{src:vector.toString('base64'),width:name==='crab'?292:first.includes(name)?120:158})
-   if(!data.url.startsWith('data:image/webp;base64,'))throw Error('WebP required')
-   if(first.includes(name))out[name]=data
-   else extra[name]=data
-   console.log(name,data.w,data.h,data.url.length)
+    function plate(px,quality){
+     thumb.width=px;thumb.height=Math.round(px*h/w)
+     const g=thumb.getContext('2d')
+     g.imageSmoothingQuality='high'
+     g.drawImage(sheet,0,0,thumb.width,thumb.height)
+     return {w,h,url:thumb.toDataURL('image/webp',quality)}
+    }
+    return {main:plate(width,.85),small:local?plate(102,.66):null}
+   },{src:vector.toString('base64'),local:local.includes(name),width:name==='crab'?292:first.includes(name)?120:158})
+   if(![main,small||main].every(item=>item.url.startsWith('data:image/webp;base64,')))throw Error('WebP required')
+   out[name]=small||main
+   if(small)extra[name]=main
+   console.log(name,main.w,main.h,out[name].url.length)
   }
  }finally{await browser.close()}
  fs.writeFileSync(path.join(dir,'pocket-plates.json'),JSON.stringify(extra)+'\n')

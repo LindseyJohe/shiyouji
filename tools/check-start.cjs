@@ -12,16 +12,15 @@ const types={html:'text/html; charset=utf-8',js:'text/javascript',svg:'image/svg
 assert(!/<script[^>]+src=|id="atlasOpening"|<link rel="preload"/.test(html))
 const blocks=html.split('</script>')
 const lengths=blocks.slice(0,-1).map((_,i)=>zlib.gzipSync(blocks.slice(0,i+1).join('</script>')+'</script>').length)
-assert(lengths.at(-1)<365000,lengths.join(", "))
+assert(lengths[0]<3500&&lengths.at(-1)<365000,lengths.join(', '))
 console.log('Cumulative gzip bytes after inline scripts',lengths)
-// Pause after the HTML paragraph, before even the first input handler.
-const chunks=blocks.map((block,i)=>block+(i<blocks.length-1?'</script>':''))
-const split=chunks[1].indexOf('</aside>')+'</aside>'.length
-assert(split>10)
-chunks.splice(1,1,chunks[1].slice(0,split),chunks[1].slice(split))
-const coverBytes=zlib.gzipSync(chunks.slice(0,2).join('')).length
-assert(coverBytes<17000,String(coverBytes))
-console.log('First passage with no application code',coverBytes)
+// Deliver the recovery excerpt, drawings, template and a partial application
+// separately. A slow connection must never display a second, inert interface.
+const cut=html.indexOf('</script>')+'</script>'.length
+const split=html.indexOf('</template>')+'</template>'.length
+const late=html.lastIndexOf('const desk=createReader()')
+assert(cut>0&&split>cut&&late>split)
+const chunks=[html.slice(0,cut),html.slice(cut,split),html.slice(split,late),html.slice(late)]
 const requests=[]
 let phase='stream',next,edition=html
 const fixture=http.createServer((req,res)=>{
@@ -40,7 +39,7 @@ const fixture=http.createServer((req,res)=>{
  const content=index?edition:file==='sw.js'?worker(root,edition):fs.readFileSync(local)
  const type=types[path.extname(file).slice(1)]||'text/plain'
  res.writeHead(200,{'Content-Type':type,'Cache-Control':phase==='stream'||file==='sw.js'?'no-store':'max-age=600'})
- if(index&&phase==='cut'){res.end(chunks.slice(0,2).join(''));return}
+ if(index&&phase==='cut'){res.end(chunks[0]);return}
  if(index&&phase==='stream'){
   let i=0
   next=()=>{
@@ -69,71 +68,94 @@ async function run(){
    return p
   }
   for(const [width,hash] of [[1366,''],[390,''],[390,'#shelf'],[390,'#noodles'],[1366,'#proseGaoyou']]){
-   const p=observe(await b.newPage({serviceWorkers:'block',viewport:{width,height:800},reducedMotion:'reduce',isMobile:width<500,hasTouch:width<500}))
-   await p.goto(url+hash,{waitUntil:'commit'})
-   let n=1
-   async function advance(until){
-    while(n<chunks.length-1){
-     next();const text=chunks[n++]
-     if(text.includes(until))return
+   const p=observe(await b.newPage({serviceWorkers:'block',viewport:{width,height:800},reducedMotion:'no-preference',isMobile:width<500,hasTouch:width<500}))
+   await p.addInitScript(()=>{
+    window.seenFrames=[]
+    const record=()=>{
+     const sheet=document.getElementById('folio')
+     if(sheet?.offsetWidth){
+      const images=[...sheet.querySelectorAll('img')].filter(img=>img.getBoundingClientRect().width)
+      const view=[sheet.dataset.ready,document.querySelectorAll('#names .dot').length,
+       document.getElementById('terrain').width,!!document.querySelector('#read p')?.textContent,
+       document.getElementById('imprint').innerText,document.getElementById('rPages').textContent.length,
+       images.map(i=>!!i.naturalWidth),document.getAnimations().length]
+      const key=JSON.stringify(view)
+      if(key!==seenFrames.at(-1))seenFrames.push(key)
+     }
+     requestAnimationFrame(record)
     }
-    throw Error('Missing streaming step '+until)
-   }
-   await advance('</aside>')
-   await p.locator('#folio[data-first=cover] #read p').waitFor()
-   assert.match(await p.locator('#read h2').innerText(),/姑苏蟹宴/)
-   if(!hash)await p.locator('#read [data-voice="2"]').click()
-   await advance("dataset.first='leaf'")
-   await p.locator('#folio[data-first=leaf]').waitFor()
-   if(!hash)assert.match(await p.locator('#read p').innerText(),/六只/)
-   await advance('firstPages.trace(')
-   await p.locator('[data-early=bashu]').waitFor({state:'attached'})
-   if(!hash&&width===390){
-    await p.locator('[data-early=bashu]').tap()
-    assert.equal(await p.locator('#imprint h1').textContent(),'蜀江风物')
-   }
-   await advance('firstPages.books()')
-   await p.locator('#folio[data-first=reading]').waitFor()
-   if(hash==='#shelf'){
+    requestAnimationFrame(record)
+   })
+   await p.goto(url+hash,{waitUntil:'commit'})
+   await p.locator('#atlasResume').waitFor({state:'attached'})
+   next()
+   await p.locator('#atlasSpread').waitFor({state:'attached'})
+   next()
+   // WebKit may withhold animation callbacks while the parser is waiting
+   // for the rest of an inline script.
+   await p.waitForTimeout(160)
+   assert.equal(await p.locator('#folio').count(),0)
+   assert(await p.locator('#atlasResume').isHidden())
+   assert.deepEqual(p.resources,[])
+   next()
+   await p.locator('#folio[data-ready=yes]').waitFor()
+   await p.waitForFunction(()=>seenFrames.length>0)
+   const early=await p.screenshot()
+   await p.waitForTimeout(350)
+   assert(early.equals(await p.screenshot()),'Opening spread changed after becoming interactive')
+   const frames=await p.evaluate(()=>seenFrames.map(s=>JSON.parse(s)))
+   assert.equal(frames.length,1,JSON.stringify(frames))
+   const [ready,dots,canvas,text,title,reading,images,animations]=frames[0]
+   assert(ready==='yes'&&dots===54&&canvas>320&&text&&title.includes('山河食事'))
+   assert(images.every(Boolean)&&animations===0,JSON.stringify(frames))
+   assert.deepEqual(p.resources,[])
+   if(!hash){
+    assert(images.length>=2)
+    await p.locator('#read [data-voice="2"]').click()
+    assert.match(await p.locator('#read p').first().innerText(),/六只/)
+   }else if(hash==='#shelf'){
     assert.equal(await p.locator('.pairLine').count(),15)
     await p.locator('.pairLine[data-open=noodles]').click()
     assert.equal(await p.locator('.shortReading').count(),3)
-   }else if(hash==='#proseGaoyou')await p.locator('details summary').first().click()
-   await advance('firstPages.atlas()')
-   await p.locator('#folio[data-first=map]').waitFor()
-   assert((await p.locator('#terrain').evaluate(e=>e.width))>320)
-   if(hash==='#noodles')await p.locator('#rPages').evaluate(el=>el.scrollTop=100)
-   assert.deepEqual(p.resources,[])
-   while(n++<chunks.length)next()
-   await p.locator('#folio[data-ready=yes]').waitFor()
-   assert.equal(await p.locator('[data-early]').count(),0)
-   if(!hash&&width===390)await p.waitForFunction(()=>current.region==='bashu')
-   else if(!hash)assert.match(await p.locator('#read p').first().innerText(),/六只/)
-   else if(hash==='#proseGaoyou')assert(await p.locator('.notePage details[open]').count())
-   else{
+    await p.goBack()
+    await p.locator('.pairLine').first().waitFor()
+   }else if(hash==='#proseGaoyou'){
+    await p.locator('.notePage details summary').first().click()
+    assert(await p.locator('.notePage details[open]').count())
+   }else{
     assert.equal(await p.evaluate(()=>location.hash),'#noodles')
     assert.equal(await p.locator('.shortReading').count(),3)
-    if(hash==='#noodles')assert((await p.locator('#rPages').evaluate(el=>el.scrollTop))>=95)
-    if(hash==='#shelf'){
-     await p.goBack()
-     await p.locator('.pairLine').first().waitFor()
-    }
+    assert(reading>0)
    }
-   console.log(width,hash||'home','input before last block and handover OK')
+   console.log(width,hash||'home','first visible frame is complete, steady and interactive')
    await p.close()
   }
   phase='cut'
   const interrupted=observe(await b.newPage({serviceWorkers:'block'}))
   await interrupted.goto(url)
   await interrupted.locator('#atlasResume button').waitFor()
-  assert.match(await interrupted.locator('#read blockquote').innerText(),/淡盐汤/)
+  assert.match(await interrupted.locator('#atlasResume blockquote').innerText(),/淡盐汤/)
   await interrupted.close()
-  console.log('Interrupted after first text. Passage and reload available')
+  console.log('Interrupted before the application. Passage and reload available')
+  phase='noScript'
+  const plain=observe(await b.newPage({javaScriptEnabled:false,serviceWorkers:'block'}))
+  await plain.goto(url)
+  assert.match(await plain.locator('noscript article').innerText(),/姑苏蟹宴/)
+  await plain.close()
+  console.log('First reading available without JavaScript')
   phase='images'
   const p=observe(await b.newPage({viewport:{width:1366,height:800},serviceWorkers:'block',reducedMotion:'reduce'}))
   await p.goto(url)
   await p.locator('#folio[data-ready=yes]').waitFor()
   await p.locator('#read .figure img').evaluate(e=>e.decode())
+  assert.equal(await p.evaluate(()=>Object.keys(openingPlates).length),13)
+  await p.locator('#read .figure').click()
+  await p.locator('#overlay img').evaluate(e=>e.decode())
+  assert.match(await p.locator('#overlay img').getAttribute('src'),/^data:image\/webp/)
+  await p.locator('#dialog .close').click()
+  await p.locator('[data-menu=layers]').click()
+  await p.locator('[data-act=quality]').click()
+  await p.locator('#atlasNetwork button').waitFor()
   await p.locator('#shelfLink').click()
   await p.locator('.pairLine[data-open=noodles]').click()
   await p.locator('.shortReading [data-open=filmSuzhou]').first().click()
@@ -189,6 +211,8 @@ async function run(){
     }
    },stall)
    await steady.goto(url)
+   await steady.locator('[data-menu=layers]').click()
+   await steady.locator('[data-act=quality]').click()
    await steady.waitForFunction(()=>NATION_DATA.complete)
    assert.equal(await steady.evaluate(()=>window.attempts),stall?2:1)
    assert.equal(await steady.evaluate(()=>NATION_DATA.relief.cols),768)
@@ -199,7 +223,7 @@ async function run(){
   const context=await b.newContext({reducedMotion:'reduce'})
   const a=observe(await context.newPage())
   requests.length=0
-  await a.goto(url+'?v=0.10.2#shelf')
+  await a.goto(url+'?v=0.11.0#shelf')
   const supported=await a.evaluate(()=>isSecureContext&&'serviceWorker' in navigator)
   if(supported){
    await a.waitForFunction(()=>navigator.serviceWorker.controller)
@@ -208,7 +232,7 @@ async function run(){
    console.log('Document transfers including installation',requests.filter(name=>name==='index.html').length)
    phase='unreachable'
    const revisit=observe(await context.newPage())
-   for(const suffix of ['#shelf','?v=0.10.1#sauce','?v=0.10.2#sauce']){
+   for(const suffix of ['#shelf','?v=0.10.1#sauce','?v=0.10.2#sauce','?v=0.11.0#sauce']){
     const r=await revisit.goto(url+suffix,{waitUntil:'domcontentloaded'})
     assert.equal(r.status(),200)
     await revisit.locator('#folio[data-ready=yes]').waitFor()

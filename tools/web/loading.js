@@ -1,20 +1,14 @@
 // Optional street and QR images can be retried without losing the reading.
 ;(()=>{
- // Leave a way back even if the remainder of the HTML never arrives.
+ // The excerpt is a recovery path, even when only the beginning arrives.
  const resume=document.getElementById('atlasResume')
- const timer=setTimeout(()=>{if(resume.isConnected)resume.hidden=false},8500)
+ const show=()=>{if(resume.isConnected)resume.hidden=false}
+ const timer=setTimeout(show,8000)
  resume.querySelector('button').onclick=()=>location.reload()
- const capture=event=>{
-  const hit=event.target.closest('#folio[data-first=cover] button')
-  if(!hit)return
-  document.querySelector('#folio button[aria-busy]')?.removeAttribute('aria-busy')
-  hit.setAttribute('aria-busy','true')
- }
- document.addEventListener('click',capture)
  document.addEventListener('DOMContentLoaded',()=>{
+  if(document.querySelector('#atlasSpread[data-assembled]'))return
   clearTimeout(timer)
-  document.removeEventListener('click',capture)
-  if(resume.isConnected)resume.hidden=false
+  show()
  },{once:true})
  document.addEventListener('error',e=>{
   const img=e.target

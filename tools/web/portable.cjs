@@ -5,7 +5,7 @@ const path=require('node:path')
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const docs=path.resolve(process.argv[2]||'docs')
-const output=path.resolve(process.argv[3]||'output/食游记·快开修订版.html')
+const output=path.resolve(process.argv[3]||'output/食游记·整屏版.html')
 assert(output!==path.join(docs,'index.html'))
 const home='https://shiyouji.lindseyhe.top/'
 const codes=new Set()
@@ -19,9 +19,14 @@ page=page.replace(/\b(?:addresses|assets|codes|detail|regions|streets|terrain)\/
 })
 assert.equal(codes.size,63)
 const extra=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../assets/pocket-plates.json'),'utf8'))
-const anchor='const openingPlates={crab:firstCrab,'
-assert.equal(page.split(anchor).length,2)
-page=page.replace(anchor,()=>anchor+'...'+JSON.stringify(extra)+',')
+const anchor=/^const openingPlates=(.*)$/m
+const prints=JSON.parse(page.match(anchor)[1])
+assert.equal(Object.keys(prints).length,13)
+for(const [id,drawing] of Object.entries(extra)){
+ assert(prints[id]&&drawing.url.startsWith('data:image/webp;base64,'))
+ prints[id]=drawing
+}
+page=page.replace(anchor,()=>'const openingPlates='+JSON.stringify(prints))
 page=page.replace('href="sources.txt"','href="'+home+'sources.txt"')
 fs.mkdirSync(path.dirname(output),{recursive:true})
 fs.writeFileSync(output,page)

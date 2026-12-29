@@ -104,11 +104,4 @@ function decodeNation(data){
  const unpack=encoded=>unpackLines(encoded,scale)
  return {relief:{...relief,heights},land:unpack(data.land),lakes:unpack(data.lakes),major:unpack(data.major),rivers:unpack(data.rivers)}
 }
-// Before the terrain arrives, use the same coastline and major rivers
-// at page scale. Decimal-degree coordinates are projected in the browser.
-function outline(data){
- const ink=(key,closed)=>data[key].map(line=>reduce(line,closed,.265)).filter(Boolean)
-  .map(line=>'M'+line.map(([x,y])=>Math.round(x*10)+' '+Math.round(y*10)).join(' ')+(closed?'Z':'')).join('')
- return {land:ink('land',true),major:ink('major',false)}
-}
-module.exports={opening,full,decodeNation,outline,pack,unpackLines}
+module.exports={opening,full,decodeNation,pack,unpackLines}

@@ -1,15 +1,21 @@
 // Main map and reader share a request for each regional sheet or street group.
 // While a sheet is loading, retain the broader survey underneath it.
 const surveys=(()=>{
- const status=document.getElementById('atlasNetwork')
+ const status=atlasRoot.getElementById('atlasNetwork')
  const message=status.querySelector('span'),retry=status.querySelector('button')
  const pending=new Set(),failed=new Map(),updates=new Set()
  // A file copy can be used without a route to the host. Its owner opts
  // into regional downloads from the layers menu.
  let enabled=location.protocol!=='file:'
- let frame=0,showTimer
+ let preview=false,detailed=false
+ function locator(small,render){
+  const prior=preview
+  preview=prior||small&&!detailed
+  try{return render()}finally{preview=prior}
+ }
+ let frame=0,coalesce=0,showTimer
  function announce(){
-  const busy=pending.size||frame
+  const busy=pending.size||frame||coalesce
   status.dataset.state=failed.size?'failed':busy?'loading':'ready'
   if(failed.size){
    clearTimeout(showTimer);showTimer=null
@@ -23,6 +29,13 @@ const surveys=(()=>{
    message.textContent='正在载入细图'
    if(!showTimer&&status.hidden)showTimer=setTimeout(()=>{status.hidden=false},650)
   }
+ }
+ // Sheets often arrive together. Rebuild streets and repaint both maps
+ // once for a group, without waiting indefinitely for a slow neighbour.
+ function commit(){
+  clearTimeout(coalesce)
+  coalesce=0
+  if(!frame)frame=requestAnimationFrame(paint)
  }
  function paint(){
   frame=0
@@ -70,16 +83,18 @@ const surveys=(()=>{
    const update=accept(await receive(sheet))
    if(update)updates.add(update)
    sheet.complete=true
-   if(!frame)frame=requestAnimationFrame(paint)
+   if(!coalesce&&!frame)coalesce=setTimeout(commit,75)
   }catch{
    failed.set(sheet,accept)
   }finally{
-   pending.delete(sheet);announce()
+   pending.delete(sheet)
+   if(!pending.size&&coalesce)commit()
+   announce()
   }
  }
  function request(sheet,accept){
-  if(!enabled)return false
   if(sheet.complete)return true
+  if(!enabled||preview)return false
   if(!pending.has(sheet)&&!failed.has(sheet)){
    pending.add(sheet);announce()
    read(sheet,accept)
@@ -114,5 +129,5 @@ const surveys=(()=>{
  retry.addEventListener('click',resume)
  window.addEventListener('online',resume)
  announce()
- return {ensure,basin,heights,enable(){enabled=true}}
+ return {ensure,basin,heights,locator,enable(){enabled=detailed=true}}
 })()

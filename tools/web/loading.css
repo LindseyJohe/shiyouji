@@ -6,15 +6,10 @@ html{background:var(--paper)}
 #atlasNetwork button{margin-left:.75em;pointer-events:auto;white-space:nowrap}
 .withGaz #atlasNetwork{bottom:12px}
 @media(max-width:690px){#atlasNetwork{bottom:49px;font-size:13px}}
-#atlasResume{position:fixed;z-index:30;bottom:10px;left:50%;transform:translateX(-50%);background:var(--paper);padding:6px 12px;box-shadow:0 2px 10px #39250e16;color:var(--ink);width:max-content;max-width:94vw;font:14px/1.7 "Songti SC",serif}
-#atlasResume button{color:var(--red);border-bottom:1px solid currentColor;margin-left:.75em}
-#folio[data-first] [aria-busy]{color:var(--red);text-decoration:underline dotted;text-underline-offset:.5em}
-#folio[data-first] #zoom,#folio[data-first] #eraToggle,#folio[data-first] #reader .rbar [data-r]:not([data-r=close]){visibility:hidden}
-#folio[data-first] #read .meta>svg{width:1em;height:1em;fill:none;stroke:currentColor}
-#folio[data-first] #read blockquote{padding-left:.12em}
-#folio[data-first] #foot{justify-content:flex-end}
-#folio[data-first] .plate{cursor:auto}
-#folio[data-first] #map{cursor:default}
-#folio[data-first] #extent button:first-child{color:var(--red)}
-#folio[data-first] .epigraph div{font-family:var(--font)}
-#folio[data-first] #rPages{scroll-behavior:auto}
+#atlasResume{position:fixed;inset:0;overflow:auto;background:#faf8f1;color:#272922;z-index:30}
+#atlasResume article,noscript article{max-width:36em;padding:9vh 7vw;margin:auto;font:18px/1.9 "Songti SC",SimSun,serif}
+#atlasResume :is(p,h2),noscript :is(p,h2){margin-block:1em}
+#atlasResume button{color:#a13b29;border-bottom:1px solid currentColor}
+/* Opening the map or a shared note should not start a fade-in. */
+#notes div,#read>blockquote,#read>.voices+p,#rPanel,#reader .solo{animation:none}
+#folio:not([data-ready]) *{transition:none!important}

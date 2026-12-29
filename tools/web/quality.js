@@ -5,8 +5,7 @@ const printQuality=(()=>{
  const drawing=new Map()
  const image=name=>{
   const sample=openingPlates[name]
-  if(!sample)return 'src="'+pictures[name]+'"'
-  return 'data-plate="'+name+'" src="'+(drawing.get(name)?.complete&&drawing.get(name).naturalWidth?pictures[name]:sample.url)+'"'
+  return 'decoding="sync" data-plate="'+name+'" src="'+(drawing.get(name)?.complete&&drawing.get(name).naturalWidth?pictures[name]:sample.url)+'"'
  }
  function replace(img){
   const name=img.dataset.plate
@@ -37,6 +36,15 @@ const printQuality=(()=>{
    }
   })
   for(const img of document.querySelectorAll('#country img[data-plate],#drawings img[data-plate]'))observer.observe(img)
+  const pages=document.getElementById('rPages')
+  const observeBook=()=>pages.querySelectorAll('img[data-plate]').forEach(img=>observer.observe(img))
+  new MutationObserver(records=>{
+   for(const record of records)for(const node of record.removedNodes){
+    node.querySelectorAll?.('img[data-plate]').forEach(img=>observer.unobserve(img))
+   }
+   observeBook()
+  }).observe(pages,{childList:true})
+  observeBook()
   const slot=document.getElementById('read')
   const refresh=()=>{
    const img=slot.querySelector('img[data-plate]')
@@ -46,15 +54,13 @@ const printQuality=(()=>{
   new ResizeObserver(refresh).observe(slot)
   refresh()
  }
- function start(){
-  const link=navigator.connection
-  const request=performance.getEntriesByType('navigation')[0]
-  const slow=request&&request.transferSize!==0&&
-   (request.responseStart>1500||request.responseEnd-request.responseStart>1100)
-  const economize=location.protocol==='file:'||slow||!navigator.onLine||link?.saveData||['slow-2g','2g','3g'].includes(link?.effectiveType)
-  if(!economize)enhance()
- }
+ // The first view keeps its native fonts and drawings until the reader
+ // requests the print edition. No layout shift or late font download.
  const option=()=>active?'':'<button data-act="quality">载入精细底图与原图<small>含宋体字库</small></button>'
- const zoom=key=>!active&&location.protocol==='file:'?openingPlates[key].url:pictures[key]
- return {start,enhance,image,option,zoom}
+ function inspect(){
+  // Keep the local drawing beneath a detailed inspection, even if offline.
+  const img=document.querySelector('#overlay img[data-plate]')
+  if(img&&(active||location.protocol!=='file:'))replace(img)
+ }
+ return {enhance,image,option,inspect}
 })()
