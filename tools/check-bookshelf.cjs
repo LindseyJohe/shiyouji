@@ -10,7 +10,7 @@ const url=fixture?'https://atlas.invalid/shiyouji/':live?target:pathToFileURL(ta
 const web=fixture||live
 async function check(browser,width,height,full){
  const mobile=width<=690
- const options={viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'}
+ const options={serviceWorkers:'block',viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'}
  const p=web?await browser.newPage(options):await launch.offlinePage(browser,options)
  p.setDefaultTimeout(live?90000:12000)
  const errors=[]
@@ -25,7 +25,7 @@ async function check(browser,width,height,full){
   return route.fulfill({path:local})
  })
  const ready=async()=>{
-  await p.locator('#atlasOpening').waitFor({state:'detached'})
+  if(web)await p.locator('#folio[data-ready=yes]').waitFor()
   await p.evaluate(()=>document.fonts.ready)
  }
  async function tap(selector){

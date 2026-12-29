@@ -13,7 +13,7 @@ async function visit(browser,width,height,scenario='normal'){
  const address=new URL(remote||'https://atlas.invalid'+folder)
  assert(address.pathname.endsWith('/')&&address.protocol==='https:')
  const touch=width<=690,errors=[],seen=[],survey=[]
- const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',isMobile:touch,hasTouch:touch})
+ const p=await browser.newPage({serviceWorkers:'block',viewport:{width,height},reducedMotion:'reduce',isMobile:touch,hasTouch:touch})
  const limit=remote?90000:12000
  p.setDefaultTimeout(limit)
  p.on('pageerror',e=>errors.push(e.message))
@@ -30,7 +30,7 @@ async function visit(browser,width,height,scenario='normal'){
   seen.push(file)
   if(file.startsWith('streets/'))survey.push(file)
   if(remote)return route.continue()
-  if(drop&&(scenario==='address'&&file.startsWith('addresses/')||scenario==='height'&&file.startsWith('terrain/taihu.')||scenario==='street'&&file.startsWith('streets/')||scenario==='region'&&file.startsWith('regions/')||scenario==='core'&&file.startsWith('atlas.')||scenario==='terrain'&&file.startsWith('assets/relief.'))){
+  if(drop&&(scenario==='address'&&file.startsWith('addresses/')||scenario==='height'&&file.startsWith('terrain/taihu.')||scenario==='street'&&file.startsWith('streets/')||scenario==='region'&&file.startsWith('regions/')||scenario==='code'&&file.startsWith('codes/')||scenario==='survey'&&file.startsWith('detail/nation.'))){
    drop=false
    return route.fulfill({status:503,body:''})
   }
@@ -55,19 +55,29 @@ async function visit(browser,width,height,scenario='normal'){
  }
  const response=await p.goto(address.href,{waitUntil:'domcontentloaded'})
  assert.equal(response.status(),200)
- if(scenario==='core'||scenario==='terrain'){
-  await p.locator('#atlasOpening button').waitFor()
-  await Promise.all([p.waitForEvent('domcontentloaded'),p.locator('#atlasOpening button').click()])
-  // The intentionally incomplete first load can report a missing dependency.
-  errors.length=0
+ await p.locator('#folio[data-ready=yes]').waitFor()
+ assert.equal(await p.locator('#atlasOpening,script[src]').count(),0)
+ if(await p.evaluate(()=>!!printQuality.option())){
+  await tap('[data-menu=layers]');await tap('[data-act=quality]')
  }
- await p.locator('#atlasOpening').waitFor({state:'detached'})
+ await p.evaluate(()=>document.fonts.ready)
+ assert(!seen.some(s=>s.startsWith('assets/reading-song.')),'reading glyphs should not block launch')
+ if(scenario==='survey'){
+  await p.locator('#atlasNetwork button').waitFor()
+  assert.equal(await p.evaluate(()=>NATION_DATA.relief.cols),128)
+  await tap('#shelfLink')
+  assert.equal(await p.locator('.pairLine').count(),15)
+  await tap('#backToMap')
+  await tap('#atlasNetwork button')
+ }
+ await settled()
+ assert.equal(await p.evaluate(()=>NATION_DATA.relief.cols),768)
+ assert(!seen.some(s=>s.startsWith('codes/')))
  await p.evaluate(()=>document.fonts.ready)
  assert.deepEqual(await p.evaluate(()=>[document.body.scrollWidth,library.length,all.length,desk.stops.length,atNation()]),[width,54,63,63,true])
  assert.equal(survey.length,0,'no streets on the opening spread')
  assert(!seen.some(s=>/^(regions|addresses|terrain)\//.test(s)),'map details should not block launch')
  assert(seen.some(s=>s.startsWith('assets/opening-song.')),'opening font')
- assert(!seen.some(s=>s.startsWith('assets/reading-song.')),'reading glyphs should not block launch')
  assert(!seen.some(s=>s.includes('city-data.js')||s.endsWith('.md')||s.includes('archive/')))
  const firstPaint=seen.length
  await tap('#extent [data-act=bian]')
@@ -96,6 +106,11 @@ async function visit(browser,width,height,scenario='normal'){
  await sketch.evaluate(img=>img.decode())
  assert.match(await sketch.evaluate(img=>new URL(img.src).pathname),/\/addresses\/bjfirst\.[a-f0-9]+\.svg$/)
  assert(seen.some(s=>s.startsWith('assets/reading-song.')))
+ await tap('[data-qr]')
+ if(scenario==='code')await tap('#overlay .retryStreet')
+ await p.locator('#overlay img').evaluate(img=>img.decode())
+ assert.equal(seen.filter(s=>s.startsWith('codes/bjfirst.')).length,scenario==='code'?2:1)
+ await tap('dialog [data-act=close]')
  assert(seen.some(s=>s.startsWith('addresses/bjfirst.')))
  await tap('.street [data-street]')
  await p.locator('#overlay img').evaluate(img=>img.decode())
@@ -155,8 +170,8 @@ async function visit(browser,width,height,scenario='normal'){
    await visit(b,1366,800,'street')
    await visit(b,390,844,'region')
    await visit(b,1366,800,'slow')
-   await visit(b,390,844,'core')
-   await visit(b,360,668,'terrain')
+   await visit(b,390,844,'code')
+   await visit(b,360,668,'survey')
   }
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

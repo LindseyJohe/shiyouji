@@ -4,15 +4,18 @@ const surveys=(()=>{
  const status=document.getElementById('atlasNetwork')
  const message=status.querySelector('span'),retry=status.querySelector('button')
  const pending=new Set(),failed=new Map(),updates=new Set()
+ // A file copy can be used without a route to the host. Its owner opts
+ // into regional downloads from the layers menu.
+ let enabled=location.protocol!=='file:'
  let frame=0,showTimer
  function announce(){
   const busy=pending.size||frame
   status.dataset.state=failed.size?'failed':busy?'loading':'ready'
   if(failed.size){
    clearTimeout(showTimer);showTimer=null
-   message.textContent='部分水系或街巷图未载入'
+   message.textContent=[...failed.keys()].every(d=>d.background)?'精细底图未载入，仍可用简图':'部分水系或街巷图未载入'
    retry.hidden=false;status.hidden=false
-  }else if(!busy){
+  }else if(!busy||![...pending].some(d=>!d.background)){
    clearTimeout(showTimer);showTimer=null
    status.hidden=true
   }else{
@@ -33,7 +36,7 @@ const surveys=(()=>{
   const controller=new AbortController()
   const timer=setTimeout(()=>controller.abort(),30000)
   try{
-   const res=await fetch(sheet.src,{signal:controller.signal,credentials:'same-origin'})
+   const res=await fetch(sheet.src,{signal:controller.signal,credentials:'same-origin',priority:sheet.background?'low':'auto'})
    if(!res.ok)throw Error('survey response')
    const update=accept(await res.json())
    if(update)updates.add(update)
@@ -46,6 +49,7 @@ const surveys=(()=>{
   }
  }
  function ensure(sheet,accept){
+  if(!enabled)return false
   if(sheet.complete)return true
   if(!pending.has(sheet)&&!failed.has(sheet)){
    pending.add(sheet);announce()
@@ -78,5 +82,5 @@ const surveys=(()=>{
  retry.addEventListener('click',resume)
  window.addEventListener('online',resume)
  announce()
- return {ensure,basin,heights}
+ return {ensure,basin,heights,enable(){enabled=true}}
 })()

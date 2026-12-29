@@ -14,5 +14,13 @@ const launch=require('../atlas-browser.cjs')
   if(!text.includes('姑苏蟹宴')||!text.includes('乌鲁木齐'))throw Error('Missing initial text')
   const originals=await page.locator('.poem-slip').evaluateAll(nodes=>nodes.map(el=>el.dataset.line).join(''))
   process.stdout.write(text+originals+'\n')
+  // Isolate navigation text from the much larger body font. Include labels
+  // that may appear only after laying out a narrow or tall reading map.
+  await page.evaluate(()=>desk.open('shelf'))
+  const menu=await page.evaluate(()=>[
+   document.querySelector('#folio').textContent,
+   ...[...PROSE_NOTES,...HEARTH_BOOKS,...TASTE_NOTES,...FILM_NOTES,...HEARTH_FILMS].map(n=>n.place)
+  ].join(''))
+  process.stdout.write('\f'+menu+'\n')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

@@ -6,7 +6,8 @@ from fontTools.ttLib import TTFont
 
 root = Path(__file__).resolve().parents[2]
 assets = root / 'assets'
-first = Path(sys.argv[1]).read_text() + (root / 'index.html').read_text()
+first, menu = Path(sys.argv[1]).read_text().split('\f')
+first += (root / 'index.html').read_text()
 for name in ('loading.js', 'surveys.js', 'loading.css'):
     first += (root / 'tools/web' / name).read_text()
 first += '正在载入山川与篇章重新载入请打开浏览器的功能以阅读图册。·、，。…：《》〈〉！？「」—＋－　'
@@ -14,7 +15,8 @@ source = assets / 'atlas-song.woff2'
 with TTFont(source) as font:
     glyphs = set(font.getBestCmap())
 opening = glyphs & (set(range(256)) | set(map(ord, first)))
-reading = glyphs - opening
+contents = glyphs.intersection(map(ord, menu)) - opening
+reading = glyphs - opening - contents
 
 def save(name, selected):
     with TTFont(source, recalcTimestamp=False) as font:
@@ -41,11 +43,14 @@ def ranges(letters):
     return ','.join(f'U+{a:X}-{b:X}' if a != b else f'U+{a:X}' for a,b in runs)
 
 save('opening', opening)
+save('contents', contents)
 save('reading', reading)
-# An explicit range on the second face keeps the atlas legible if a device
-# has other fallback glyphs. Each codepoint is sent only once.
-(assets / 'web-fonts.css').write_text(
-    '@font-face{font-family:Song;src:url(assets/opening-song.woff2);font-weight:200 900;font-display:swap}\n'
-    '@font-face{font-family:Song;src:url(assets/reading-song.woff2);font-weight:200 900;font-display:swap;unicode-range:'
-    + ranges(reading) + '}\n')
-print(len(opening), 'opening codepoints,', len(reading), 'reading codepoints')
+# Exactly one font owns each codepoint. Switching pages cannot start a
+# download of the remainder merely because a glyph has another style.
+css = []
+for name, selected in (('opening', opening), ('contents', contents), ('reading', reading)):
+    scope = ';unicode-range:' + ranges(selected) if name != 'opening' else ''
+    css.append('@font-face{font-family:Song;src:url(assets/' + name +
+               '-song.woff2);font-weight:200 900;font-display:swap' + scope + '}')
+(assets / 'web-fonts.css').write_text('\n'.join(css) + '\n')
+print(len(opening), 'opening glyphs,', len(contents), 'contents,', len(reading), 'reading')

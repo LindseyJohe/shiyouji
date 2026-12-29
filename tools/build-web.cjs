@@ -3,6 +3,8 @@ const fs=require('node:fs')
 const path=require('node:path')
 const assert=require('node:assert/strict')
 const {createHash}=require('node:crypto')
+const worker=require('./web/cache.cjs')
+const {opening,full,decodeNation,outline}=require('./web/overview.cjs')
 const root=path.resolve(__dirname,'..')
 const read=file=>fs.readFileSync(path.join(root,file),'utf8')
 const bytes=file=>fs.readFileSync(path.join(root,file))
@@ -51,13 +53,13 @@ function regions(){
  }))
  const lake={src:save('taihu',parse('water','JIANGNAN'))}
  const data={BOOK_MAP:book,BASIN_DATA:basins,JIANGNAN:lake}
- return asset('assets/regions.js',Object.entries(data).map(([name,value])=>
-  'window.'+name+'='+JSON.stringify(value)+';\n').join(''))
+ return Object.entries(data).map(([name,value])=>
+  'window.'+name+'='+JSON.stringify(value)+';\n').join('')
 }
 function lakeRelief(){
  const data=parse('relief','HEIGHTS')
  const src=asset('terrain/taihu.json',JSON.stringify(data))
- return asset('assets/relief.js','window.HEIGHTS='+JSON.stringify({bounds:data.bounds,src})+';\n')
+ return 'window.HEIGHTS='+JSON.stringify({bounds:data.bounds,src})+';\n'
 }
 function smallMaps(file,script){
  // The offline text includes all the SVG paths. A web reader only needs
@@ -72,15 +74,62 @@ function smallMaps(file,script){
  return file==='assets/streets.js'?'window.STREETS='+JSON.stringify(objects):
   'Object.assign(window.STREETS,'+JSON.stringify(objects)+')'
 }
+// Navigation addresses stay readable without downloading the QR bitmaps.
+function codes(){
+ const codes=parse('route-qr','ROUTE_QR')
+ for(const [id,item] of Object.entries(codes)){
+  assert(/^[a-zA-Z0-9_-]+$/.test(id))
+  item[1]=asset('codes/'+id+'.png',Buffer.from(item[1],'base64'))
+ }
+ return 'window.ROUTE_QR='+JSON.stringify(codes)
+}
+// Send the opening leaf, then the reading desk, then the survey. These are
+// ordinary synchronous scripts in one streamed document, with no fetch chain.
+const prints=JSON.parse(read('assets/opening-plates.json'))
+const first=['const firstCrab={}']
+const shelves=[],parts=[]
 function byScale(file,script){
  // Keep the paper edition intact. Each substitution must match exactly once.
  const edit=(from,to)=>{script=replaceOnce(script,from,to)}
  if(file==='assets/streets.js'||file==='assets/vendor-streets.js')return smallMaps(file,script)
- if(file==='main.js'){
-  edit('paper();rose();hachures();install()','paper();rose();install()')
-  edit('<img draggable="false" src=', '<img loading="lazy" draggable="false" src=')
+ if(file==='assets/route-qr.js')return codes()
+ if(file==='journey.js')edit("'data:image/png;base64,'+item[1]",'item[1]')
+ if(file==='reader.js')edit('src="${pictures[ink]}"','src="${printQuality.zoom(ink)}"')
+ if(file==='register.js'){
+  const leaf=script.slice(0,script.indexOf('const lakeCrab='))
+  assert(leaf.includes('const crab='))
+  first.push(leaf);edit(leaf,'')
  }
- if(file==='atlas.js')edit('<img draggable="false" alt=', '<img loading="lazy" draggable="false" alt=')
+ if(file==='bookshelf.js'){
+  // The early book has all 40 readings. Its cross-references into the
+  // recipe and shop indexes become live when those indexes arrive.
+  edit('Object.entries(window.FOOD_RECIPES)','Object.entries(findTitle?window.FOOD_RECIPES:{})')
+  edit('returnTo(n.pair,dict[n.pair].voices[0].who)',"returnTo?returnTo(n.pair,dict[n.pair].voices[0].who):''")
+ }
+ if(file==='main.js'){
+  const icon=script.match(/^const icon=.*$/m)[0]
+  first.push(icon);edit(icon,'')
+  edit('let current=crab,voice=0,','const firstSelection=firstPages.handover()\nlet current=crab,voice=firstSelection.voice,')
+  edit('desk.openHash()',`if(firstSelection.expanded&&mobile())sheet(true)
+firstSelection.restore(desk)`)
+  edit('paper();rose();hachures();install()','rose();install()')
+  edit("if(key==='layers')return Object.entries(layerMap)", "if(key==='layers')return printQuality.option()+Object.entries(layerMap)")
+  edit('if(act)return actions[act](b)',"if(act==='quality')return printQuality.enhance()\n if(act)return actions[act](b)")
+  // The first ResizeObserver callback repeats the synchronous layout.
+  edit('new ResizeObserver(size).observe(map)',`new ResizeObserver(()=>{
+   if(W!==map.clientWidth||H!==map.clientHeight)size()
+  }).observe(map)`)
+  edit('document.fonts.ready.then(size)',"document.fonts.addEventListener('loadingdone',size)")
+  edit('<img src="${pictures[art]}" alt="${artNames[art]}线描"', '<img loading="lazy" ${printQuality.image(art)} alt="${artNames[art]}线描"')
+  edit('<img draggable="false" src="${pictures[a]}"', '<img loading="lazy" draggable="false" ${printQuality.image(a)}')
+  edit('src="${pictures[art]}"><small>','src="${printQuality.zoom(art)}"><small>')
+ }
+ if(file==='atlas.js'){
+  const origin=script.match(/^const national=.*$/m)[0]
+  first.push(origin);edit(origin,'')
+  edit('src="${pictures[a]}"','${printQuality.image(a)}')
+  edit('<img draggable="false" alt=', '<img loading="lazy" draggable="false" alt=')
+ }
  if(file==='art.js'){
   edit('const net=paths(water.rivers,false),pool=paths([...water.lakes.slice(1),...water.sea]),banks=paths(water.islands),tai=paths([water.lakes[0]])',
    `let net,pool,banks,tai
@@ -92,7 +141,26 @@ function prepareTaihu(data){
 }`)
  }
  if(file==='atlas-base.js'){
-  edit('for(const d of relief)d.heights=', 'for(const d of relief)if(d.data)d.heights=')
+  edit('if(layers.water)citySurvey.clipFiner','if(layers.water&&p>=478)citySurvey.clipFiner')
+  // Replace all four path sets and the terrain together. The smaller survey
+  // stays live through a timeout, failed request, invalid data or retry.
+  edit(` const land=paths(nation.land),sea=new Path2D(land)
+ sea.rect(-85,-35,133,60)
+ const lakes=paths(nation.lakes),arteries=paths(nation.major,false),tributaries=paths(nation.rivers,false)`,
+  ` let land,sea,lakes,arteries,tributaries
+ function drawNation(data){
+  const shore=paths(data.land),ocean=new Path2D(shore)
+  ocean.rect(-85,-35,133,60)
+  const fresh=[shore,ocean,paths(data.lakes),paths(data.major,false),paths(data.rivers,false)]
+  ;[land,sea,lakes,arteries,tributaries]=fresh
+ }
+ drawNation(nation)`)
+  edit('for(const d of relief)d.heights=Uint8Array.from(atob(d.data),x=>x.charCodeAt(0))',`nation.refine=()=>surveys.ensure(nation,data=>{
+  const detail=decodeNation(data)
+  drawNation(detail)
+  relief[0]=detail.relief
+  Object.assign(nation,detail)
+ })`)
   edit('const [west,north,east,south]=delta.bounds',`const [west,north,east,south]=delta.bounds
   const dx=w/(2*p*factor),dy=h/(2*p)
   const within=(l,n,r,s)=>view.x+dx>l&&view.x-dx<r&&view.y+dy>s&&view.y-dy<n
@@ -160,13 +228,14 @@ html=html.replace(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>\s*/g,(_,file,
  scripts.push({file,text});return ''
 })
 const geo=['assets/water.js','assets/relief.js','assets/book-map.js','assets/nation-data.js','assets/basin-data.js']
-// These files are pure data. Deferred script tags download concurrently and
-// execute in order, with the atlas controls initialized after their inputs.
+// All first-use code, the reader, and the overview arrive with the HTML.
+// There are no script dependencies or requests between navigation and use.
 assert(geo.every(file=>scripts.some(s=>s.file===file)))
-const app=parts=>parts.join('\n;\n')
-const parts=[read('tools/web/surveys.js'),`if(![window.HEIGHTS,window.JIANGNAN,window.BOOK_MAP,window.NATION_DATA,window.BASIN_DATA].every(Boolean)){
- throw new Error('Missing atlas data')
-}`]
+const nation=parse('nation-data','NATION_DATA')
+const detail=asset('detail/nation.json',JSON.stringify(full(nation)))
+const charts=[read('tools/web/surveys.js'),decodeNation.toString(),
+ 'window.NATION_DATA=Object.assign(decodeNation('+JSON.stringify(opening(nation))+'),'+JSON.stringify({src:detail,background:true})+')',
+ lakeRelief(),regions()]
 for(const {file,text} of scripts){
  if(!file){parts.push(text);continue}
  if(geo.includes(file)||file==='assets/city-data.js')continue
@@ -182,13 +251,27 @@ for(const {file,text} of scripts){
   const hook='new ResizeObserver(resize).observe(area)'
   script=replaceOnce(script,hook,hook+"\n window.addEventListener('atlas:surveys',draw)")
  }
- parts.push(publicAssetPaths(script))
+ const bundle=['art.js','atlas-base.js'].includes(file)?charts:
+  ['assets/prose.js','assets/tastes.js','assets/films.js','assets/hearth.js','assets/pairings.js','bookshelf.js'].includes(file)?shelves:parts
+ bundle.push(publicAssetPaths(script))
 }
-parts.push("document.getElementById('atlasOpening').dataset.ready='yes'")
-const files=[copy('assets/nation-data.js'),lakeRelief(),regions(),asset('atlas.js',app(parts))]
+first.push(read('tools/web/first.js'))
+const engraving=['firstPages.ink('+JSON.stringify(prints.crab)+','+JSON.stringify(outline(nation))+')']
+shelves.push('firstPages.books()')
+charts.push('firstPages.atlas()')
+const {crab,...stamps}=prints
+parts.unshift('const openingPlates={crab:firstCrab,...'+JSON.stringify(stamps)+'}')
+parts.unshift(read('tools/web/quality.js'))
+parts.push(read('tools/web/enhance.js'))
+// Keep fonts out of the parser's critical path. The browser may paint
+// with the user's installed serif while font data is still in flight.
+const faces=publicAssetPaths(style.join('\n').match(/@font-face\{[^}]+\}/g).join('\n')).replace('font-family:Brush;', 'font-family:Brush;font-display:swap;')
+parts.unshift('const fontFaces='+JSON.stringify(faces))
+const tag=pieces=>'<script>\n'+pieces.join('\n;\n').replace(/<\/script/gi,'<\\/script')+'\n</script>\n'
+const app=[first,engraving,shelves,charts,parts].map(tag).join('')
 const mark=html.match(/<symbol id="logo"[^>]*>(.*?)<\/symbol>/)?.[1]
 assert(mark)
-const favicon=asset('seal.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 44 44" color="#a13b29" fill="none" stroke="currentColor">'+mark+'</svg>')
+const favicon='data:image/svg+xml;base64,'+Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 44 44" color="#a13b29" fill="none" stroke="currentColor">'+mark+'</svg>').toString('base64')
 const desc='循着诗文与纪录片，在地图上读苏州蟹宴、郓城西瓜酱和高邮咸鸭蛋。翻《随园食单》，也看今日街巷。'
 const meta=[
  '<meta name="description" content="'+desc+'">',
@@ -198,23 +281,17 @@ const meta=[
  '<meta property="og:type" content="website">',
  '<meta name="referrer" content="no-referrer">',
  '<link rel="icon" type="image/svg+xml" href="'+favicon+'">',
- '<link rel="preload" as="font" type="font/woff2" crossorigin href="'+copy('assets/opening-song.woff2')+'">',
- '<link rel="preload" as="image" href="'+copy('assets/crab-line.svg')+'">',
- '<style>'+publicAssetPaths(style.join('\n'))+'</style>',
- ...files.map(file=>'<script data-sheet defer src="'+file+'"></script>')
+ '<style>'+publicAssetPaths(style.join('\n').replace(/@font-face\{[^}]+\}/g,''))+'</style>'
 ]
 html=replaceOnce(html,'</head>',meta.join('\n')+'\n</head>')
-const intro=`<div id="atlasOpening" role="status">
- <div><img src="${favicon}" alt=""><h1>食游记</h1><em>山河卷</em></div>
- <progress max="${files.length}" value="0" aria-label="正在载入地图"></progress>
- <p>正在载入山川与篇章</p><button type="button" hidden>重新载入</button>
- <noscript>请打开浏览器的 JavaScript 功能以阅读图册。</noscript>
-</div>
-<div id="atlasNetwork" role="status" hidden><span></span><button type="button" hidden>重试</button></div>
+const intro=`<div id="atlasResume" role="status" hidden>部分内容还没收到，可继续阅读。<button type="button">重新载入</button></div>
+<noscript>请打开浏览器的 JavaScript 功能以阅读图册。</noscript>
 <script>${read('tools/web/loading.js')}</script>`
 html=replaceOnce(html,'<body>','<body>\n'+intro)
-html=replaceOnce(html,'<main id="folio"','<main inert id="folio"')
-
+// Keep retries on the map. A failed survey must never cover the reader's
+// bookmark, back button or page controls, especially on a narrow viewport.
+html=replaceOnce(html,'<section id="journey"','<div id="atlasNetwork" role="status" hidden><span></span><button type="button" hidden>重试</button></div>\n<section id="journey"')
+html=replaceOnce(html,'</body>',app+'</body>')
 // Ship the original map data credits, editorial sources and font licenses
 // with the website as well as with the offline edition.
 const credits=fs.readdirSync(path.join(root,'assets')).sort()
@@ -223,7 +300,8 @@ const credits=fs.readdirSync(path.join(root,'assets')).sort()
 write('sources.txt',(read('sources.md')+'\n'+credits).replace(/[ \t]+$/gm,'')+'\n')
 html=replaceOnce(html,'</head>','<link rel="license" type="text/plain" href="sources.txt">\n</head>')
 write('index.html',html)
+write('sw.js',worker(target,html))
 write('.nojekyll','')
 // Keep the custom domain when replacing the whole Pages publication directory.
 write('CNAME','shiyouji.lindseyhe.top\n')
-console.log('Bootstrap bytes',Buffer.byteLength(html)+files.reduce((s,file)=>s+fs.statSync(path.join(target,file)).size,0))
+console.log('Standalone start',Buffer.byteLength(html),'bytes,',require('node:zlib').gzipSync(html).length,'gzip')
