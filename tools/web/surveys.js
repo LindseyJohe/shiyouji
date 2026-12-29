@@ -32,23 +32,52 @@ const surveys=(()=>{
   window.dispatchEvent(new Event('atlas:surveys'))
   announce()
  }
- async function read(sheet,accept){
+ // Keep a long transfer alive as long as it is making progress. A lost
+ // connection gets one fresh attempt. HTTP errors and bad maps can be
+ // retried by the reader without leaving the current page.
+ async function receive(sheet,again=true){
   const controller=new AbortController()
-  const timer=setTimeout(()=>controller.abort(),30000)
+  let timer
+  function progress(){
+   clearTimeout(timer)
+   timer=setTimeout(()=>controller.abort(),30000)
+  }
+  progress()
+  let text
   try{
    const res=await fetch(sheet.src,{signal:controller.signal,credentials:'same-origin',priority:sheet.background?'low':'auto'})
-   if(!res.ok)throw Error('survey response')
-   const update=accept(await res.json())
+   if(!res.ok)throw new Error('survey response')
+   if(!res.body?.getReader)text=await res.text()
+   else{
+    const reader=res.body.getReader(),decoder=new TextDecoder(),chunks=[]
+    for(;;){
+     const {done,value}=await reader.read()
+     if(done)break
+     if(value.byteLength)progress()
+     chunks.push(decoder.decode(value,{stream:true}))
+    }
+    chunks.push(decoder.decode())
+    text=chunks.join('')
+   }
+  }catch(err){
+   if(again&&navigator.onLine&&(controller.signal.aborted||err instanceof TypeError))return receive(sheet,false)
+   throw err
+  }finally{clearTimeout(timer)}
+  return JSON.parse(text)
+ }
+ async function read(sheet,accept){
+  try{
+   const update=accept(await receive(sheet))
    if(update)updates.add(update)
    sheet.complete=true
    if(!frame)frame=requestAnimationFrame(paint)
   }catch{
    failed.set(sheet,accept)
   }finally{
-   clearTimeout(timer);pending.delete(sheet);announce()
+   pending.delete(sheet);announce()
   }
  }
- function ensure(sheet,accept){
+ function request(sheet,accept){
   if(!enabled)return false
   if(sheet.complete)return true
   if(!pending.has(sheet)&&!failed.has(sheet)){
@@ -56,6 +85,9 @@ const surveys=(()=>{
    read(sheet,accept)
   }
   return false
+ }
+ function ensure(sheet,accept){
+  return request(sheet,encoded=>accept(restoreSurvey(encoded)))
  }
  function basin(sheet){
   return ensure(sheet,data=>{
@@ -75,7 +107,7 @@ const surveys=(()=>{
  function resume(){
   for(const [sheet,accept] of [...failed]){
    failed.delete(sheet)
-   ensure(sheet,accept)
+   request(sheet,accept)
   }
   announce()
  }

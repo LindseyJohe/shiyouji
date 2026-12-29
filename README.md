@@ -47,9 +47,9 @@ node tools/web/portable.cjs output/web
 node tools/build.cjs
 ```
 
-第一条把网页写入新目录或空目录。通过静态站点托管这个目录，保留相对路径，各地的水系、地形、街路和门店小图随阅读取用。字库按首图、书影目录、其余正文分开取用。第二条生成随身文件 `output/食游记·快开版.html`，内含简图、文字、十三幅线刻小图和导航码。随身文件默认采用简图。可在「图层」中载入精细底图、原图和宋体，精细图幅和门店街巷图取自网站。第三条生成图幅齐全、可离线打开的单文件 `output/食游记·书影版.html`。仓库的 `docs/` 是 GitHub Pages 使用的成品。`docs/CNAME` 由构建脚本生成，指定本站的域名。在其他域名发布时请换成自己的域名或移除这个文件。
+第一条把网页写入新目录或空目录。通过静态站点托管这个目录，保留相对路径，各地的水系、地形、街路和门店小图随阅读取用。字库按首图、书影目录、其余正文分开取用。第二条生成随身文件 `output/食游记·快开修订版.html`，内含简图、文字、十三幅线刻小图和导航码。随身文件默认采用简图。可在「图层」中载入精细底图、原图和宋体，精细图幅和门店街巷图取自网站。第三条生成图幅齐全、可离线打开的单文件 `output/食游记·书影版.html`。仓库的 `docs/` 是 GitHub Pages 使用的成品。`docs/CNAME` 由构建脚本生成，指定本站的域名。在其他域名发布时请换成自己的域名或移除这个文件。
 
-安装 Playwright 和 Chrome 后，运行 `node tools/check-start.cjs` 验证分段阅读、慢网、断网重开和换版。运行 `node tools/check-web.cjs` 可检查 `docs/`。这些检查从 `docs/` 读网页，复测上面的临时成品时可在新副本中把构建目录改为 `docs`。装好对应的 WebKit 后，可用 `ATLAS_BROWSER=webkit node tools/check-web.cjs` 再检查一次。测试覆盖桌面与手机尺寸、换店、原文和网络中断后的重试。运行 `node tools/check-bookshelf.cjs` 检查离线书影，用 `node tools/check-bookshelf.cjs --web` 检查网上版的本地副本。仅当文字改变需要重做字库时，另备 Noto Serif SC 2.003、uv、Playwright 与 Chrome，先运行 `bash tools/font.sh 字体原件路径`。
+安装 Playwright 和 Chrome 后，运行 `node tools/check-start.cjs` 验证分段阅读、慢网、断网重开和换版。运行 `node tools/check-web.cjs` 可检查 `docs/`。装订时逐幅核对压缩前后所有水系、地形、街巷数据。启动检查还在第一页、地图章印和书影目录处暂停传输，模拟途中断开、连续慢传和数据停滞。两项网上版检查从 `docs/` 读网页，复测上面的临时成品时可在新副本中把构建目录改为 `docs`。装好对应的 WebKit 后，可用 `ATLAS_BROWSER=webkit node tools/check-web.cjs` 再检查一次。测试覆盖桌面与手机尺寸、换店、原文和网络中断后的重试。运行 `node tools/check-bookshelf.cjs` 检查离线书影，用 `node tools/check-bookshelf.cjs --web` 检查网上版的本地副本。仅当文字改变需要重做字库时，另备 Noto Serif SC 2.003、uv、Playwright 与 Chrome，先运行 `bash tools/font.sh 字体原件路径`。
 
 ## 资料署名
 

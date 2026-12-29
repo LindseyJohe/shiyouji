@@ -72,35 +72,36 @@ function full(data){
  return map
 }
 // Included in the public page verbatim. Do not close over build-only state.
+function unpackLines(encoded,scale){
+ const raw=atob(encoded),lines=[]
+ let i=0,x=0,y=0
+ function get(){
+  let n=0,shift=0,b
+  do{
+   if(i>=raw.length||shift>28)throw Error('Incomplete line')
+   b=raw.charCodeAt(i++)
+   n|=(b&127)<<shift;shift+=7
+  }while(b&128)
+  return n
+ }
+ const diff=n=>(n>>>1)^-(n&1)
+ while(i<raw.length){
+  const length=get(),line=[]
+  for(let k=0;k<length;k++){
+   x+=diff(get());y+=diff(get())
+   line.push([x/scale,y/scale])
+  }
+  lines.push(line)
+ }
+ if(!lines.length)throw Error('Missing linework')
+ return lines
+}
 function decodeNation(data){
  const {scale,relief}=data
  if(!scale||!relief?.data)throw Error('Missing national survey')
  const heights=Uint8Array.from(atob(relief.data),c=>c.charCodeAt(0))
  if(heights.length!==relief.rows*relief.cols)throw Error('Incomplete terrain')
- function unpack(encoded){
-  const raw=atob(encoded),lines=[]
-  let i=0,x=0,y=0
-  function get(){
-   let n=0,shift=0,b
-   do{
-    if(i>=raw.length||shift>28)throw Error('Incomplete line')
-    b=raw.charCodeAt(i++)
-    n|=(b&127)<<shift;shift+=7
-   }while(b&128)
-   return n
-  }
-  const diff=n=>(n>>>1)^-(n&1)
-  while(i<raw.length){
-   const length=get(),line=[]
-   for(let k=0;k<length;k++){
-    x+=diff(get());y+=diff(get())
-    line.push([x/scale,y/scale])
-   }
-   lines.push(line)
-  }
-  if(!lines.length)throw Error('Missing linework')
-  return lines
- }
+ const unpack=encoded=>unpackLines(encoded,scale)
  return {relief:{...relief,heights},land:unpack(data.land),lakes:unpack(data.lakes),major:unpack(data.major),rivers:unpack(data.rivers)}
 }
 // Before the terrain arrives, use the same coastline and major rivers
@@ -110,4 +111,4 @@ function outline(data){
   .map(line=>'M'+line.map(([x,y])=>Math.round(x*10)+' '+Math.round(y*10)).join(' ')+(closed?'Z':'')).join('')
  return {land:ink('land',true),major:ink('major',false)}
 }
-module.exports={opening,full,decodeNation,outline}
+module.exports={opening,full,decodeNation,outline,pack,unpackLines}

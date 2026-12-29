@@ -4,7 +4,8 @@ const path=require('node:path')
 const assert=require('node:assert/strict')
 const {createHash}=require('node:crypto')
 const worker=require('./web/cache.cjs')
-const {opening,full,decodeNation,outline}=require('./web/overview.cjs')
+const {encodeSurvey,restoreSurvey}=require('./web/survey-format.cjs')
+const {opening,full,decodeNation,outline,unpackLines}=require('./web/overview.cjs')
 const root=path.resolve(__dirname,'..')
 const read=file=>fs.readFileSync(path.join(root,file),'utf8')
 const bytes=file=>fs.readFileSync(path.join(root,file))
@@ -44,9 +45,9 @@ function parse(file,key){
  return JSON.parse(input[1].trim().replace(/;$/,''))
 }
 function regions(){
- const save=(id,data)=>asset('regions/'+id+'.json',JSON.stringify(data))
+ const save=(id,data)=>asset('regions/'+id+'.json',encodeSurvey(data))
  const {delta,relief}=parse('book-map','BOOK_MAP')
- const levels=relief.map((d,i)=>({src:asset('terrain/level-'+i+'.json',JSON.stringify(d))}))
+ const levels=relief.map((d,i)=>({src:asset('terrain/level-'+i+'.json',encodeSurvey(d))}))
  const book={relief:levels,delta:{bounds:delta.bounds,src:save('delta',delta)}}
  const basins=parse('basin-data','BASIN_DATA').map(({id,bounds,z,names,water,dem})=>({
   id,bounds,z,names,src:save(id,{water,dem})
@@ -209,7 +210,7 @@ function streets(){
   const keys=group.map(t=>t.slice(0,3)),xs=keys.map(t=>t[1]),ys=keys.map(t=>t[2])
   const lon=x=>x*360/n-180,lat=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI
   const bounds=[lon(Math.min(...xs)),lat(Math.min(...ys)),lon(Math.max(...xs)+1),lat(Math.max(...ys)+1)]
-  const src=asset('streets/'+key+'.json',JSON.stringify(group))
+  const src=asset('streets/'+key+'.json',encodeSurvey(group))
   pages.push({z,keys,bounds,src})
  }
  console.log(data.length,'city tiles in',pages.length,'on-demand files')
@@ -217,9 +218,10 @@ function streets(){
 }
 const pages=streets()
 let html=read('index.html')
-const scripts=[],style=[]
+const scripts=[],style=[],stylesheets=[]
 html=html.replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,file)=>{
  const css=read(file)
+ stylesheets.push(file)
  style.push(file==='style.css'?replaceOnce(css,'@font-face{font-family:Song;src:url(assets/atlas-song.woff2);font-weight:200 900;font-display:swap}',read('assets/web-fonts.css')):css)
  return ''
 })
@@ -232,8 +234,8 @@ const geo=['assets/water.js','assets/relief.js','assets/book-map.js','assets/nat
 // There are no script dependencies or requests between navigation and use.
 assert(geo.every(file=>scripts.some(s=>s.file===file)))
 const nation=parse('nation-data','NATION_DATA')
-const detail=asset('detail/nation.json',JSON.stringify(full(nation)))
-const charts=[read('tools/web/surveys.js'),decodeNation.toString(),
+const detail=asset('detail/nation.json',encodeSurvey(full(nation)))
+const charts=[read('tools/web/surveys.js'),unpackLines.toString(),restoreSurvey.toString(),decodeNation.toString(),
  'window.NATION_DATA=Object.assign(decodeNation('+JSON.stringify(opening(nation))+'),'+JSON.stringify({src:detail,background:true})+')',
  lakeRelief(),regions()]
 for(const {file,text} of scripts){
@@ -255,8 +257,37 @@ for(const {file,text} of scripts){
   ['assets/prose.js','assets/tastes.js','assets/films.js','assets/hearth.js','assets/pairings.js','bookshelf.js'].includes(file)?shelves:parts
  bundle.push(publicAssetPaths(script))
 }
+// Pre-render the actual first passage, even if the connection breaks before
+// the first interactive block. The buttons use this same template thereafter.
+function firstReading(crab,index,firstCrab,icon){
+  const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+  const v=crab.voices[index]
+  const src=firstCrab.url?'src="'+firstCrab.url+'"':''
+  const pending=src?'':' style="visibility:hidden"'
+  return '<button class="figure crab" data-act="inspect" title="放大图绘"'+pending+'><img alt="河蟹线描" '+src+'><span class="cap">Fig. 01</span>'+icon('expand')+'</button>'+
+   '<div class="meta">'+icon('recenter')+crab.place+'<i></i>'+crab.season+'<i></i>'+crab.kind+'</div><h2>'+crab.title+'</h2>'+
+   '<div class="voices">'+crab.voices.map((a,i)=>'<button data-voice="'+i+'" aria-pressed="'+(index===i)+'">'+a.who+'</button>').join('')+'</div>'+
+   '<div class="refer">'+(v.quote?'<blockquote>「'+escape(v.quote)+'」</blockquote>':'')+
+   '<div class="citation">'+escape(v.era+' · '+v.source)+'</div></div><p>'+escape(v.body)+'</p>'
+ }
+
+const cover=require('node:vm').runInNewContext(first.join('\n;\n')+'\n;({crab,icon})')
+html=replaceOnce(html,'<main id="folio">','<main id="folio" data-first="cover">')
+html=replaceOnce(html,'江南卷　第一图','中国　风物总图')
+html=replaceOnce(html,'<h1>太湖食事</h1>','<h1>山河食事</h1>')
+html=replaceOnce(html,'湖山之胜，亦在杯箸间<div>吴中</div>','人间有味是清欢<div>东坡</div>')
+html=replaceOnce(html,'<div id="foliohead"></div>','<div id="foliohead"><span>太湖图　<strong>01</strong></span></div>')
+html=replaceOnce(html,'<div id="read"></div>','<div id="read">'+firstReading(cover.crab,0,{},cover.icon)+'</div>')
+html=replaceOnce(html,'<div id="foot"></div>','<div id="foot"><button data-open="shelf">'+cover.icon('pair')+'书与影</button></div>')
+first.push(firstReading.toString())
 first.push(read('tools/web/first.js'))
-const engraving=['firstPages.ink('+JSON.stringify(prints.crab)+','+JSON.stringify(outline(nation))+')']
+// Reuse the exact chapter centres and inscriptions while the larger terrain
+// and the point index are still arriving. This layer needs no image download.
+const places=[...read('register.js').matchAll(/^ (\w+):\{name:'([^']+)',title:'([^']+)',subtitle:'([^']+)',verse:'([^']+)',seal:'([^']+)',\s+x:([\d.]+),y:([\d.]+),order/gm)]
+ .map(([,id,name,title,subtitle,verse,seal,x,y])=>({id,name,title,subtitle,verse,seal,x:+x,y:+y}))
+assert.deepEqual(places.map(p=>p.id),['lake','bashu','lingnan','bian'])
+const coast=['firstPages.trace('+JSON.stringify(outline(nation))+','+JSON.stringify(places)+')']
+const engraving=['firstPages.ink('+JSON.stringify(prints.crab)+')']
 shelves.push('firstPages.books()')
 charts.push('firstPages.atlas()')
 const {crab,...stamps}=prints
@@ -268,7 +299,27 @@ parts.push(read('tools/web/enhance.js'))
 const faces=publicAssetPaths(style.join('\n').match(/@font-face\{[^}]+\}/g).join('\n')).replace('font-family:Brush;', 'font-family:Brush;font-display:swap;')
 parts.unshift('const fontFaces='+JSON.stringify(faces))
 const tag=pieces=>'<script>\n'+pieces.join('\n;\n').replace(/<\/script/gi,'<\\/script')+'\n</script>\n'
-const app=[first,engraving,shelves,charts,parts].map(tag).join('')
+// Reserve a style node at each original position so the cascade remains
+// identical. Reader, shop and timeline rules can follow the opening map.
+const later=[]
+const paper=style.map((css,i)=>{
+ const file=stylesheets[i]
+ const rules=publicAssetPaths(css.replace(/@font-face\{[^}]+\}/g,''))
+ const gap={
+  'reader.css':['#drawer .fullbook'],
+  'journey.css':['#reader:not(.readingBook)','@media(max-width:1120px)'],
+  'bookshelf.css':['#drawer .shelfTeaser','@media(min-width:691px)'],
+  'shops.css':[''],
+  'timeline.css':['']
+ }[file]
+ if(!gap)return '<style>'+rules+'</style>'
+ const start=rules.indexOf(gap[0]),end=gap[1]?rules.indexOf(gap[1]):rules.length
+ assert(start>=0&&end>start,file)
+ const id='atlasStyle'+i
+ later.push("document.getElementById('"+id+"').append("+JSON.stringify(rules.slice(start,end))+")")
+ return '<style id="'+id+'">'+rules.slice(0,start)+'</style><style>'+rules.slice(end)+'</style>'
+}).join('\n')
+const app=[first,coast,later,shelves,engraving,charts,parts].map(tag).join('')
 const mark=html.match(/<symbol id="logo"[^>]*>(.*?)<\/symbol>/)?.[1]
 assert(mark)
 const favicon='data:image/svg+xml;base64,'+Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 44 44" color="#a13b29" fill="none" stroke="currentColor">'+mark+'</svg>').toString('base64')
@@ -281,11 +332,11 @@ const meta=[
  '<meta property="og:type" content="website">',
  '<meta name="referrer" content="no-referrer">',
  '<link rel="icon" type="image/svg+xml" href="'+favicon+'">',
- '<style>'+publicAssetPaths(style.join('\n').replace(/@font-face\{[^}]+\}/g,''))+'</style>'
+ paper
 ]
 html=replaceOnce(html,'</head>',meta.join('\n')+'\n</head>')
 const intro=`<div id="atlasResume" role="status" hidden>部分内容还没收到，可继续阅读。<button type="button">重新载入</button></div>
-<noscript>请打开浏览器的 JavaScript 功能以阅读图册。</noscript>
+<noscript>可先读此页。浏览地图请开启 JavaScript。</noscript>
 <script>${read('tools/web/loading.js')}</script>`
 html=replaceOnce(html,'<body>','<body>\n'+intro)
 // Keep retries on the map. A failed survey must never cover the reader's

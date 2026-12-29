@@ -16,7 +16,11 @@ async function checked(response){
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  // Usually an HTTP cache hit. If the CDN still has the previous index,
  // revalidate it once. Never replace a working copy with a truncated page.
- let response=await fetch(home,{cache:'force-cache'})
+ // Opening a version link primes that URL's HTTP cache, not the root.
+ // Use its bytes for the offline copy as well. Never forward arbitrary queries.
+ const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true})
+ const address=windows.some(c=>c.url.split('#')[0]===home+'?v=0.10.2')?home+'?v=0.10.2':home
+ let response=await fetch(address,{cache:'force-cache'})
  if(!await checked(response)){
   response=await fetch(home,{cache:'reload'})
   if(!await checked(response))throw Error('Atlas revision not yet available')
@@ -48,7 +52,7 @@ self.addEventListener('fetch',event=>{
   event.respondWith((async()=>{
    const cached=await caches.match(home,{cacheName:version}).catch(()=>null)
    // Known edition links carry a version only to bypass pre-worker caches.
-   const familiar=!url.search||/^\?v=0\.10\.[01]$/.test(url.search)
+   const familiar=!url.search||/^\?v=0\.10\.[012]$/.test(url.search)
    if(cached&&familiar&&request.cache!=='reload'&&request.cache!=='no-cache')return cached
    try{
     const network=fetch(request)
