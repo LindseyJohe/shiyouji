@@ -40,7 +40,7 @@ const trails={
 }
 function contributors(facet){
  const people=[...new Set(all.filter(({d,i})=>authored(d,i)).map(({v})=>v.who))].filter(w=>!trails[w])
- return editorialButton()+'<h4>循人读图 · 同一个人的不同篇章</h4><p class="standard">循文中所写之地连线。题中地、产地与作者足迹有别。</p>'+
+ return editorialButton()+desk.collection.teaser('books')+'<h4>循人读图 · 同一个人的不同篇章</h4><p class="standard">循文中所写之地连线。题中地、产地与作者足迹有别。</p>'+
   Object.entries(trails).map(([w,[heading,places]])=>`<button class="authorTrail" data-by="who" data-v="${w}" aria-pressed="${filter?.value===w}"><b>${w}</b><span>${heading}</span><em>${visibleBy(w)} 处</em><small>${places}</small></button>`).join('')+
   '<h4>一篇带路 · 原作署名</h4><p class="standard">这次只选他的一篇。点开风物笺里的「为何收录」，看我们看中了哪一笔。</p>'+
   people.map(w=>facet('who',w)).join('')+'<h4>节目来宾 · 仅存索引</h4>'+facet('who','王恺')+

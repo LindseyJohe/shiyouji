@@ -118,6 +118,11 @@ function readingJourney({articles,byKey,esc,highlight,credit,returnTo,marked}){
   active=selected=sourceIdx=null
   clearInk();gaz.hide()
  }
+ function showReadings(model){
+  active=selected=sourceIdx=null
+  clearInk()
+  gaz.show({kind:'reading',...model})
+ }
  function filtered(){
   if(category==='想去')return records.filter(v=>marked.has(v.key))
   if(areas[category])return roots.filter(v=>(v.region||'lake')===areas[category])
@@ -184,7 +189,7 @@ function readingJourney({articles,byKey,esc,highlight,credit,returnTo,marked}){
   const cross=family&&points.length>town.length
   const townOnly=family&&!group.length
   const header=`<button data-open="today">${icon('grid')}今日去处</button>${stop?
-    (a.street?.svg||a.id==='xibei'?`<button class="groupControl" data-street="${a.key}">街巷图 ${icon('expand')}</button>`:'')+
+    (a.street?.svg||a.street?.src||a.id==='xibei'?`<button class="groupControl" data-street="${a.key}">街巷图 ${icon('expand')}</button>`:'')+
     (cross?`<button class="groupControl" data-across aria-pressed="${across}">${across?'同城':'跨城'}</button>`:'')+
     (town.length>1&&focus?`<button class="groupControl" data-zoomstore aria-pressed="${closeUp}">${closeUp?'同城各店':'放大此店'}</button>`:''):
     `<span>${areas[category]?category:'山河'} · ${points.length} 处</span>`}<button data-r="close">回图 ${icon('exit')}</button>`
@@ -213,7 +218,7 @@ function readingJourney({articles,byKey,esc,highlight,credit,returnTo,marked}){
    ${body}</article>`
  }
  function showStreet(v){
-  const img=v.street?.svg?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(v.street.svg):v.id==='xibei'?'assets/xibei.svg':null
+  const img=v.street?.src||(v.street?.svg?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(v.street.svg):v.id==='xibei'?'assets/xibei.svg':null)
   if(!img)return ''
   return `<figure class="street"><button data-street="${v.key}" title="放大街巷图"><img src="${img}" alt="${v.name}周边街巷图">${icon('expand')}</button>
    <figcaption>${credit('https://openfreemap.org/','OpenFreeMap')} · ${credit('https://openmaptiles.org/','© OpenMapTiles')} · ${credit('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors')}</figcaption></figure>`
@@ -306,5 +311,5 @@ function readingJourney({articles,byKey,esc,highlight,credit,returnTo,marked}){
   const v=linked(d)[0]
   return v?`<button data-act="visit" data-dest="${v.key}">今日寻味 ${icon('arrow')}</button>`:`<button data-act="locate">图中定位 ${icon('recenter')}</button>`
  }
- return {chooseTab,scanCode,places,print,showPlace,toggleGroup,hide,detail,placeIndex,allStops,records,address,showStops,directory,handleChronicle,clearCategory,forEntry,forMap,todaySearch,getState,locateButton}
+ return {chooseTab,scanCode,places,print,showPlace,showReadings,toggleGroup,hide,detail,placeIndex,allStops,records,address,showStops,directory,handleChronicle,clearCategory,forEntry,forMap,todaySearch,getState,locateButton}
 }

@@ -134,7 +134,7 @@ function installAtlas(){
  }
  geography=surveyNames.map(([lon,lat,t,r,min])=>{
    const el=node('span','ridge',t);el.style.rotate=r+'deg'
-   return {lon,lat,min,el,w:t.length*19}
+   return {lon,lat,min,el,length:t.length,angle:r*rad}
  })
  groups=Object.values(chapters).map(c=>{
   const el=node('button','chapterSeal'+(c.id==='lake'?' lakeGroup':''),'')
@@ -172,7 +172,7 @@ function installAtlas(){
  lettering=library.filter(d=>d.afar).map(d=>{
   const v=d.voices[0],pieces=v.quote.match(/[^，。！？；]+[，。！？；]?/g)||[v.title]
   const line=(pieces.slice(0,2).join('').length<=18?pieces.slice(0,2).join(''):pieces[0]).replace(/[，。；]$/,'')
-  const el=node('button','poem-slip',`<b>${line.length<20?line:line.slice(0,17)+'…'}</b><small>${v.who}　读原文</small>`)
+  const el=node('button','poem-slip',`<b>${line.length<20?line:line.slice(0,17)+'…'}</b><small>${v.who}<span>读原文</span></small>`)
   el.dataset.open='p-'+d.id+'-0'
   el.dataset.line=el.firstChild.textContent
   return {d,el}
@@ -284,6 +284,13 @@ const inscriptions={
  lingnan:[['lnDanzhou','分我此美也',.15,.585],['lnXinhui','食橙而不及此，盖不知橙味',.767,.52]],
  bian:[['bjliang','一裹十文，用小新荷叶包',.197,.47],['bjjin','临水砟脍，以荐芳樽',.753,.60]]
 }
+// Reserve the whole slip, including the byline on short quotations.
+function slipSize(d,line){
+ const narrow=W<525
+ const verse=line.length*(narrow?15:18)*1.18
+ const byline=d.voices[0].who.length*(narrow?11:12)*1.14+65
+ return [narrow?54:64,22+Math.ceil(Math.max(verse,byline))]
+}
 function inkInMargin(avoid,soft){
  const sheet=atSpread(),rows=inscriptions[sheet]
  const seen=new Set()
@@ -291,10 +298,10 @@ function inkInMargin(avoid,soft){
  for(const [id,quote,rx,ry] of rows){
   const {el,d}=lettering.find(x=>x.d.id===id)
   if(!d.voices[0].quote.includes(quote))continue
-  const h=Math.max(158,quote.length*17+10)
+  const [w,h]=slipSize(d,quote)
   for(const [i,j] of [[0,0],[.04,0],[-.04,0],[.085,0],[-.085,0],[0,.14],[0,-.16],[.08,-.15],[-.095,.11]]){
-   const l=W*(rx+i),t=Math.min(H-h-15,Math.max(28,H*(ry+j))),r=[l,t,l+47,t+h]
-   if(l<24||l+54>W-21||avoid.some(b=>intersects(b,r,6))||soft.some(b=>intersects(b,r,3)))continue
+   const l=W*(rx+i)-8,t=Math.min(H-h-15,Math.max(28,H*(ry+j)-12)),r=[l,t,l+w,t+h]
+   if(l<24||t<28||l+w>W-21||avoid.some(b=>intersects(b,r,6))||soft.some(b=>intersects(b,r,3)))continue
    el.firstChild.textContent=quote
    el.hidden=false;put(el,l,t)
    avoid.push(r);seen.add(id);break
@@ -349,10 +356,10 @@ function marginalia(avoid,soft,local){
   if(folded(d)||!layers.notes||!matches(d)||P<26&&(!chosen(d)||small))continue
   const [x,y]=loc(d)
   if(x<0||y<0||x>W||y>H)continue
-  const h=Math.max(9,el.firstChild.textContent.length)*17+16
-  for(let [i,j] of [[-92,-.8],[108,-.5],[-92,-.25],[135,-.9],[-168,-.68]]){
-   const box=[x+i,y+h*j,x+i+56,y+h*(1+j)]
-   if(!fits(box))continue
+  const [w,h]=slipSize(d,el.firstChild.textContent)
+  for(let [i,j] of [[-92,-.8],[108,-.5],[-92,-.25],[135,-.9],[-168,-.68],[84,-.5],[-118,-.5]]){
+   const box=[x+i,y+h*j,x+i+w,y+h*(1+j)]
+   if(box[2]>W-30||!fits(box))continue
    el.hidden=false;put(el,box[0],box[1]);avoid.push(box)
    const tx=i<0?box[2]:box[0],ty=clamp(y,box[1],box[3])
    strokes+=`<path stroke="#806653" stroke-dasharray="1.4 3" opacity=".73" d="M${x} ${y}L${tx} ${ty}"/>`
@@ -370,10 +377,22 @@ function marginalia(avoid,soft,local){
    el.hidden=false;el.classList.toggle('west',left);put(el,x,y);avoid.push(box);break
   }
  }
- for(const {lon,lat,min,el,w} of geography){
-  const [x,y]=pos(lon,lat),b=centered(x,y,w,25)
-  el.hidden=!layers.words||local||!fits(b)||(min?P<min:P>63)
-  if(!el.hidden){put(el,x,y);avoid.push(b)}
+ const ridgeSize=small?10.5:clamp(W*.014,11,17)
+ for(const {lon,lat,min,el,length,angle} of geography){
+  el.hidden=true
+  if(!layers.words||local||(min?P<min:P>63))continue
+  const [x,y]=pos(lon,lat)
+  // Keep the original scale threshold. Allow a tilted name to shift up to
+  // one character either side of its centre without moving any location.
+  if(!fits(centered(x,y,length*19,25)))continue
+  const dx=Math.cos(angle),dy=Math.sin(angle)
+  const w=length*ridgeSize*(small?1.16:1.33),h=ridgeSize*1.65
+  const width=w*Math.abs(dx)+h*Math.abs(dy),height=w*Math.abs(dy)+h*Math.abs(dx)
+  for(const shift of angle?[0,.5,-.5,1,-1]:[0]){
+   const u=x+dx*shift*ridgeSize,v=y+dy*shift*ridgeSize,box=centered(u,v,width,height)
+   if(!fits(box))continue
+   el.hidden=false;put(el,u,v);avoid.push(box);break
+  }
  }
  if(!local&&layers.words&&P>120&&P<610){
   const n=Math.floor(Math.min(17,W*H/24500))

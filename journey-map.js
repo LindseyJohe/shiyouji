@@ -5,11 +5,15 @@ function journeyMap(){
  const cue=document.createElement('div')
  cue.id='stopCue';cue.hidden=true;area.append(cue)
  function hoverStop(event){
-  if(model?.kind!=='today'||!view)return
-  const button=event.target.closest('.stopRows button, .sibling, .gazPin[data-open]')
-  const stop=button&&model.points.find(p=>p.key===button.dataset.open)
+  const reading=model?.kind==='reading'
+  if(!view||(!reading&&model?.kind!=='today'))return
+  const button=event.target.closest('.stopRows button, .sibling, .gazPin[data-open], .bookLine[data-town]')
+  const town=button?.dataset.town
+  const stop=button&&model.points.find(p=>town?p.name===town:p.key===button.dataset.open)
   const off=event.type==='pointerout'||event.type==='focusout'
-  if(stop){
+  if(stop&&reading){
+   for(const row of $$('.bookLine[data-town]'))if(row.dataset.town===stop.name)row.classList.toggle('lit',!off)
+  }else if(stop){
    const row=$('.stopRows [data-open="'+stop.key+'"],.sibling[data-open="'+stop.key+'"]')
    row?.classList.toggle('lit',!off)
   }
@@ -17,7 +21,7 @@ function journeyMap(){
   if(!stop||off||model.focus===stop)return
   const [x,y]=project(stop)
   if(x<0||y<0||x>w||y>h)return
-  cue.textContent=model.stores?stop.name:stop.city+' · '+stop.food
+  cue.textContent=reading?stop.name+' · '+stop.items.length+' 则':model.stores?stop.name:stop.city+' · '+stop.food
   cue.hidden=false
   cue.style.setProperty('--side',clamp(x-cue.offsetWidth/2,5,w-cue.offsetWidth-5)-x+'px')
   cue.classList.toggle('below',y<56)
@@ -63,6 +67,8 @@ function journeyMap(){
   const step=[.01,.02,.05,.1,.25,.5,1,2,5,10,20].find(n=>n*s>104)||20
   ctx.strokeStyle='#766d574f';ctx.fillStyle='#606458';ctx.lineWidth=.56;ctx.setLineDash([1.5,5])
   ctx.font='italic 10.5px Georgia,serif'
+  ctx.save()
+  ctx.shadowColor='#faf9f2';ctx.shadowBlur=3*ratio
   ctx.beginPath()
   for(let i=Math.ceil((x-w/(2*factor*s))/step)*step;i<=x+w/(2*factor*s);i+=step){
    const u=project({lon:i,lat:y})[0]
@@ -74,6 +80,7 @@ function journeyMap(){
    ctx.moveTo(0,v);ctx.lineTo(w,v)
    if(v>24&&v<h-42&&h>168)ctx.fillText(+i.toFixed(3)+'° N',5,v-4)
   }
+  ctx.restore()
   ctx.stroke();ctx.setLineDash([])
   const dist=[.1,.2,.5,1,2,5,10,20,25,50,100,200,500,1000].filter(d=>d*s/111<Math.min(w*.19,92)).at(-1)||1
   $('#gazScale').innerHTML=`<i style="width:${s*dist/111}px"></i>${dist<1?(dist*1000)+" m":dist+" km"}`

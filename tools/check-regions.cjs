@@ -2,10 +2,10 @@
 const assert=require('node:assert/strict')
 const launchAtlasBrowser=require('./atlas-browser.cjs')
 const {pathToFileURL}=require('node:url')
-const url=pathToFileURL(process.argv[2]||'output/食游记·全国版.html').href
+const url=pathToFileURL(process.argv[2]||'output/食游记·书影版.html').href
 async function check(browser,width,height){
  const phone=width<=690
- const p=await browser.newPage({viewport:{width,height},offline:true,hasTouch:phone,isMobile:phone,reducedMotion:'reduce'})
+ const p=await launchAtlasBrowser.offlinePage(browser,{viewport:{width,height},hasTouch:phone,isMobile:phone,reducedMotion:'reduce'})
  const errors=[],ev=s=>p.evaluate(s)
  p.setDefaultTimeout(6000)
  p.on('pageerror',e=>errors.push(String(e)))

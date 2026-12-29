@@ -1,4 +1,5 @@
-/* Only the paper and the two network messages are specific to the website. */
+/* Paper and network messages for the web edition. */
+.retryStreet{display:flex;font-size:15px;padding:1.1em;color:var(--red);width:100%;border-block:1px solid var(--hair)}
 html{background:var(--paper)}
 #atlasOpening,#atlasNetwork{font:15px/1.75 "Songti SC","Song",serif;color:var(--ink)}
 #atlasOpening{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:var(--paper);z-index:50}

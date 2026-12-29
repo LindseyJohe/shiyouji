@@ -37,8 +37,7 @@ button[aria-expanded=true],button[aria-pressed=true],.on{color:var(--red)}
 #map:focus-visible{outline-offset:-4px}
 #terrain{inset:-15%;width:130%;height:130%;transform-origin:50% 50%}
 #imprint,#gradules,#legendText,#links,#drawings,#names,#north,#rule{pointer-events:none}
-#imprint{position:absolute;top:6.5%;left:4.1%;display:flex;align-items:flex-start;flex-flow:row-reverse;gap:clamp(7px,1.2cqw,19px);text-shadow:0 0 10px var(--paper),0 0 3px var(--paper)}
-#imprint:before{content:"";position:absolute;inset:-40% -60%;background:radial-gradient(ellipse,#faf9f3 10%,#faf9f3a6 41%,transparent 70%);z-index:-1}
+#imprint{position:absolute;top:6.5%;left:4.1%;display:flex;align-items:flex-start;flex-flow:row-reverse;gap:clamp(7px,1.2cqw,19px)}
 #imprint>*{writing-mode:vertical-rl}
 #imprint h1{font-weight:540;letter-spacing:.09em;font-size:clamp(30px,min(5.5cqw,7.55cqh),83px);line-height:1.1}
 .imprintSide,.epigraph{font-size:clamp(11px,min(1.37cqw,2.1cqh),17px);letter-spacing:.22em;line-height:1.4;padding-top:.5em;font-weight:520}
@@ -46,9 +45,9 @@ button[aria-expanded=true],button[aria-pressed=true],.on{color:var(--red)}
 .epigraph div{display:inline-block;border:1.6px solid var(--red);margin-top:.9em;padding:4px 1px;border-radius:3px;font:normal 1.13em/1.15 Brush,var(--font);letter-spacing:.09em;color:var(--red);rotate:-4deg}
 #gradules{font:italic 11px var(--nums);letter-spacing:.04em;fill:none}
 #north{width:min(8.6cqw,12.6cqh);position:absolute;bottom:8%;left:4.6%;opacity:.9}
-#north svg{width:100%}
+#north svg{width:100%;filter:drop-shadow(0 0 1px #faf9f3)}
 #rule{position:absolute;bottom:3.1%;left:4.3%;display:flex;gap:6px;align-items:center;font:12px var(--nums)}
-#rule i{height:5px;border:1px solid;background:linear-gradient(90deg,currentColor 25%,transparent 25% 50%,currentColor 50% 75%,transparent 75%)}
+#rule i{height:5px;border:1px solid;background:linear-gradient(90deg,currentColor 25%,var(--paper) 25% 50%,currentColor 50% 75%,var(--paper) 75%)}
 #zoom{position:absolute;bottom:4%;right:2.7%;display:grid;width:38px;grid-template-rows:repeat(4,37px);border:1px solid var(--rule);background:#faf8f1f2}
 #zoom button+button{border-top:1px solid var(--hair)}
 #zoom svg{width:17px}
@@ -56,7 +55,7 @@ button[aria-expanded=true],button[aria-pressed=true],.on{color:var(--red)}
 #filter button{background:var(--paper);color:var(--red);box-shadow:0 0 0 1px var(--rule);padding:7px 13px;font-size:13px;gap:12px}
 #filter svg{width:15px}
 #filter:empty{display:none}
-#legendText>*{position:absolute;white-space:nowrap;translate:-50% -50%;color:#546764;letter-spacing:.32em;text-shadow:0 0 3px #fffdf7,1px 1px 4px #fffdf7}
+#legendText>*{position:absolute;white-space:nowrap;translate:-50% -50%;color:#546764;letter-spacing:.32em}
 #legendText .big{font-size:clamp(27px,min(4cqw,6.8cqh),66px);writing-mode:vertical-rl;font-weight:410;letter-spacing:.36em;color:#47554f}
 #legendText .small{font-size:clamp(11px,1.31cqw,16px);font-weight:550;letter-spacing:.19em}
 #legendText .latin{font:italic 12px var(--nums);letter-spacing:.16em}
@@ -64,8 +63,7 @@ button[aria-expanded=true],button[aria-pressed=true],.on{color:var(--red)}
 #drawings button{position:absolute;translate:-50% -50%;pointer-events:auto}
 #drawings img{width:100%;pointer-events:none}
 #links{fill:none;stroke:#655f53;stroke-width:.84}
-#names button{position:absolute;pointer-events:auto;display:block;text-align:left;text-shadow:0 0 3px #fffefa,0 0 4px #fffefa,0 0 7px #fffefa;line-height:1.4;letter-spacing:.075em;font-size:clamp(14px,1.47cqw,21px)}
-#names button:before{content:'';position:absolute;inset:-13% -8%;z-index:-1;background:radial-gradient(ellipse,#faf9f3cf 23%,transparent 76%)}
+#names button{position:absolute;pointer-events:auto;display:block;text-align:left;line-height:1.4;letter-spacing:.075em;font-size:clamp(14px,1.47cqw,21px)}
 #names b{font-weight:630}
 #names small{display:block;font-size:.78em;font-weight:480;letter-spacing:.105em;margin-top:2px}
 #names button.sel{color:var(--red)}
@@ -271,24 +269,15 @@ dialog p{font-size:15px;margin:12px 0}
  #mapbar{min-height:41px}
 }
 
-#north:before,#rule:before{position:absolute;inset:-28%;z-index:-1;content:"";background:radial-gradient(ellipse,#faf9f3 6%,#faf9f3cc 33%,transparent 68%)}
-#north,#rule{isolation:isolate}
 #names .label:not(.dim):not(.sel):not(.pair) small{font-weight:550}
 #names .label:not(.dim):not(.sel):not(.pair) b{font-weight:690}
-#map.compact #names button.label{text-shadow:0 0 3px white,0 0 3px white,0 0 4px white}
 #map.compact #names button.label.sel,#map.compact #names button.label.pair{z-index:2}
 #map .dot{z-index:3}
 
 #notes{position:absolute;inset:0;pointer-events:none}
 #notes>div{position:absolute;display:flex;flex-direction:row-reverse;align-items:flex-start;isolation:isolate}
-#notes>div:before{content:"";inset:-28px -22px;position:absolute;background:radial-gradient(ellipse,#faf9f3de 18%,#faf9f38c 47%,transparent 73%);z-index:-1}
-#notes button{pointer-events:auto;touch-action:none;flex-direction:row-reverse;gap:1px;align-items:flex-start;justify-content:center;width:51px;text-shadow:0 0 3px var(--paper),1px 1px 3px var(--paper);font-size:16px;letter-spacing:.18em;font-weight:560}
-#notes button+button{border-right:1px solid #8b897951}
+#notes button{pointer-events:auto;touch-action:none}
 #notes button span,#notes button small{writing-mode:vertical-rl}
-#notes button small{font-size:12px;letter-spacing:.15em;padding-top:.54em;color:var(--soft)}
-#notes button.now small{color:var(--red)}
-#notes button small:after{content:"";display:inline-block;margin-top:6px;width:4px;height:4px;background:var(--red);rotate:45deg}
-@container (width < 670px){#notes button{width:44px;font-size:14px}#notes button small{font-size:11px}}
 .parallel{display:none}
 .dist{text-align:center;color:var(--soft);padding:11px 0;border-bottom:1px solid var(--hair);font-size:13px;letter-spacing:.065em}
 @container (height < 765px) or (width < 330px){
@@ -329,7 +318,7 @@ dialog p{font-size:15px;margin:12px 0}
 #map:focus-visible .label:focus-visible{outline-offset:1px}
 @media(max-width:360px){#catalogue button{font-size:12px}#foliohead button{width:31px}.topTools{gap:11px}#folio .vol{letter-spacing:0;padding-left:8px}}
 
-#map.compact #names .label:not(.sel):not(.pair):not(.short) small{display:block;font-size:10.5px;margin-top:1px;letter-spacing:.04em;font-weight:480}
+#map.compact #names .label:not(.sel):not(.pair):not(.short) small{display:block;font-size:10.5px;margin-top:1px;letter-spacing:.04em;font-weight:540}
 #map.compact #names .label.short small{display:none}
 @container (width < 670px){#map.compact #names .label b{font-weight:700}}
 #map{isolation:isolate}

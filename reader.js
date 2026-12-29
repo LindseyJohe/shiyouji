@@ -45,7 +45,8 @@ function createReader(){
  const stored=get('marks',[])
  const marked=new Set()
  const journey=readingJourney({articles,byKey,esc,highlight,credit,returnTo,marked})
- // The journey also registers bookmarkable places in byKey.
+ const collection=createBookshelf({byKey,esc,credit,returnTo,journey,findTitle,highlight})
+ // All bookmarkable pages must be registered before restoring a selection.
  if(Array.isArray(stored))for(const key of stored)if(byKey.has(key))marked.add(key)
  let resume=get('resume',null)
  let font=clamp(Number(get('font',0))||0,-1,2),page=null,prior=null,openedBy=null,lastQuery='',route=[],list=[],boundaries=[],scrollPending=0
@@ -72,6 +73,7 @@ function createReader(){
   return `<div class="more"><h3>同题异读 · 蟹</h3>${rows.join('')}</div>`
  }
  function headline(a){
+  if(a.supplement)return collection.name(a)
   if(isBook(a))return '随园食单'
   return a.kind==='directory'?'山河卷':a.kind==='stop'?'今日寻味':a.podcast?'节目索引':a.work?'诗文原典':'编者导读'
  }
@@ -89,7 +91,7 @@ function createReader(){
   }
   return fullBook()+(isBook(last)?`<button data-r="resume">接着读 · ${esc(last.title)}<small>${last.section}</small></button>`:'')+
   `<button data-open="sy3" data-atplace="zhenjiang">循地名读 · 作料须知<small>镇江的醋 ${icon('next')}</small></button>`+
-  group('图中原文',r=>r.work||r.from)+group('地方资料与转引 · 编者导读',r=>r.guide&&!r.work)+group('节目索引',r=>r.podcast)
+  collection.teaser()+group('图中原文',r=>r.work||r.from)+group('地方资料与转引 · 编者导读',r=>r.guide&&!r.work)+group('节目索引',r=>r.podcast)
  }
  const terms=q=>q.trim().replace(/隨園食單|随园食单|《随园》|[《》〈〉「」·]/g,' ').split(/\s+/).filter(t=>t&&t!=='袁枚')
  function search(q){
@@ -138,6 +140,7 @@ function createReader(){
    <h2>${a.idx===0?journey.print(a,0).slice(0,-1)+'<span>序</span>':journey.print(a,0)}</h2>
    ${a.paras.map((t,i)=>`<p>${journey.print(a,i+1,[note])}</p>`).join('')}
    ${journey.forEntry(a)}
+   ${collection.recipeLinks(a)}
    ${(a.parallel||[]).map(id=>`<button class="inMap" data-point="${id}">${icon('recenter')}图中对读　${labelOf(id)}${icon('next')}</button>`).join('')}
    ${a.point?`<button class="inMap" data-point="${a.point}">${icon('recenter')}图中对读　${labelOf(a.point)}${icon('next')}</button>`:''}
   </article>`
@@ -168,6 +171,7 @@ function createReader(){
   return `<article class="entry solo"><div class="entryMeta">忽左忽右　${c.num} 期　·　${c.sec}</div><h2>${c.name}</h2>
    <h4>编者札记</h4><p>${c.body}</p>
    ${citation('JustPod ·《忽左忽右》第 '+c.num+' 期，嘉宾王恺。',c.url,'时间据节目目录，供在原节目中定位。本站仅收索引与编者札记。')}
+   ${a.key==='pod0'?'<button class="toPoint" data-open="filmCrabRice"><span>《风味人间》 · 秃黄油拌饭</span><small>书与影</small>'+icon('arrow')+'</button>':''}
    <div class="further"><h3>节目索引</h3>${items.map(o=>`<button data-open="${o.key}" class="toPoint ${o===c?'on':''}"><span>${o.name}</span><small>${o.num} 期 · ${o.sec}</small></button>`).join('')}
    <button class="toPoint" data-open="${findTitle('炒蟹粉').key}"><span>${icon('pair')}随园食单 · 炒蟹粉</span>${icon('arrow')}</button></div></article>`
  }
@@ -240,7 +244,10 @@ function createReader(){
   const isMarked=marked.has(page.key)
   const bookmark=`<button data-r="mark" aria-label="${isMarked?'移除书签':'加入书签'}" title="${isMarked?'移除书签':'加入书签'}" aria-pressed="${isMarked}">${icon('saved')}</button>`
   const priorWork=route.length?`<button data-r="prior" title="返回上一篇">${icon('prev')}前文</button>`:''
-  if(page.kind){
+  if(page.supplement){
+    foot.style.setProperty('--progress','0%')
+    foot.innerHTML=collection.footer(page,priorWork,bookmark)
+  }else if(page.kind){
     const stop=page.kind==='stop'
     const wish=journey.records.filter(v=>marked.has(v.key))
     foot.style.setProperty('--progress','0%')
@@ -260,6 +267,7 @@ function createReader(){
  }
  // While a text is open only its own anchor is marked. No text invents a location.
  function locateText(a,focus,mode){
+  if(a.supplement){collection.show(a);return}
   if(a.kind){journey.showStops(a,mode);return}
   const id=a.point
   if(!id)return
@@ -272,6 +280,8 @@ function createReader(){
  }
  function activate(a){
   page=a
+  document.title=a.supplement?a.title+' · 食游记':atlasTitle
+  $('#shelfLink').setAttribute('aria-pressed',String(!!a.supplement))
   $('#todayLink').setAttribute('aria-pressed',String(!!a.kind))
   $('#rTitle').textContent=headline(a)
   pane.classList.toggle('readingBook',isBook(a))
@@ -338,22 +348,37 @@ function createReader(){
  }
  // Each work gets one browser history entry. Scrolling or paging through
  // the book stays in that entry. Embedded copies leave the parent history alone.
- const session='reader.'+Math.random().toString(36).slice(2)
+ const session='reader.'+Math.random().toString(36).slice(2),atlasTitle=document.title
  const visits=[]
  let depth=0
  function saveVisit(){
   if(depth&&page)visits[depth]={...position(),route:route.slice()}
  }
- function enterWork(){
+ function openHash(){
+  const a=byKey.get(location.hash.slice(1))
+  if(!a?.supplement)return
+  if(window.top===window){
+   try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+  }
+  open(a.key)
+ }
+ function enterWork(a){
   if(window.top!==window)return
   try{
-   history.pushState({[session]:depth+1},'')
+   const hash=a.supplement?'#'+a.key:''
+   // A pasted fragment already has a navigation entry of its own.
+   const method=hash&&location.hash===hash?'replaceState':'pushState'
+   history[method]({[session]:depth+1},'',location.pathname+location.search+hash)
    depth++
    visits.length=depth
   }catch{} // file readers may restrict the History API
  }
  window.addEventListener('popstate',e=>{
   const to=e.state?.[session]||0
+  if(!to&&e.state==null){
+   const link=byKey.get(location.hash.slice(1))
+   if(link?.supplement){open(link.key);return}
+  }
   if(!to&&!depth)return
   saveVisit()
   depth=to
@@ -379,7 +404,7 @@ function createReader(){
   const another=page&&a!==page&&!(isBook(a)&&isBook(page))
   if(!reverse&&(!page||another)){
    saveVisit()
-   enterWork()
+   enterWork(a)
   }
   if(!page){
    prior={...state,overview:atNation(),scroll:read.scrollTop,wide:isWide(),current,voice,fixed,filter}
@@ -401,7 +426,7 @@ function createReader(){
   }else{
    list=[]
    if(a.kind==='directory'&&!pos?.category)journey.clearCategory()
-   pages.innerHTML=a.kind==='directory'?journey.directory(pos?.category,pos):a.kind==='stop'?journey.address(a,pos?.tab):a.podcast?programmes(a):opening(a)
+   pages.innerHTML=a.supplement?collection.html(a,q):a.kind==='directory'?journey.directory(pos?.category,pos):a.kind==='stop'?journey.address(a,pos?.tab):a.podcast?programmes(a):opening(a)
   }
   markQuery(a,q)
   jump(a,pos)
@@ -420,8 +445,10 @@ function createReader(){
    history.go(-count)
   }
   remember();hidePanel();journey.hide()
+  $('#shelfLink').setAttribute('aria-pressed','false')
   $('#todayLink').setAttribute('aria-pressed','false')
   page=null;route=[];list=[];boundaries=[];found=null
+  document.title=atlasTitle
   pages.innerHTML='';pane.hidden=true
   book.classList.remove('reading','immersive')
   const expandButton=$('[data-r=expand]')
@@ -609,5 +636,5 @@ function createReader(){
   })
   return hits.length?'<h4>原文与导读</h4>'+hits.map(r=>markRow(r)).join(''):''
  }
- return {close,reference,alongside,places:journey.places,stops:journey.records,forMap:journey.forMap,locateButton:journey.locateButton,todaySearch:journey.todaySearch,credit,marks,bookMatch,shelf,open,handle,key,extraSearch}
+ return {collection,openHash,close,reference,alongside,places:journey.places,stops:journey.records,forMap:journey.forMap,locateButton:journey.locateButton,todaySearch:journey.todaySearch,credit,marks,bookMatch,shelf,open,handle,key,extraSearch}
 }

@@ -60,6 +60,14 @@ const surveys=(()=>{
    Object.assign(sheet,data)
   })
  }
+ function heights(sheet){
+  return ensure(sheet,data=>{
+   if(!data.data||!data.cols||!data.rows)throw Error('height data')
+   const heights=Uint8Array.from(atob(data.data),x=>x.charCodeAt(0))
+   if(heights.length!==data.cols*data.rows)throw Error('height dimensions')
+   Object.assign(sheet,data,{heights})
+  })
+ }
  function resume(){
   for(const [sheet,accept] of [...failed]){
    failed.delete(sheet)
@@ -70,5 +78,5 @@ const surveys=(()=>{
  retry.addEventListener('click',resume)
  window.addEventListener('online',resume)
  announce()
- return {ensure,basin}
+ return {ensure,basin,heights}
 })()

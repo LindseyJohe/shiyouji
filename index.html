@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>食游记 · 山河卷</title>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="shops.css"><link rel="stylesheet" href="timeline.css"></head>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="shops.css"><link rel="stylesheet" href="timeline.css"><link rel="stylesheet" href="bookshelf.css"></head>
 <body>
 <main id="folio">
 <svg class="symbols" aria-hidden="true"><defs>
@@ -33,6 +33,7 @@
  <button data-menu="taste">循味<svg><use href="#down"/></svg></button>
  <button data-menu="who">人物<svg><use href="#down"/></svg></button>
  <button data-menu="source">文献<svg><use href="#down"/></svg></button>
+ <button id="shelfLink" data-open="shelf" aria-pressed="false">书与影</button>
  <button data-menu="time">时令<svg><use href="#down"/></svg></button>
  <button id="todayLink" data-open="today">今日寻味</button>
 </nav>
@@ -44,7 +45,7 @@
 </header>
 <div id="spread">
  <section class="plate" aria-label="山河食事地图">
-  <section id="journey" hidden aria-label="书中与今日的地理对照">
+  <section id="journey" hidden aria-label="书中、片中与今日的地理对照">
     <div id="gazHead"></div>
     <div id="gazMap" aria-label="方位图，可拖动和缩放">
       <canvas id="gazTerrain"></canvas><div id="gazPins"></div>
@@ -56,10 +57,10 @@
   <div id="frame">
    <div id="map" tabindex="0" aria-label="拖动地图，滚轮或双指缩放，选择图中风物">
      <canvas id="terrain"></canvas>
+     <svg id="gradules" aria-hidden="true"></svg>
      <div id="legendText"></div>
      <svg id="links" aria-hidden="true"></svg>
      <div id="country"></div><div id="drawings"></div><div id="notes"></div><div id="names"></div>
-     <svg id="gradules" aria-hidden="true"></svg>
    </div>
    <nav id="extent" aria-label="移至常用图幅"><button data-act="nation">全国</button><button data-act="jiangnan">江南</button><button data-act="lake">太湖</button><button data-act="bashu">巴蜀</button><button data-act="lingnan">岭南</button><button data-act="bian">汴梁</button></nav>
    <button id="visitRegion" data-act="nowHere" hidden></button>
@@ -145,6 +146,12 @@
 <script src="city.js"></script>
 <script src="journey-map.js"></script>
 <script src="journey.js"></script>
+<script src="assets/prose.js"></script>
+<script src="assets/tastes.js"></script>
+<script src="assets/films.js"></script>
+<script src="assets/hearth.js"></script>
+<script src="assets/pairings.js"></script>
+<script src="bookshelf.js"></script>
 <script src="reader.js"></script>
 <script src="assets/nation-data.js"></script>
 <script src="assets/basin-data.js"></script>

@@ -5,7 +5,7 @@ const {pathToFileURL}=require('node:url')
 const url=pathToFileURL(process.argv[2]||'江南食事.html').href
 async function check(browser,width,height){
  const touch=width<690
- const p=await browser.newPage({viewport:{width,height},offline:true,isMobile:touch,hasTouch:touch,reducedMotion:'reduce'})
+ const p=await launchAtlasBrowser.offlinePage(browser,{viewport:{width,height},isMobile:touch,hasTouch:touch,reducedMotion:'reduce'})
  p.setDefaultTimeout(6000)
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))

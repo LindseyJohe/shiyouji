@@ -125,6 +125,11 @@ const citySurvey=(()=>{
   const seen=new Set()
   ctx.save()
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round'
+  // The stroke turns with the street name. Canvas shadow blur uses device
+  // pixels, so match the backing scale of the current map before rotating.
+  ctx.strokeStyle='#faf9f3cd'
+  ctx.shadowColor='#faf9f3'
+  ctx.shadowBlur=2.6*ctx.getTransform().a
   const max=Math.max(5,w*h/(s>3600?12900:s>1300?21800:37400))
   for(const {name,px,py,angle,kind} of tags){
    if(seen.size>=max)break
@@ -139,9 +144,11 @@ const citySurvey=(()=>{
    ctx.save()
    ctx.translate(px,py);ctx.rotate(a)
    ctx.font=fs+'px Song,"Songti SC",serif'
-   ctx.strokeStyle='#faf9f2e0';ctx.lineWidth=3
-   ctx.fillStyle=['#756d5f','#416e6b','#5d6258','#70736c'][kind]
-   ctx.strokeText(name,0,0);ctx.fillText(name,0,0)
+   ctx.lineWidth=fs*.21
+   ctx.strokeText(name,0,0)
+   ctx.shadowColor='transparent'
+   ctx.fillStyle=['#645f53','#365f5c','#50574f','#60665f'][kind]
+   ctx.fillText(name,0,0)
    ctx.restore()
   }
   ctx.restore()

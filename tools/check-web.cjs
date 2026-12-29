@@ -30,7 +30,7 @@ async function visit(browser,width,height,scenario='normal'){
   seen.push(file)
   if(file.startsWith('streets/'))survey.push(file)
   if(remote)return route.continue()
-  if(drop&&(scenario==='street'&&file.startsWith('streets/')||scenario==='region'&&file.startsWith('regions/')||scenario==='core'&&file.startsWith('atlas.')||scenario==='terrain'&&file.startsWith('assets/relief.'))){
+  if(drop&&(scenario==='address'&&file.startsWith('addresses/')||scenario==='height'&&file.startsWith('terrain/taihu.')||scenario==='street'&&file.startsWith('streets/')||scenario==='region'&&file.startsWith('regions/')||scenario==='core'&&file.startsWith('atlas.')||scenario==='terrain'&&file.startsWith('assets/relief.'))){
    drop=false
    return route.fulfill({status:503,body:''})
   }
@@ -65,7 +65,9 @@ async function visit(browser,width,height,scenario='normal'){
  await p.evaluate(()=>document.fonts.ready)
  assert.deepEqual(await p.evaluate(()=>[document.body.scrollWidth,library.length,all.length,desk.stops.length,atNation()]),[width,54,63,63,true])
  assert.equal(survey.length,0,'no streets on the opening spread')
- assert(!seen.some(s=>s.startsWith('regions/')),'regional details should not block launch')
+ assert(!seen.some(s=>/^(regions|addresses|terrain)\//.test(s)),'map details should not block launch')
+ assert(seen.some(s=>s.startsWith('assets/opening-song.')),'opening font')
+ assert(!seen.some(s=>s.startsWith('assets/reading-song.')),'reading glyphs should not block launch')
  assert(!seen.some(s=>s.includes('city-data.js')||s.endsWith('.md')||s.includes('archive/')))
  const firstPaint=seen.length
  await tap('#extent [data-act=bian]')
@@ -88,6 +90,16 @@ async function visit(browser,width,height,scenario='normal'){
  assert.equal(await p.locator('.sibling').count(),3)
  await tap('.sibling[data-open=visit-bjfirst]')
  assert((await p.locator('.venueEntry h2').innerText()).includes('寺后街总店'))
+ await tap('.visitTabs [data-tab=story]')
+ const sketch=p.locator('.street img')
+ if(scenario==='address')await tap('.street .retryStreet')
+ await sketch.evaluate(img=>img.decode())
+ assert.match(await sketch.evaluate(img=>new URL(img.src).pathname),/\/addresses\/bjfirst\.[a-f0-9]+\.svg$/)
+ assert(seen.some(s=>s.startsWith('assets/reading-song.')))
+ assert(seen.some(s=>s.startsWith('addresses/bjfirst.')))
+ await tap('.street [data-street]')
+ await p.locator('#overlay img').evaluate(img=>img.decode())
+ await tap('dialog [data-act=close]')
  await tap('#backToMap')
  const previously=await p.evaluate(()=>window.drawn)
  await tap('#extent [data-act=lingnan]')
@@ -112,9 +124,15 @@ async function visit(browser,width,height,scenario='normal'){
  assert.equal(survey.length-new Set(survey).size,scenario==='street'?1:0)
  assert(seen.some(s=>s.startsWith('regions/lingnan.')))
  if(!remote){
+  await tap('#extent [data-act=jiangnan]')
+  await settled()
+  assert(seen.some(s=>s.startsWith('terrain/level-0.')))
   await tap('#extent [data-act=lake]')
   await tap('#read [data-act=locate]')
+  if(scenario==='height')await tap('#atlasNetwork button')
   await settled()
+  assert.equal(seen.filter(s=>s.startsWith('terrain/taihu.')).length,scenario==='height'?2:1)
+  assert(seen.some(s=>s.startsWith('terrain/level-1.')))
   for(const id of ['taihu','delta'])assert(seen.some(s=>s.startsWith('regions/'+id+'.')),id)
   await tap('#extent [data-act=bashu]')
   await tap('#read [data-act=locate]')
@@ -132,6 +150,8 @@ async function visit(browser,width,height,scenario='normal'){
  try{
   for(const [w,h] of [[1366,800],[390,844],[728,565],[360,668]])await visit(b,w,h)
   if(!remote){
+   await visit(b,1366,800,'address')
+   await visit(b,390,844,'height')
    await visit(b,1366,800,'street')
    await visit(b,390,844,'region')
    await visit(b,1366,800,'slow')

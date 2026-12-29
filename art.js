@@ -134,6 +134,9 @@ function refresh(){
 }
 function graticule(){
  let lines='',labels='',ticks=''
+ const nav=$('#extent'),zoom=$('#zoom')
+ const top=nav.offsetTop<24?14:20
+ const zoomTop=zoom.offsetLeft+zoom.offsetWidth>W-23?zoom.offsetTop:H
  const step=[.005,.01,.02,.05,.1,.25,.5,1,2,5,10,15,20,30].find(k=>k*P>97)||30
  const lon=x=>state.x+(x-W*.5)/(P*factor),lat=y=>state.y+(H*.5-y)/P
  for(let i=Math.floor(lon(0)/step)*10;i<lon(W)/step*10;i++){
@@ -143,7 +146,8 @@ function graticule(){
   ticks+='M'+x+' 0v'+d+'M'+x+' '+H+'v-'+d
   if(i%10===0&&x<W-48&&x>50){
    lines+='M'+x+' 26V'+(H-23)
-   labels+='<text x="'+x+'" y="20">'+degree(i*step/10)+' E</text>'
+   if(nav.offsetTop>top+2||x<nav.offsetLeft-28)
+    labels+='<text x="'+x+'" y="'+top+'">'+degree(i*step/10)+' E</text>'
   }
  }
  for(let i=Math.floor(lat(H)/step)*10;i<lat(0)/step*10;i++){
@@ -153,7 +157,8 @@ function graticule(){
   ticks+='M0 '+y+'h'+d+'M'+W+' '+y+'h-'+d
   if(i%10===0&&y>40&&y<H-45){
    lines+='M18 '+y+'H'+(W-20)
-   labels+='<text transform="translate('+(W-14)+' '+y+')rotate(-90)">'+degree(Math.abs(i*step/10))+(i<0?' S':' N')+'</text>'
+   if(y<zoomTop-24)
+    labels+='<text transform="translate('+(W-14)+' '+y+')rotate(-90)">'+degree(Math.abs(i*step/10))+(i<0?' S':' N')+'</text>'
   }
  }
  $('#gradules').innerHTML=!layers.grids?'':'<path d="'+ticks+'" stroke="#504e457d" stroke-width=".7"/><path d="'+lines+'" stroke="#82766459" stroke-width=".65" stroke-dasharray="2 6"/><g fill="#696b61" text-anchor="middle">'+labels+'</g>'

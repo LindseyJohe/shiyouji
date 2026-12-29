@@ -36,7 +36,7 @@
 .sibling em{font-size:13px;font-style:normal;color:var(--soft)}
 .sibling[aria-pressed=true] i,.sibling[aria-pressed=true] em,.sibling.lit{color:var(--red)}
 .sibling svg{width:15px;height:15px}
-#townHint{position:absolute;left:9px;top:7px;background:#faf9f2eb;color:#405c55;font-size:12px;letter-spacing:.04em;pointer-events:none;padding:4px 8px;border-left:1px solid #55746e}
+#townHint{position:absolute;left:9px;top:7px;color:#405c55;font-size:12px;letter-spacing:.04em;pointer-events:none;padding:4px 8px;border-left:1px solid #55746e}
 #townHint:empty{display:none}
 .shopMap #gazText{padding-top:14px}
 .shopMap .gazLine strong{font-size:clamp(16px,3.4cqw,21px)}

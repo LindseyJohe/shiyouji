@@ -5,7 +5,7 @@ const assert=require('node:assert/strict')
  const errors=[]
  for(const [width,height] of [[1366,800],[390,844],[728,565],[360,668]]){
   const touch=width<650
-  const p=await browser.newPage({viewport:{width,height},offline:true,reducedMotion:'reduce',hasTouch:touch,isMobile:touch})
+  const p=await launchAtlasBrowser.offlinePage(browser,{viewport:{width,height},reducedMotion:'reduce',hasTouch:touch,isMobile:touch})
   p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,200))})
   p.setDefaultTimeout(6000)
   await p.goto('file://'+process.cwd()+'/江南食事.html')

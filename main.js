@@ -68,7 +68,7 @@ function annotations(ranked,avoid,soft){
  const details=near||filter&&W>570
  $('#notes').hidden=!layers.notes||(!details&&(W<675||H<510))||H<235
  if($('#notes').hidden)return lines
- const size=W<670?44:51,h=W<670?125:147
+ const size=W<670?48:56,h=W<670?147:172
  for(let d of ranked){
   const el=d.notes
   el.hidden=true
@@ -83,7 +83,7 @@ function annotations(ranked,avoid,soft){
    a.classList.toggle('now',details&&chosen(d)&&i===(current===d?voice:fixed.voice))
   })
   if(!count)continue
-  const [x,y]=loc(d),w=size*count
+  const [x,y]=loc(d),w=size*count+8
   let spots=[[x-w-38,y-h-12],[x+40,y-h-12],[x-w-48,y+24],[x+42,y+28],[x-w*.5,y-h-48],[x-w*.5,y+54]]
   if(!details){
     if(d.id==='guzhu')spots=[[x-w-124,y-42],[x-w-111,y-28],[x-w-76,y-25]]
@@ -354,7 +354,7 @@ function folio(keep=false){
  }else{
    const artHtml=art?`<button class="figure ${art}" data-act="inspect" title="放大图绘"><img src="${pictures[art]}" alt="${artNames[art]}线描"><span class="cap">Fig. ${d.num}</span>${icon('expand')}</button>`:''
    const ex=d.extras&&d.voices[voice].who==='王恺'?`<div class="more"><h3>节目索引 · 忽左忽右</h3>${d.extras.map(([t,n],k)=>`<button data-open="pod${k}">${t}<span>${n}</span>${icon('next')}</button>`).join('')}</div>`:desk.alongside(d,voice)
-   read.innerHTML=artHtml+article(d,voice)+crossRead(d)+desk.forMap(d)+ex+`<div class="more"><h3>循味再读</h3>${themes[d.id].map(id=>`<button data-id="${id}">${dict[id].place} · ${dict[id].title} <span>${dict[id].voices[0].who}</span>${icon('arrow')}</button>`).join('')}</div>`
+   read.innerHTML=artHtml+article(d,voice)+crossRead(d)+desk.collection.reverseLink(d)+desk.forMap(d)+ex+`<div class="more"><h3>循味再读</h3>${themes[d.id].map(id=>`<button data-id="${id}">${dict[id].place} · ${dict[id].title} <span>${dict[id].voices[0].who}</span>${icon('arrow')}</button>`).join('')}</div>`
  }
  $('#foot').innerHTML=fixed?`<button data-act="swap">${icon('pair')} 交换留读</button><button data-act="end">结束对读 ${icon('exit')}</button>`:
  `<button data-act="compare">${icon('pair')} 两地对读</button>`+desk.locateButton(d)
@@ -409,6 +409,7 @@ function meta(){
  <p>点图上的地名或线描，翻一页风物笺。「循味」可依七个问题读不同地方的吃法，图下的篇名可逐一点选。选「两地对读」留住这一页，再点别处换读。虚线串起所读篇目，方印旁短线指向今地。地点可能是产地，也可能是记忆中的故乡，请勿据线推断古人行程。拖动移图，滚轮、双指或双击缩放。放大后点竖排题签，可以直接读到相应篇目。按左右键翻笺，按 / 检索，Esc 收起。</p>
  <p>山川取自然地貌，未绘行政界线。总图、分幅与街巷的精度不同。汴梁用今开封的街路和水岸读旧闻，桥市只示史料所及的方位。街路详图限于收录的城镇和去处。图幅的放大上限随底图精度而变。读到图上没有题笺的地方，可点下沿「近处一笺」。箭头和直线距离从图心算起。图中 ${library.length} 处收 ${all.length} 则。点位按当代水岸和城镇约略落笔，有些取食物产地，有些取故事所指的地方。比如袁枚的吃法与苏州蟹宴在此对读，原文未记该席。西塞山有异说，详见湖州笺。</p>
  <p>大字引句摘自所列出处，点引句或「读原文」可在图旁翻阅。标「导读」的文章只收编者札记。时代随篇章或所记旧事，时令沿用当地物候与旧历，部分风物四时可读。播客据节目导语与分段目录整理，时间供寻听。</p>
+ <p>点「书与影」，同一道菜可以沿着书页和镜头两头读。古籍选录短句，近现代作品与纪录片写成编者札记。点「篇目与出处」可查版本、分集和参考资料。方位图上的地名指向作品中所写的地方，落点只示一带。读到喜欢的，可加入藏签，或复制浏览器地址把这一页寄给朋友。</p>
  <p>《随园食单》里，青色点线标出地名。点一个地名看今日方位，点「同篇」把这一目提及的地点放在一张图上。图中对读和今日去处都是编辑选题，原书没有确指的旧址请勿据此推定。在「今日寻味」点招牌可读沿革、切换门店，按每家店收藏和复制地址。门牌、镇村范围和公开位置分列。仅有区域线索时只按名查找，读「出处」核实所据。导航与扫码由外部地图处理。</p>
  <small>水系　${link('https://openfreemap.org/','OpenFreeMap')} · ${link('https://openmaptiles.org/','© OpenMapTiles')} · ${link('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors')} · ${link('https://opendatacommons.org/licenses/odbl/1-0/','ODbL 1.0')}<br>地貌　${link('https://registry.opendata.aws/terrain-tiles/','Terrain Tiles')} · GMTED2010 / SRTM courtesy of USGS, ETOPO1 © NOAA NCEI。山纹取自高程资料，湖岸平行纹仅作装饰。<br>藏签只存在当前浏览器。正文与街巷图均可离线查看。城区道路按 OpenFreeMap 资料简绘。地名方位图据 ${link('https://www.naturalearthdata.com/','Natural Earth')}、OpenFreeMap 与 Terrain Tiles。今地方位参考 ${link('https://www.geonames.org/','GeoNames')}（CC BY 4.0），旧址不详时只标城镇或山水。点资料名可复制来源网址。</small>`)
 }
@@ -480,7 +481,7 @@ function menuItems(key,q=''){
     const ranks=terms.map(t=>fields.findIndex(f=>f.includes(t)))
     return {d,i,rank:ranks.includes(-1)?-1:ranks.reduce((a,b)=>a+b,0)}
    })
-   return (q.trim()&&['郑培凯','头汤面','苏州人吃头汤面','奥灶面为何叫奥灶面','怎么选'].some(a=>a.includes(q.trim()))?editorialButton():'')+desk.bookMatch(q,true)+hits.filter(h=>h.rank>=0).sort((a,b)=>a.rank-b.rank).map(({d,i})=>row(d,i)).join('')+desk.todaySearch(q)+desk.bookMatch(q,false)+desk.extraSearch(q)||'<p>这卷里还没找到，试试「蟹」或「苏轼」。</p>'
+   return (q.trim()&&['郑培凯','头汤面','苏州人吃头汤面','奥灶面为何叫奥灶面','怎么选'].some(a=>a.includes(q.trim()))?editorialButton():'')+desk.bookMatch(q,true)+hits.filter(h=>h.rank>=0).sort((a,b)=>a.rank-b.rank).map(({d,i})=>row(d,i)).join('')+desk.collection.search(q)+desk.todaySearch(q)+desk.bookMatch(q,false)+desk.extraSearch(q)||'<p>这卷里还没找到，试试「蟹」或「苏轼」。</p>'
  }
  if(key==='source')return desk.shelf()
  function facet(k,value){
@@ -495,7 +496,7 @@ function showMenu(b){
  if(key===was)return
  menu=key;drawer.hidden=$('#veil').hidden=false
  b.setAttribute('aria-expanded','true')
- const label=key==='search'?'<input aria-label="检索" placeholder="地名、风物、人物或一句话" type="search">':`<h3>${names[key]}</h3>`
+ const label=key==='search'?'<input aria-label="检索" placeholder="地名、风物、人物、书名或片名" type="search">':`<h3>${names[key]}</h3>`
  drawer.innerHTML=`<div class="between">${label}${btn('dismiss','关闭','exit')}</div><div class="rows">${menuItems(key)}</div>`
  const anchor=b.getBoundingClientRect().left-book.getBoundingClientRect().left-20
  drawer.style.left=clamp(anchor,7,book.clientWidth-drawer.offsetWidth-7)+'px'
@@ -638,6 +639,7 @@ const desk=createReader()
 paper();rose();hachures();install()
 const eraRibbon=createEraRibbon()
 folio();size();mark()
+desk.openHash()
 new ResizeObserver(size).observe(map)
 window.addEventListener('resize',()=>{if(menu&&!mobile())closeMenu()})
 document.fonts.ready.then(size)

@@ -7,3 +7,12 @@ module.exports=()=>{
  if(name==='webkit')return webkit.launch()
  throw new Error('Unknown ATLAS_BROWSER '+name)
 }
+
+// WebKit blocks even file: navigation in Playwright's offline mode. Keep file:
+// available and reject every HTTP(S) request before it can reach the network.
+module.exports.offlinePage=async(browser,options)=>{
+ const webkit=browser.browserType().name()==='webkit'
+ const p=await browser.newPage({...options,offline:!webkit})
+ if(webkit)await p.context().route(/^https?:/i,r=>r.abort('internetdisconnected'))
+ return p
+}

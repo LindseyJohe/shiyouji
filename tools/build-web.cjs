@@ -36,15 +36,16 @@ function publicAssetPaths(text){
 // The national view needs elevations and the position of the smaller sheets.
 // Leave out the old coastlines superseded by the national data. Regional
 // hydrography is delivered only when the projected view overlaps each sheet.
+function parse(file,key){
+ const input=read('assets/'+file+'.js').split('window.'+key+'=')
+ assert.equal(input.length,2)
+ return JSON.parse(input[1].trim().replace(/;$/,''))
+}
 function regions(){
- const parse=(file,key)=>{
-  const input=read('assets/'+file+'.js').split('window.'+key+'=')
-  assert.equal(input.length,2)
-  return JSON.parse(input[1].trim().replace(/;$/,''))
- }
  const save=(id,data)=>asset('regions/'+id+'.json',JSON.stringify(data))
  const {delta,relief}=parse('book-map','BOOK_MAP')
- const book={relief,delta:{bounds:delta.bounds,src:save('delta',delta)}}
+ const levels=relief.map((d,i)=>({src:asset('terrain/level-'+i+'.json',JSON.stringify(d))}))
+ const book={relief:levels,delta:{bounds:delta.bounds,src:save('delta',delta)}}
  const basins=parse('basin-data','BASIN_DATA').map(({id,bounds,z,names,water,dem})=>({
   id,bounds,z,names,src:save(id,{water,dem})
  }))
@@ -53,9 +54,33 @@ function regions(){
  return asset('assets/regions.js',Object.entries(data).map(([name,value])=>
   'window.'+name+'='+JSON.stringify(value)+';\n').join(''))
 }
+function lakeRelief(){
+ const data=parse('relief','HEIGHTS')
+ const src=asset('terrain/taihu.json',JSON.stringify(data))
+ return asset('assets/relief.js','window.HEIGHTS='+JSON.stringify({bounds:data.bounds,src})+';\n')
+}
+function smallMaps(file,script){
+ // The offline text includes all the SVG paths. A web reader only needs
+ // the coordinates and caption until opening that particular address.
+ const objects=file==='assets/streets.js'?parse('streets','STREETS'):
+  JSON.parse(script.trim().slice('Object.assign(window.STREETS,'.length,-1))
+ for(const [id,point] of Object.entries(objects)){
+  assert(/^[a-zA-Z0-9_-]+$/.test(id)&&point.svg.startsWith('<svg '))
+  point.src=asset('addresses/'+id+'.svg',point.svg)
+  delete point.svg
+ }
+ return file==='assets/streets.js'?'window.STREETS='+JSON.stringify(objects):
+  'Object.assign(window.STREETS,'+JSON.stringify(objects)+')'
+}
 function byScale(file,script){
  // Keep the paper edition intact. Each substitution must match exactly once.
  const edit=(from,to)=>{script=replaceOnce(script,from,to)}
+ if(file==='assets/streets.js'||file==='assets/vendor-streets.js')return smallMaps(file,script)
+ if(file==='main.js'){
+  edit('paper();rose();hachures();install()','paper();rose();install()')
+  edit('<img draggable="false" src=', '<img loading="lazy" draggable="false" src=')
+ }
+ if(file==='atlas.js')edit('<img draggable="false" alt=', '<img loading="lazy" draggable="false" alt=')
  if(file==='art.js'){
   edit('const net=paths(water.rivers,false),pool=paths([...water.lakes.slice(1),...water.sea]),banks=paths(water.islands),tai=paths([water.lakes[0]])',
    `let net,pool,banks,tai
@@ -67,6 +92,14 @@ function prepareTaihu(data){
 }`)
  }
  if(file==='atlas-base.js'){
+  edit('for(const d of relief)d.heights=', 'for(const d of relief)if(d.data)d.heights=')
+  edit('const [west,north,east,south]=delta.bounds',`const [west,north,east,south]=delta.bounds
+  const dx=w/(2*p*factor),dy=h/(2*p)
+  const within=(l,n,r,s)=>view.x+dx>l&&view.x-dx<r&&view.y+dy>s&&view.y-dy<n
+  const mid=p>27&&within(90,48,139,12)&&surveys.heights(relief[1])?relief[1]:relief[0]
+  const high=p>72&&within(...delta.bounds)&&surveys.heights(relief[2])?relief[2]:mid`)
+  edit('lat>south?relief[2]:','lat>south?high:')
+  edit('lat>12?relief[1]:','lat>12?mid:')
   edit('const delta=bookMap.delta,wetlands=paths(delta.lakes),canals=paths(delta.rivers,false)',
    `const delta=bookMap.delta
  let wetlands,canals
@@ -82,7 +115,9 @@ function prepareTaihu(data){
   edit(bounds,bounds+`
   const overlaps=([x0,y0,x1,y1])=>view.x+dx>x0&&view.x-dx<x1&&view.y+dy>y1&&view.y-dy<y0
   const regional=p>43&&overlaps(delta.bounds)&&surveys.ensure(delta,prepareDelta)
-  const fine=!book&&p>236&&overlaps(window.HEIGHTS.bounds)&&surveys.ensure(water,prepareTaihu)`)
+  const nearLake=!book&&p>236&&overlaps(window.HEIGHTS.bounds)
+  const reliefReady=nearLake&&surveys.ensure(window.HEIGHTS,data=>{Object.assign(window.HEIGHTS,data);hachures()})
+  const fine=nearLake&&surveys.ensure(water,prepareTaihu)&&reliefReady`)
   edit('view.y-dy<d.n)','view.y-dy<d.n&&surveys.basin(d))')
  }
  return script
@@ -116,7 +151,9 @@ const pages=streets()
 let html=read('index.html')
 const scripts=[],style=[]
 html=html.replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,file)=>{
- style.push(read(file));return ''
+ const css=read(file)
+ style.push(file==='style.css'?replaceOnce(css,'@font-face{font-family:Song;src:url(assets/atlas-song.woff2);font-weight:200 900;font-display:swap}',read('assets/web-fonts.css')):css)
+ return ''
 })
 style.push(read('tools/web/loading.css'))
 html=html.replace(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>\s*/g,(_,file,text)=>{
@@ -148,11 +185,11 @@ for(const {file,text} of scripts){
  parts.push(publicAssetPaths(script))
 }
 parts.push("document.getElementById('atlasOpening').dataset.ready='yes'")
-const files=[copy('assets/nation-data.js'),copy('assets/relief.js'),regions(),asset('atlas.js',app(parts))]
+const files=[copy('assets/nation-data.js'),lakeRelief(),regions(),asset('atlas.js',app(parts))]
 const mark=html.match(/<symbol id="logo"[^>]*>(.*?)<\/symbol>/)?.[1]
 assert(mark)
 const favicon=asset('seal.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 44 44" color="#a13b29" fill="none" stroke="currentColor">'+mark+'</svg>')
-const desc='从一席姑苏蟹宴出发，循着诗文，在太湖、巴蜀、岭南与汴梁之间寻味。'
+const desc='循着诗文与纪录片，在地图上读苏州蟹宴、郓城西瓜酱和高邮咸鸭蛋。翻《随园食单》，也看今日街巷。'
 const meta=[
  '<meta name="description" content="'+desc+'">',
  '<meta name="theme-color" content="#faf8f1">',
@@ -161,7 +198,7 @@ const meta=[
  '<meta property="og:type" content="website">',
  '<meta name="referrer" content="no-referrer">',
  '<link rel="icon" type="image/svg+xml" href="'+favicon+'">',
- '<link rel="preload" as="font" type="font/woff2" crossorigin href="'+copy('assets/atlas-song.woff2')+'">',
+ '<link rel="preload" as="font" type="font/woff2" crossorigin href="'+copy('assets/opening-song.woff2')+'">',
  '<link rel="preload" as="image" href="'+copy('assets/crab-line.svg')+'">',
  '<style>'+publicAssetPaths(style.join('\n'))+'</style>',
  ...files.map(file=>'<script data-sheet defer src="'+file+'"></script>')
